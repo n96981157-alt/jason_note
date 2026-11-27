@@ -1,0 +1,7 @@
+# git-crypt：敏感設定檔自動加密（key: Jlab.key）
+.env filter=git-crypt diff=git-crypt
+.env.* filter=git-crypt diff=git-crypt
+*.env filter=git-crypt diff=git-crypt
+# 範本檔不加密
+.env.example !filter !diff
+.env.sample !filter !diff

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oauth2 Proxy Zero Trust Access Control</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        /* 基本樣式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+        
+        /* 內容容器 */
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 標題樣式 */
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: #2c3e50;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: #e74c3c;
+        }
+        
+        /* 段落和文字 */
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        
+        /* 程式碼樣式 */
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: #ecf0f1;
+            font-size: 0.9rem;
+        }
+        
+        /* 列表樣式 */
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* 引用塊 */
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding: 10px 20px;
+            margin: 20px 0;
+            background: #f8f9fa;
+            font-style: italic;
+            color: #555;
+        }
+        
+        /* 表格樣式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* 連結樣式 */
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: #2980b9;
+            border-bottom-color: #2980b9;
+        }
+        
+        /* Mermaid 圖表容器 */
+        .mermaid {
+            text-align: center;
+            margin: 30px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e8ed;
+        }
+        
+        /* 水平線 */
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #3498db, transparent);
+            margin: 2rem 0;
+        }
+        
+        /* 圖片樣式 */
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+        
+        /* 目錄樣式 */
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+        
+        .toc a {
+            color: #495057;
+            text-decoration: none;
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+        
+        /* 程式碼高亮樣式 */
+        .codehilite {
+            background: #2c3e50;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .codehilite pre {
+            background: transparent;
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="google-oauth-gmail-oauth2-proxy-zero-trust">Google OAuth 申請、Gmail 應用程式密碼與 OAuth2 Proxy Zero Trust 實作<a class="headerlink" href="#google-oauth-gmail-oauth2-proxy-zero-trust" title="Permanent link">&para;</a></h1>
+<h2 id="_1">前言<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>在 Zero Trust 持續被討論的這幾年，我自己過去其實比較常直接使用 Cloudflare Zero Trust 或 VPN，很少從零自建整套驗證入口。不過當部署環境的網路條件比較嚴格時，VPN 不一定總是可行，這時候把驗證邏輯收斂到 HTTP 入口，通常會更容易落地。</p>
+<p>OAuth2 Proxy 就是很適合這種場景的元件。它可以站在應用程式前面，接手登入、驗證與使用者識別，再把已經通過驗證的請求轉交給後端服務。本文以 Google 當成 OAuth 提供者，在 Linux 上結合 Nginx，示範如何建立一套簡單實用的 Zero Trust 存取入口，並補上 Gmail SMTP 需要的 Google 應用程式密碼設定方式。</p>
+<h2 id="google">Google 帳號前置條件與差異<a class="headerlink" href="#google" title="Permanent link">&para;</a></h2>
+<p>在開始之前，先把兩件常被混在一起的設定拆開：</p>
+<ul>
+<li><code>Google OAuth Client ID / Client Secret</code>：這是給 OAuth2 Proxy 或網站登入流程用的，必須在 Google Cloud Console 建立。</li>
+<li><code>Google 應用程式密碼</code>：這是給 Gmail SMTP、舊版郵件客戶端、掃描器或只接受帳號密碼的程式用的 16 位密碼，不是 OAuth 的 <code>Client Secret</code>。</li>
+</ul>
+<p>如果你的需求同時包含「網站登入」與「Gmail SMTP 寄信」，通常兩者都要準備：</p>
+<ol>
+<li>在 Google Cloud Console 建立 OAuth 憑證，給 OAuth2 Proxy 使用。</li>
+<li>在 Google 帳號安全性設定中開啟兩步驟驗證，之後另外產生 Gmail SMTP 專用的應用程式密碼。</li>
+</ol>
+<p>如果你用的是公司或學校的 Google Workspace 帳號，要先注意兩件事：</p>
+<ul>
+<li>Google 官方目前建議第三方郵件客戶端優先改用 OAuth。</li>
+<li>即使已開啟兩步驟驗證，<code>應用程式密碼</code> 也可能因為管理員政策、只允許安全金鑰，或 Advanced Protection 而不顯示。</li>
+</ul>
+<h2 id="_2">架構概念<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>這篇文章採用的是「Nginx 在最前面，OAuth2 Proxy 負責驗證，後端應用只接收已驗證流量」的做法。</p>
+<p><img alt="OAuth2 Proxy 架構圖" src="images/oauth2-proxy-001.jpg" /></p>
+<p>整體流程如下：</p>
+<ol>
+<li>使用者先連到受保護的網站。</li>
+<li>Nginx 先將請求送到 OAuth2 Proxy 做驗證。</li>
+<li>如果尚未登入，OAuth2 Proxy 會將使用者導向 Google 登入頁。</li>
+<li>使用者完成登入與授權後，Google 會把瀏覽器導回 <code>/oauth2/callback</code>。</li>
+<li>OAuth2 Proxy 建立登入 Session，並將請求交回 Nginx。</li>
+<li>Nginx 再把請求轉送到真正的後端服務。</li>
+</ol>
+<p>這種做法的好處是，後端應用程式本身不需要處理 OAuth 流程，只要信任來自反向代理層的使用者資訊即可。</p>
+<h2 id="_3">前置設定<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>本文使用 Google 作為 OAuth 提供者，因此第一步要先在 Google Cloud Console 建立 OAuth 用戶端。這一段處理的是「登入授權」，不是 Gmail SMTP 的應用程式密碼。</p>
+<p>先前往 <a href="https://console.developers.google.com/project">Google Cloud 建立專案</a>，建立一個新的專案，或直接使用現有專案。</p>
+<p><img alt="建立 Google Cloud 專案" src="images/oauth2-proxy-002.jpg" /></p>
+<p>接著前往「API 和服務」中的「<a href="https://console.cloud.google.com/apis/credentials">憑證</a>」，選擇建立「OAuth 用戶端 ID」。</p>
+<p><img alt="建立 OAuth 用戶端 ID" src="images/oauth2-proxy-003.jpg" /></p>
+<p>如果是第一次操作，畫面通常會先要求你設定「OAuth 同意畫面」。這一步要先完成，後面才有辦法建立 OAuth 用戶端。</p>
+<p><img alt="設定 OAuth 同意畫面" src="images/oauth2-proxy-004.jpg" /></p>
+<p>建立 OAuth 用戶端時，應用程式類型請選「網頁應用程式」。名稱可以自行決定，但重新導向 URI 必須填入你實際要保護的網域，並加上：</p>
+<pre><code class="language-text">https://你的網域/oauth2/callback
+</code></pre>
+<p>如果你目前還在內網測試，也可以先用測試網域或反向代理入口的正式網址來配置。</p>
+<p>這裡有兩個很重要，而且很容易填錯的規則：</p>
+<h3 id="1-javascript">1. JavaScript 來源只能填來源，不能帶路徑<a class="headerlink" href="#1-javascript" title="Permanent link">&para;</a></h3>
+<p>「已授權的 JavaScript 來源」只能填網站來源本身，不能包含 callback path。</p>
+<p>正確範例：</p>
+<pre><code class="language-text">http://localhost:8080
+</code></pre>
+<p>錯誤範例：</p>
+<pre><code class="language-text">http://localhost:8080/auth/google/callback
+</code></pre>
+<h3 id="2-uri-callback">2. 重新導向 URI 必須填完整 callback 路徑<a class="headerlink" href="#2-uri-callback" title="Permanent link">&para;</a></h3>
+<p>「已授權的重新導向 URI」必須填完整路徑，而且要和你程式中實際使用的 <code>redirect_uri</code> 完全一致。</p>
+<p>正確範例：</p>
+<pre><code class="language-text">http://localhost:8080/auth/google/callback
+</code></pre>
+<p>如果你的本機測試可能會在 <code>127.0.0.1</code> 與 <code>localhost</code> 之間切換，建議兩組都先加進去：</p>
+<p>已授權的 JavaScript 來源：</p>
+<pre><code class="language-text">http://localhost:8080
+http://127.0.0.1:8080
+</code></pre>
+<p>已授權的重新導向 URI：</p>
+<pre><code class="language-text">http://localhost:8080/auth/google/callback
+http://127.0.0.1:8080/auth/google/callback
+</code></pre>
+<p>如果這裡少填其中一組，實際測試時很容易出現「看起來網址差不多，但 Google 不接受」的情況。</p>
+<p><img alt="填寫重新導向 URI" src="images/oauth2-proxy-005.jpg" /></p>
+<p>建立完成後，請記錄以下資訊，後面設定 OAuth2 Proxy 時會用到：</p>
+<ul>
+<li><code>Client ID</code></li>
+<li><code>Client Secret</code></li>
+</ul>
+<p>你也可以直接下載 JSON 留存，但本文後續示範會直接把必要欄位寫進設定檔。</p>
+<p><img alt="記錄 Client ID 與 Client Secret" src="images/oauth2-proxy-006.jpg" /></p>
+<h2 id="gmail-smtp-google">Gmail SMTP 的 Google 應用程式密碼<a class="headerlink" href="#gmail-smtp-google" title="Permanent link">&para;</a></h2>
+<p>如果你的系統除了要做 Google OAuth 登入，還需要透過 Gmail SMTP 寄信，這裡要再做第二組設定。這組密碼是給 SMTP 驗證用，不是前面 Google Cloud Console 建出來的 <code>Client Secret</code>。</p>
+<h3 id="1">1. 先開啟兩步驟驗證<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Google 官方要求只有已開啟兩步驟驗證的帳號，才能建立應用程式密碼。若尚未開啟，先到 Google 帳戶的「安全性」頁面完成設定。</p>
+<h3 id="2">2. 進入應用程式密碼頁面<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>目前介面比以前藏得更深，實務上有三種進法：</p>
+<ol>
+<li>直接開啟 <code>https://myaccount.google.com/apppasswords</code>。</li>
+<li>進入 Google 帳戶管理頁後，如果上方有搜尋欄，直接搜尋「應用程式密碼」。</li>
+<li>手動走 <code>安全性</code> -&gt; <code>兩步驟驗證</code>，然後往頁面下方找 <code>應用程式密碼</code>。</li>
+</ol>
+<p>如果你明明已開啟兩步驟驗證，卻還是看不到這個入口，常見原因有：</p>
+<ul>
+<li>帳號只允許使用安全金鑰做兩步驟驗證。</li>
+<li>你使用的是公司、學校或其他受管理的 Google Workspace 帳號。</li>
+<li>帳號已啟用 Advanced Protection。</li>
+</ul>
+<h3 id="3-smtp">3. 建立 SMTP 專用密碼<a class="headerlink" href="#3-smtp" title="Permanent link">&para;</a></h3>
+<p>建立時可以選 Mail / 其他自訂名稱。若你的程式是後端服務，建議名稱直接寫成服務名，例如：</p>
+<pre><code class="language-text">my-api-gmail-smtp
+</code></pre>
+<p>建立完成後，Google 會顯示一組 16 位密碼。這組密碼只會顯示一次，請立即保存到你的密碼管理工具或部署環境變數。</p>
+<h3 id="4-gmail-smtp">4. Gmail SMTP 連線參數<a class="headerlink" href="#4-gmail-smtp" title="Permanent link">&para;</a></h3>
+<p>常見設定如下：</p>
+<pre><code class="language-text">SMTP Host: smtp.gmail.com
+SMTP Port: 587
+Security: STARTTLS / TLS
+Username: 你的完整 Gmail 位址
+Password: 剛剛產生的 Google 應用程式密碼
+</code></pre>
+<p>如果你的程式要求 SSL 直連，也可改用：</p>
+<pre><code class="language-text">SMTP Host: smtp.gmail.com
+SMTP Port: 465
+Security: SSL
+Username: 你的完整 Gmail 位址
+Password: 剛剛產生的 Google 應用程式密碼
+</code></pre>
+<p>這裡有三個容易填錯的點：</p>
+<ul>
+<li><code>SMTP Password</code> 要填應用程式密碼，不是平常登入 Google 的主密碼。</li>
+<li><code>SMTP Password</code> 也不是前面 OAuth 用的 <code>Client Secret</code>。</li>
+<li>如果你的郵件元件支援 <code>Sign in with Google</code> 或完整 OAuth，優先改用 OAuth，安全性會比應用程式密碼更高。</li>
+</ul>
+<h3 id="5">5. 最小可用範例<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>如果你的程式只接受帳號密碼登入 SMTP，環境變數通常會長這樣：</p>
+<pre><code class="language-bash">export SMTP_HOST=&quot;smtp.gmail.com&quot;
+export SMTP_PORT=&quot;587&quot;
+export SMTP_USERNAME=&quot;you@gmail.com&quot;
+export SMTP_PASSWORD=&quot;你的16位應用程式密碼&quot;
+</code></pre>
+<p>實際送信成功後，再把這組設定帶回你的應用程式或部署系統即可。</p>
+<h2 id="_4">建立環境<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>接下來在 Linux 主機上安裝 Nginx 與 OAuth2 Proxy。以下範例以 Debian 或 Ubuntu 系列環境為主。</p>
+<h3 id="1-nginx">1. 安裝 Nginx<a class="headerlink" href="#1-nginx" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">sudo apt-get update
+sudo apt-get install -y nginx nginx-extras
+</code></pre>
+<p>安裝完成後，可以先確認 Nginx 服務狀態：</p>
+<pre><code class="language-bash">sudo systemctl status nginx
+</code></pre>
+<p>如果只是先確認服務有沒有起來，也可以直接測試設定檔是否有效：</p>
+<pre><code class="language-bash">sudo nginx -t
+</code></pre>
+<h3 id="2-oauth2-proxy">2. 下載 OAuth2 Proxy<a class="headerlink" href="#2-oauth2-proxy" title="Permanent link">&para;</a></h3>
+<p>前往 OAuth2 Proxy 的 <a href="https://github.com/oauth2-proxy/oauth2-proxy/releases">Releases 頁面</a> 找你要使用的版本。本文範例沿用原文版本 <code>v7.12.0</code>，實際部署前請自行確認你要的版本號。</p>
+<pre><code class="language-bash">cd /tmp
+sudo wget https://github.com/oauth2-proxy/oauth2-proxy/releases/download/v7.12.0/oauth2-proxy-v7.12.0.linux-amd64.tar.gz
+sudo tar zxvf oauth2-proxy-v7.12.0.linux-amd64.tar.gz
+</code></pre>
+<p>解壓縮後會得到一個 <code>oauth2-proxy-v7.12.0.linux-amd64</code> 目錄，裡面包含可執行檔 <code>oauth2-proxy</code>。</p>
+<h3 id="3">3. 安置可執行檔<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>原文習慣把執行檔移到 <code>/etc/</code>，這裡保留同樣做法。如果你偏好更標準的路徑，也可以放到 <code>/usr/local/bin/</code>。</p>
+<pre><code class="language-bash">cd /tmp/oauth2-proxy-v7.12.0.linux-amd64
+sudo mv oauth2-proxy /etc/oauth2-proxy
+sudo chmod +x /etc/oauth2-proxy
+</code></pre>
+<p>確認版本：</p>
+<pre><code class="language-bash">/etc/oauth2-proxy --version
+</code></pre>
+<p><img alt="OAuth2 Proxy 解壓縮結果" src="images/oauth2-proxy-007.jpg" /></p>
+<h2 id="oauth2-proxy">設定 OAuth2 Proxy<a class="headerlink" href="#oauth2-proxy" title="Permanent link">&para;</a></h2>
+<p>接著建立 OAuth2 Proxy 需要的設定目錄與檔案。這裡使用 <code>/var/auth</code> 作為工作目錄。</p>
+<h3 id="1_1">1. 建立設定目錄<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">sudo mkdir -p /var/auth
+cd /var/auth
+</code></pre>
+<h3 id="2-runcfg">2. 建立 <code>run.cfg</code><a class="headerlink" href="#2-runcfg" title="Permanent link">&para;</a></h3>
+<p>建立 <code>run.cfg</code>，內容如下：</p>
+<pre><code class="language-ini">http_address = &quot;127.0.0.1:4180&quot;
+reverse_proxy = true
+upstreams = [&quot;http://127.0.0.1:80/&quot;]
+pass_basic_auth = true
+pass_user_headers = true
+pass_host_header = true
+set_xauthrequest = true
+client_id = &quot;YOUR_CLIENT_ID.apps.googleusercontent.com&quot;
+client_secret = &quot;YOUR_CLIENT_SECRET&quot;
+scope = &quot;openid email profile&quot;
+pass_access_token = false
+authenticated_emails_file = &quot;/var/auth/email.txt&quot;
+cookie_name = &quot;_oauth2_proxy&quot;
+cookie_secret = &quot;YOUR_COOKIE_SECRET&quot;
+cookie_expire = &quot;2h&quot;
+cookie_refresh = &quot;1h&quot;
+cookie_secure = true
+</code></pre>
+<p>這幾個欄位最重要：</p>
+<ul>
+<li><code>client_id</code> 與 <code>client_secret</code>：直接填入剛剛在 Google Cloud 建立的憑證。</li>
+<li><code>authenticated_emails_file</code>：允許登入的 Email 白名單。</li>
+<li><code>cookie_secret</code>：用來保護 Cookie，必須自行產生。</li>
+<li><code>cookie_secure = true</code>：表示只透過 HTTPS 傳送 Cookie，正式環境應維持開啟。</li>
+</ul>
+<h3 id="3-cookie_secret">3. 產生 <code>cookie_secret</code><a class="headerlink" href="#3-cookie_secret" title="Permanent link">&para;</a></h3>
+<p>可以用下面這個指令產生一組隨機字串：</p>
+<pre><code class="language-bash">dd if=/dev/urandom bs=32 count=1 2&gt;/dev/null | base64 | tr -d '\n' | tr '+/' '-_' ; echo
+</code></pre>
+<p>將輸出結果貼進 <code>cookie_secret</code>。</p>
+<h3 id="4-email">4. 建立允許登入的 Email 白名單<a class="headerlink" href="#4-email" title="Permanent link">&para;</a></h3>
+<p>建立 <code>email.txt</code>，每行放一個允許通過的 Email，例如：</p>
+<pre><code class="language-text">alice@example.com
+bob@example.com
+</code></pre>
+<p>這樣 OAuth2 Proxy 驗證成功後，只有在白名單中的帳號會被放行。</p>
+<p><img alt="Email 白名單設定" src="images/oauth2-proxy-008.jpg" /></p>
+<h3 id="5_1">5. 建議先本地檢查設定檔<a class="headerlink" href="#5_1" title="Permanent link">&para;</a></h3>
+<p>在正式掛成背景服務前，先用前景模式測一次，最容易看錯誤訊息：</p>
+<pre><code class="language-bash">sudo /etc/oauth2-proxy --config=/var/auth/run.cfg
+</code></pre>
+<p>如果設定沒問題，通常會看到服務啟動並監聽在 <code>127.0.0.1:4180</code>。這一步確認完成後，再按 <code>Ctrl+C</code> 停掉，繼續做 systemd 設定。</p>
+<h2 id="_5">設定背景服務<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>接著把 OAuth2 Proxy 掛成 systemd 服務，讓它能開機自動啟動，也比較方便查看狀態與日誌。</p>
+<h3 id="1-service">1. 建立 service 檔<a class="headerlink" href="#1-service" title="Permanent link">&para;</a></h3>
+<p>在 <code>/etc/systemd/system</code> 建立 <code>oauth2proxy.service</code>：</p>
+<pre><code class="language-bash">cd /etc/systemd/system
+sudo vim oauth2proxy.service
+</code></pre>
+<p>貼上以下內容：</p>
+<pre><code class="language-ini">[Unit]
+Description=Oauth2-Proxy Daemon Service
+After=network.target network-online.target nss-lookup.target basic.target
+Wants=network-online.target nss-lookup.target
+
+[Service]
+Type=simple
+ExecStart=/etc/oauth2-proxy --config=/var/auth/run.cfg
+WorkingDirectory=/var/auth
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<h3 id="2-systemd">2. 重新載入 systemd<a class="headerlink" href="#2-systemd" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">sudo systemctl daemon-reload
+</code></pre>
+<h3 id="3_1">3. 啟動並設定開機自動啟動<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">sudo systemctl start oauth2proxy
+sudo systemctl enable oauth2proxy
+</code></pre>
+<h3 id="4">4. 確認服務真的有起來<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">sudo systemctl status oauth2proxy
+</code></pre>
+<p>如果啟動失敗，可以立刻看日誌：</p>
+<pre><code class="language-bash">sudo journalctl -u oauth2proxy -n 100 --no-pager
+</code></pre>
+<p>若你正在調整設定檔，追即時日誌會更快：</p>
+<pre><code class="language-bash">sudo journalctl -u oauth2proxy -f
+</code></pre>
+<p>這一段建議一定要做，因為 <code>client_id</code>、<code>client_secret</code>、<code>cookie_secret</code>、白名單路徑只要任一處有誤，通常都會在這裡第一時間暴露。</p>
+<h2 id="nginx">設定 Nginx<a class="headerlink" href="#nginx" title="Permanent link">&para;</a></h2>
+<p>OAuth2 Proxy 本身只負責驗證，所以還需要 Nginx 負責把外部流量收進來，並在轉送到後端前先做驗證。</p>
+<h3 id="1_2">1. 設定重點<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
+<p>這裡有三個關鍵位置：</p>
+<ul>
+<li><code>/oauth2/</code>：讓瀏覽器可以跟 OAuth2 Proxy 完成登入、登出與回呼流程。</li>
+<li><code>/oauth2/auth</code>：給 Nginx 的 <code>auth_request</code> 子請求使用。</li>
+<li><code>/</code>：真正受保護的應用入口，只有驗證成功才會被代理到後端。</li>
+</ul>
+<h3 id="2_1">2. 範例設定<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<p>請依你的網域名稱、SSL 憑證路徑與後端位址修改：</p>
+<pre><code class="language-nginx">server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name www.example.com;
+
+    ssl_certificate /var/ssl/fullchain.pem;
+    ssl_certificate_key /var/ssl/privkey.pem;
+
+    server_tokens off;
+    more_set_headers Server;
+
+    location /oauth2/ {
+        proxy_pass http://127.0.0.1:4180;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
+    }
+
+    location = /oauth2/auth {
+        proxy_pass http://127.0.0.1:4180;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Uri $request_uri;
+        proxy_set_header Content-Length &quot;&quot;;
+        proxy_pass_request_body off;
+    }
+
+    location = /oauth2/sign_out {
+        proxy_pass http://127.0.0.1:4180;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Uri $request_uri;
+    }
+
+    location / {
+        auth_request /oauth2/auth;
+        error_page 401 =403 /oauth2/sign_in;
+
+        auth_request_set $user $upstream_http_x_auth_request_user;
+        auth_request_set $email $upstream_http_x_auth_request_email;
+        auth_request_set $token $upstream_http_x_auth_request_access_token;
+        auth_request_set $auth_cookie $upstream_http_set_cookie;
+
+        proxy_set_header X-User $user;
+        proxy_set_header X-Email $email;
+        proxy_set_header X-Access-Token $token;
+        add_header Set-Cookie $auth_cookie;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Uri $request_uri;
+        proxy_pass http://192.168.1.2:80;
+    }
+}
+</code></pre>
+<h3 id="3_2">3. 套用前先驗證設定<a class="headerlink" href="#3_2" title="Permanent link">&para;</a></h3>
+<p>每次修改完 Nginx 設定，都先做語法檢查：</p>
+<pre><code class="language-bash">sudo nginx -t
+</code></pre>
+<p>確認沒問題後再重新載入：</p>
+<pre><code class="language-bash">sudo systemctl restart nginx
+</code></pre>
+<p>如果 Nginx 重啟失敗，可以直接看最近錯誤：</p>
+<pre><code class="language-bash">sudo journalctl -u nginx -n 100 --no-pager
+</code></pre>
+<h3 id="4_1">4. 常見調整點<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>後端應用如果本身也要知道使用者身份，可以直接讀 <code>X-User</code> 與 <code>X-Email</code>。</li>
+<li>如果你的服務是跑在不同 port，請修改 <code>proxy_pass http://192.168.1.2:80;</code>。</li>
+<li>如果你是反向代理多個站點，建議每個站點各自維護一組對應的 Nginx server block。</li>
+<li>正式環境務必使用 HTTPS，否則 <code>cookie_secure = true</code> 會造成 Cookie 無法正常工作。</li>
+</ul>
+<h2 id="_6">查看成果<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>設定完成後，打開你的網站，第一次進入時應該會先看到 OAuth2 Proxy 的登入畫面。</p>
+<p><img alt="OAuth2 Proxy 登入畫面" src="images/oauth2-proxy-009.jpg" /></p>
+<p>點下登入之後，瀏覽器會被導向 Google 的登入與授權頁面。</p>
+<p><img alt="Google 驗證畫面" src="images/oauth2-proxy-010.jpg" /></p>
+<p>當驗證成功並回到原站後，你的應用程式才會真正出現。原文範例的後端是一個 AdGuard Home 頁面。</p>
+<p><img alt="驗證成功後的應用畫面" src="images/oauth2-proxy-011.jpg" /></p>
+<h2 id="_7">驗證流程建議<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>如果你想更有系統地確認整套流程有成功，可以照下面順序檢查：</p>
+<ol>
+<li><code>systemctl status oauth2proxy</code> 確認 OAuth2 Proxy 服務正常。</li>
+<li><code>systemctl status nginx</code> 確認 Nginx 正常。</li>
+<li><code>curl -I https://你的網域/oauth2/sign_in</code> 確認 OAuth2 Proxy 入口能回應。</li>
+<li>用瀏覽器開啟受保護頁面，確認會先跳轉登入。</li>
+<li>使用白名單中的 Google 帳號登入，確認可成功回到應用頁面。</li>
+<li>改用不在 <code>email.txt</code> 的帳號重試，確認應該被拒絕。</li>
+</ol>
+<h2 id="_8">常見問題<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="_9">登入後一直回到登入頁<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>通常先檢查這幾個地方：</p>
+<ul>
+<li>Google Cloud 的重新導向 URI 是否與實際網址完全一致。</li>
+<li><code>cookie_secret</code> 是否正確。</li>
+<li>站點是否真的走 HTTPS。</li>
+<li><code>cookie_secure = true</code> 的情況下，是否誤用 HTTP 進行測試。</li>
+</ul>
+<h3 id="google_1">看不到 Google 應用程式密碼入口<a class="headerlink" href="#google_1" title="Permanent link">&para;</a></h3>
+<p>先依序檢查：</p>
+<ul>
+<li>兩步驟驗證是否真的已開啟。</li>
+<li>這個帳號是否是公司或學校帳號，且管理員禁用了 App Passwords。</li>
+<li>兩步驟驗證是否只設定安全金鑰。</li>
+<li>帳號是否啟用了 Advanced Protection。</li>
+</ul>
+<p>如果你是 Google Workspace 帳號，且要給第三方客戶端或裝置連 Gmail，Google 官方目前優先建議改用 OAuth。</p>
+<h3 id="oauth2-proxy_1">OAuth2 Proxy 起不來<a class="headerlink" href="#oauth2-proxy_1" title="Permanent link">&para;</a></h3>
+<p>優先看：</p>
+<pre><code class="language-bash">sudo journalctl -u oauth2proxy -n 100 --no-pager
+</code></pre>
+<p>最常見是設定檔路徑錯、白名單檔案不存在，或 <code>client_secret</code> 填錯。</p>
+<h3 id="nginx_1">Nginx 驗證一直失敗<a class="headerlink" href="#nginx_1" title="Permanent link">&para;</a></h3>
+<p>先確認：</p>
+<ul>
+<li><code>location = /oauth2/auth</code> 是否存在。</li>
+<li><code>auth_request /oauth2/auth;</code> 是否寫對。</li>
+<li><code>proxy_pass</code> 是否真的指向 <code>127.0.0.1:4180</code>。</li>
+<li><code>nginx -t</code> 是否通過。</li>
+</ul>
+<h2 id="_10">參考資料<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/oauth2-proxy/oauth2-proxy">OAuth2 Proxy GitHub Repository</a></li>
+<li><a href="https://github.com/oauth2-proxy/oauth2-proxy/releases">OAuth2 Proxy Releases</a></li>
+<li><a href="https://console.cloud.google.com/">Google Cloud Console</a></li>
+<li><a href="https://support.google.com/accounts/answer/185833">Google Account Help: Sign in with app passwords</a></li>
+<li><a href="https://support.google.com/a/answer/9003945">Google Workspace Help: Set up Gmail with a third-party email client</a></li>
+</ul>
+    </div>
+    
+    <script>
+        // 初始化 Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif',
+                fontSize: '16px'
+            }
+        });
+    </script>
+</body>
+</html>
