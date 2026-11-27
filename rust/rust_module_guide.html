@@ -1,0 +1,825 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>模組指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="rust-模組系統完全指南"><a class="header" href="#rust-模組系統完全指南">Rust 模組系統完全指南</a></h1>
+<h2 id="-目錄"><a class="header" href="#-目錄">📚 目錄</a></h2>
+<ol>
+<li><a href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5">基本概念</a></li>
+<li><a href="#%E6%AA%94%E6%A1%88%E8%88%87%E6%A8%A1%E7%B5%84%E7%9A%84%E9%97%9C%E4%BF%82">檔案與模組的關係</a></li>
+<li><a href="#pub-%E5%8F%AF%E8%A6%8B%E6%80%A7%E8%A6%8F%E5%89%87">pub 可見性規則</a></li>
+<li><a href="#%E5%AF%A6%E6%88%B0%E7%AF%84%E4%BE%8B">實戰範例</a></li>
+<li><a href="#%E5%B8%B8%E8%A6%8B%E6%A8%A1%E5%BC%8F">常見模式</a></li>
+</ol>
+<hr />
+<h2 id="基本概念"><a class="header" href="#基本概念">基本概念</a></h2>
+<h3 id="什麼是模組-module"><a class="header" href="#什麼是模組-module">什麼是模組 (Module)?</a></h3>
+<p>模組是 Rust 組織代碼的方式，用來：</p>
+<ul>
+<li>分組相關的功能</li>
+<li>控制可見性（什麼能被外部使用）</li>
+<li>組織檔案結構</li>
+</ul>
+<h3 id="核心規則"><a class="header" href="#核心規則">核心規則</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 預設：一切都是私有的
+struct Private;        // ❌ 外部不可見
+pub struct Public;     // ✅ 外部可見
+
+fn private_fn() {}     // ❌ 外部不可見
+pub fn public_fn() {}  // ✅ 外部可見
+<span class="boring">}</span></code></pre></pre>
+<hr />
+<h2 id="模組-vs-檔案"><a class="header" href="#模組-vs-檔案">模組 vs 檔案</a></h2>
+<h3 id="-重要觀念模組--檔案但大部分時候是"><a class="header" href="#-重要觀念模組--檔案但大部分時候是">⚠️ 重要觀念：模組 ≠ 檔案（但大部分時候是）</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>概念</th><th>說明</th></tr></thead><tbody>
+<tr><td><strong>檔案</strong></td><td>物理上的 <code>.rs</code> 檔案</td></tr>
+<tr><td><strong>模組</strong></td><td>邏輯上的代碼組織單位</td></tr>
+</tbody></table>
+</div>
+<h3 id="-三種關係"><a class="header" href="#-三種關係">🎯 三種關係</a></h3>
+<h4 id="1-一個檔案--一個模組最常見-99"><a class="header" href="#1-一個檔案--一個模組最常見-99">1️⃣ 一個檔案 = 一個模組（最常見 99%）</a></h4>
+<pre><code>src/
+├── main.rs     → 模組 crate
+├── counter.rs  → 模組 counter
+└── utils.rs    → 模組 utils
+</code></pre>
+<h4 id="2-一個檔案--多個模組內嵌模組"><a class="header" href="#2-一個檔案--多個模組內嵌模組">2️⃣ 一個檔案 = 多個模組（內嵌模組）</a></h4>
+<pre><pre class="playground"><code class="language-rust">// main.rs（一個檔案）
+mod database {  // 模組 1
+    pub fn connect() {
+        println!("連接資料庫");
+    }
+}
+
+mod cache {     // 模組 2
+    pub fn get(key: &amp;str) -&gt; Option&lt;String&gt; {
+        None
+    }
+}
+
+mod utils {     // 模組 3
+    pub fn format(s: &amp;str) -&gt; String {
+        s.to_uppercase()
+    }
+}
+
+fn main() {
+    database::connect();
+    cache::get("key1");
+    utils::format("hello");
+}</code></pre></pre>
+<p><strong>一個檔案包含三個模組！</strong></p>
+<h4 id="3-一個資料夾--一個模組模組樹"><a class="header" href="#3-一個資料夾--一個模組模組樹">3️⃣ 一個資料夾 = 一個模組（模組樹）</a></h4>
+<pre><code>src/
+└── database/         → 模組 database
+    ├── mod.rs        → 模組入口
+    ├── query.rs      → 子模組 database::query
+    └── connection.rs → 子模組 database::connection
+</code></pre>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// database/mod.rs
+pub mod query;
+pub mod connection;
+
+pub fn init() {
+    println!("初始化資料庫");
+}
+
+// database/query.rs
+pub fn execute(sql: &amp;str) {
+    println!("執行: {}", sql);
+}
+
+// database/connection.rs
+pub struct Connection {
+    url: String,
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="-關係總結"><a class="header" href="#-關係總結">📊 關係總結</a></h3>
+<pre><code>檔案與模組的關係：
+┌─────────────┐
+│  一個檔案   │ ──┬──→ 通常是一個模組（最常見 ⭐）
+└─────────────┘   │
+                  └──→ 也可包含多個模組（用 mod {}）
+
+┌─────────────┐
+│ 一個資料夾  │ ─────→ 可以是一個模組（用 mod.rs 或同名.rs）
+└─────────────┘
+</code></pre>
+<h3 id="-實用建議"><a class="header" href="#-實用建議">💡 實用建議</a></h3>
+<p><strong>什麼時候用內嵌模組（一個檔案多個模組）？</strong></p>
+<ul>
+<li>✅ 小型輔助模組</li>
+<li>✅ 測試模組 <code>#[cfg(test)] mod tests {}</code></li>
+<li>✅ 關係緊密的小型模組</li>
+</ul>
+<p><strong>什麼時候用獨立檔案？</strong></p>
+<ul>
+<li>✅ 功能完整的模組（推薦！）</li>
+<li>✅ 代碼超過 100 行</li>
+<li>✅ 需要被多處引用</li>
+</ul>
+<p><strong>什麼時候用資料夾模組？</strong></p>
+<ul>
+<li>✅ 模組有多個子模組</li>
+<li>✅ 需要清楚的層級結構</li>
+<li>✅ 大型功能模組</li>
+</ul>
+<h3 id="-簡單記法"><a class="header" href="#-簡單記法">🎯 簡單記法</a></h3>
+<p><strong>99% 的情況可以這樣理解：</strong></p>
+<ol>
+<li><strong>一個 <code>.rs</code> 檔案 = 一個模組</strong>（最常見，優先使用）</li>
+<li><strong>檔案內可以用 <code>mod {}</code> 創建子模組</strong>（小型輔助功能）</li>
+<li><strong>資料夾 + <code>mod.rs</code> 或同名 <code>.rs</code> = 一個模組</strong>（大型模組）</li>
+</ol>
+<p><strong>快速判斷公式：</strong></p>
+<pre><code>模組 ≈ 檔案（經驗法則，適用大部分情況）
+</code></pre>
+<p><strong>但要知道：</strong></p>
+<ul>
+<li>模組是<strong>邏輯概念</strong>（組織代碼）</li>
+<li>檔案是<strong>物理概念</strong>（.rs 文件）</li>
+<li>它們通常一對一，但可以一對多或多對一</li>
+</ul>
+<p><strong>記住這個就夠了：先把每個檔案當作一個模組，遇到例外再調整！</strong></p>
+<hr />
+<h2 id="檔案與模組的關係"><a class="header" href="#檔案與模組的關係">檔案與模組的關係</a></h2>
+<h3 id="規則-1一個檔案--一個模組標準做法"><a class="header" href="#規則-1一個檔案--一個模組標準做法">規則 1️⃣：一個檔案 = 一個模組（標準做法）</a></h3>
+<pre><code>src/
+├── main.rs          → 模組 crate (根模組)
+├── lib.rs           → 模組 crate (函式庫根模組)
+├── counter.rs       → 模組 counter
+└── utils.rs         → 模組 utils
+</code></pre>
+<h3 id="規則-2資料夾--模組--modrs"><a class="header" href="#規則-2資料夾--模組--modrs">規則 2️⃣：資料夾 = 模組 + mod.rs</a></h3>
+<pre><code>src/
+├── main.rs
+└── database/
+    ├── mod.rs       → 模組 database
+    ├── query.rs     → 模組 database::query
+    └── connection.rs → 模組 database::connection
+</code></pre>
+<p><strong>或使用新語法（推薦）：</strong></p>
+<pre><code>src/
+├── main.rs
+├── database.rs      → 模組 database
+└── database/
+    ├── query.rs     → 模組 database::query
+    └── connection.rs → 模組 database::connection
+</code></pre>
+<hr />
+<h2 id="pub-可見性規則"><a class="header" href="#pub-可見性規則">pub 可見性規則</a></h2>
+<h3 id="-可見性層級"><a class="header" href="#-可見性層級">🔒 可見性層級</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>關鍵字</th><th>說明</th><th>範圍</th></tr></thead><tbody>
+<tr><td>(無)</td><td>私有</td><td>只有同模組可見</td></tr>
+<tr><td><code>pub</code></td><td>公開</td><td>所有地方可見</td></tr>
+<tr><td><code>pub(crate)</code></td><td>crate 內公開</td><td>只有本專案內可見</td></tr>
+<tr><td><code>pub(super)</code></td><td>父模組公開</td><td>只有上一層模組可見</td></tr>
+<tr><td><code>pub(in path)</code></td><td>指定路徑公開</td><td>指定模組路徑可見</td></tr>
+</tbody></table>
+</div>
+<h3 id="範例"><a class="header" href="#範例">範例</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// lib.rs
+mod utils {
+    pub struct Public;           // ✅ 所有地方可見
+    pub(crate) struct CrateOnly; // ✅ 只有本專案可見
+    pub(super) struct ParentOnly; // ✅ 只有 lib.rs 可見
+    struct Private;               // ❌ 只有 utils 模組內可見
+}
+
+pub use utils::Public;  // ✅ 重新導出給外部
+<span class="boring">}</span></code></pre></pre>
+<hr />
+<h2 id="實戰範例"><a class="header" href="#實戰範例">實戰範例</a></h2>
+<h3 id="-範例-1基本專案結構"><a class="header" href="#-範例-1基本專案結構">📁 範例 1：基本專案結構</a></h3>
+<pre><code>my_project/
+├── Cargo.toml
+└── src/
+    ├── main.rs
+    ├── lib.rs
+    ├── counter.rs
+    └── utils.rs
+</code></pre>
+<h4 id="-librs"><a class="header" href="#-librs">📄 <code>lib.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 宣告模組（告訴 Rust 這些檔案存在）
+pub mod counter;
+pub mod utils;
+
+// 重新導出（簡化使用）
+pub use counter::Counter;
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-counterrs"><a class="header" href="#-counterrs">📄 <code>counter.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub struct Counter {
+    count: u32,  // 私有欄位
+}
+
+impl Counter {
+    pub fn new() -&gt; Self {
+        Counter { count: 0 }
+    }
+    
+    pub fn increment(&amp;mut self) {
+        self.count += 1;
+    }
+    
+    pub fn get(&amp;self) -&gt; u32 {
+        self.count
+    }
+}
+
+impl Iterator for Counter {
+    type Item = u32;
+    
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; {
+        self.count += 1;
+        if self.count &lt; 6 {
+            Some(self.count)
+        } else {
+            None
+        }
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-utilsrs"><a class="header" href="#-utilsrs">📄 <code>utils.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub fn add(a: i32, b: i32) -&gt; i32 {
+    a + b
+}
+
+// 只在本專案內可見
+pub(crate) fn internal_helper() {
+    println!("內部輔助函數");
+}
+
+// 私有函數
+fn private_helper() {
+    println!("完全私有");
+}
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-mainrs"><a class="header" href="#-mainrs">📄 <code>main.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust">// 方式 1：使用完整路徑
+use my_project::counter::Counter;
+
+// 方式 2：使用重新導出
+use my_project::Counter;
+
+// 方式 3：導入整個模組
+use my_project::utils;
+
+fn main() {
+    let mut counter = Counter::new();
+    counter.increment();
+    println!("Count: {}", counter.get());
+    
+    // 使用迭代器
+    for num in Counter::new() {
+        println!("{}", num);  // 1, 2, 3, 4, 5
+    }
+    
+    // 使用 utils
+    let sum = utils::add(5, 3);
+    println!("Sum: {}", sum);
+}</code></pre></pre>
+<hr />
+<h3 id="-範例-2複雜的模組結構"><a class="header" href="#-範例-2複雜的模組結構">📁 範例 2：複雜的模組結構</a></h3>
+<pre><code>my_app/
+├── Cargo.toml
+└── src/
+    ├── main.rs
+    ├── lib.rs
+    ├── models.rs          → 模組 models
+    ├── models/
+    │   ├── user.rs        → 模組 models::user
+    │   └── product.rs     → 模組 models::product
+    ├── database.rs        → 模組 database
+    └── database/
+        ├── query.rs       → 模組 database::query
+        └── connection.rs  → 模組 database::connection
+</code></pre>
+<h4 id="-librs-1"><a class="header" href="#-librs-1">📄 <code>lib.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 宣告頂層模組
+pub mod models;
+pub mod database;
+
+// 重新導出常用項目
+pub use models::{User, Product};
+pub use database::Connection;
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-modelsrs"><a class="header" href="#-modelsrs">📄 <code>models.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 宣告子模組
+pub mod user;
+pub mod product;
+
+// 重新導出（讓外部可以用 models::User）
+pub use user::User;
+pub use product::Product;
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-modelsuserrs"><a class="header" href="#-modelsuserrs">📄 <code>models/user.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub struct User {
+    pub id: u32,
+    pub name: String,
+    email: String,  // 私有欄位
+}
+
+impl User {
+    pub fn new(id: u32, name: String, email: String) -&gt; Self {
+        User { id, name, email }
+    }
+    
+    pub fn email(&amp;self) -&gt; &amp;str {
+        &amp;self.email
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-modelsproductrs"><a class="header" href="#-modelsproductrs">📄 <code>models/product.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub struct Product {
+    pub id: u32,
+    pub name: String,
+    pub price: f64,
+}
+
+impl Product {
+    pub fn new(id: u32, name: String, price: f64) -&gt; Self {
+        Product { id, name, price }
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-databasers"><a class="header" href="#-databasers">📄 <code>database.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub mod query;
+pub mod connection;
+
+pub use connection::Connection;
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-databaseconnectionrs"><a class="header" href="#-databaseconnectionrs">📄 <code>database/connection.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub struct Connection {
+    url: String,
+}
+
+impl Connection {
+    pub fn new(url: String) -&gt; Self {
+        Connection { url }
+    }
+    
+    pub fn connect(&amp;self) {
+        println!("連接到: {}", self.url);
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-databasequeryrs"><a class="header" href="#-databasequeryrs">📄 <code>database/query.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use super::connection::Connection;
+
+pub struct Query&lt;'a&gt; {
+    conn: &amp;'a Connection,
+}
+
+impl&lt;'a&gt; Query&lt;'a&gt; {
+    pub fn new(conn: &amp;'a Connection) -&gt; Self {
+        Query { conn }
+    }
+    
+    pub fn execute(&amp;self, sql: &amp;str) {
+        println!("執行 SQL: {}", sql);
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h4 id="-mainrs-1"><a class="header" href="#-mainrs-1">📄 <code>main.rs</code></a></h4>
+<pre><pre class="playground"><code class="language-rust">use my_app::{User, Product, Connection};
+use my_app::database::query::Query;
+
+fn main() {
+    // 使用 models
+    let user = User::new(1, "Alice".to_string(), "alice@example.com".to_string());
+    println!("用戶: {}", user.name);
+    
+    let product = Product::new(1, "筆電".to_string(), 30000.0);
+    println!("產品: {} - ${}", product.name, product.price);
+    
+    // 使用 database
+    let conn = Connection::new("postgresql://localhost".to_string());
+    conn.connect();
+    
+    let query = Query::new(&amp;conn);
+    query.execute("SELECT * FROM users");
+}</code></pre></pre>
+<hr />
+<h2 id="常見模式"><a class="header" href="#常見模式">常見模式</a></h2>
+<h3 id="-模式-1扁平結構小專案"><a class="header" href="#-模式-1扁平結構小專案">🎯 模式 1：扁平結構（小專案）</a></h3>
+<pre><code>src/
+├── main.rs
+├── counter.rs
+├── utils.rs
+└── config.rs
+</code></pre>
+<pre><pre class="playground"><code class="language-rust">// main.rs
+mod counter;
+mod utils;
+mod config;
+
+use counter::Counter;
+
+fn main() {
+    let c = Counter::new();
+}</code></pre></pre>
+<hr />
+<h3 id="-模式-2分層結構中型專案"><a class="header" href="#-模式-2分層結構中型專案">🎯 模式 2：分層結構（中型專案）</a></h3>
+<pre><code>src/
+├── main.rs
+├── lib.rs
+├── models/
+│   ├── mod.rs (或 models.rs)
+│   ├── user.rs
+│   └── product.rs
+├── services/
+│   ├── mod.rs
+│   ├── auth.rs
+│   └── payment.rs
+└── utils/
+    ├── mod.rs
+    └── helpers.rs
+</code></pre>
+<hr />
+<h3 id="-模式-3完整應用結構大型專案"><a class="header" href="#-模式-3完整應用結構大型專案">🎯 模式 3：完整應用結構（大型專案）</a></h3>
+<pre><code>src/
+├── main.rs
+├── lib.rs
+├── models/
+│   ├── mod.rs
+│   ├── user.rs
+│   ├── product.rs
+│   └── order.rs
+├── services/
+│   ├── mod.rs
+│   ├── auth/
+│   │   ├── mod.rs
+│   │   ├── login.rs
+│   │   └── register.rs
+│   └── payment/
+│       ├── mod.rs
+│       ├── stripe.rs
+│       └── paypal.rs
+├── database/
+│   ├── mod.rs
+│   ├── connection.rs
+│   └── migrations/
+│       └── mod.rs
+├── api/
+│   ├── mod.rs
+│   ├── routes.rs
+│   └── handlers.rs
+└── utils/
+    ├── mod.rs
+    ├── validation.rs
+    └── formatting.rs
+</code></pre>
+<hr />
+<h2 id="-重點整理"><a class="header" href="#-重點整理">🔑 重點整理</a></h2>
+<h3 id="-一定要記住"><a class="header" href="#-一定要記住">✅ 一定要記住</a></h3>
+<ol>
+<li><strong>預設私有</strong>：沒有 <code>pub</code> = 只有同模組可用</li>
+<li><strong>一個檔案 = 一個模組</strong></li>
+<li><strong><code>mod</code> 宣告</strong>：要使用其他檔案必須先 <code>mod filename;</code></li>
+<li><strong><code>use</code> 導入</strong>：簡化路徑，讓代碼更簡潔</li>
+<li><strong><code>pub use</code> 重新導出</strong>：為使用者提供簡潔的 API</li>
+</ol>
+<h3 id="-檢查清單"><a class="header" href="#-檢查清單">📋 檢查清單</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+結構體加了 <code>pub</code>？</li>
+<li><input disabled="" type="checkbox"/>
+方法加了 <code>pub</code>？</li>
+<li><input disabled="" type="checkbox"/>
+在 <code>lib.rs</code> 或父模組中宣告了 <code>mod</code>？</li>
+<li><input disabled="" type="checkbox"/>
+需要的話用 <code>pub use</code> 重新導出？</li>
+<li><input disabled="" type="checkbox"/>
+檔案結構清晰易懂？</li>
+</ul>
+<h3 id="-常見錯誤"><a class="header" href="#-常見錯誤">🚫 常見錯誤</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// ❌ 忘記宣告模組
+use counter::Counter;  // 錯誤：找不到 counter
+
+// ✅ 正確
+mod counter;
+use counter::Counter;
+
+// ❌ 結構體沒有 pub
+struct Counter { count: u32 }  // 其他檔案用不到
+
+// ✅ 正確
+pub struct Counter { count: u32 }
+
+// ❌ 欄位沒有 pub，但想直接訪問
+pub struct Counter { count: u32 }
+let c = Counter { count: 5 };  // 錯誤
+
+// ✅ 正確：用建構函數
+pub struct Counter { count: u32 }
+impl Counter {
+    pub fn new() -&gt; Self { Counter { count: 0 } }
+}
+<span class="boring">}</span></code></pre></pre>
+<hr />
+<h2 id="-進階技巧"><a class="header" href="#-進階技巧">🎓 進階技巧</a></h2>
+<h3 id="條件編譯"><a class="header" href="#條件編譯">條件編譯</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>#[cfg(test)]
+mod tests {
+    use super::*;  // 導入父模組的所有項目
+    
+    #[test]
+    fn it_works() {
+        assert_eq!(2 + 2, 4);
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="內聯模組小型輔助模組"><a class="header" href="#內聯模組小型輔助模組">內聯模組（小型輔助模組）</a></h3>
+<pre><pre class="playground"><code class="language-rust">// main.rs
+mod utils {
+    pub fn helper() {
+        println!("輔助函數");
+    }
+}
+
+fn main() {
+    utils::helper();
+}</code></pre></pre>
+<h3 id="路徑簡化"><a class="header" href="#路徑簡化">路徑簡化</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 使用 super 訪問父模組
+use super::Config;
+
+// 使用 crate 從根開始
+use crate::models::User;
+
+// 使用 self 當前模組
+use self::internal::Helper;
+<span class="boring">}</span></code></pre></pre>
+<hr />
+<p><strong>現在你已經掌握 Rust 模組系統了！🎉</strong></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../rust/module.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../rust/rust_crate_guide.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../rust/module.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../rust/rust_crate_guide.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

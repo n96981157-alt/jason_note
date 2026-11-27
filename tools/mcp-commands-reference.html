@@ -1,0 +1,588 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>MCP Commands Reference - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="claude-code-mcp-指令大全"><a class="header" href="#claude-code-mcp-指令大全">Claude Code MCP 指令大全</a></h1>
+<h2 id="-目錄"><a class="header" href="#-目錄">📖 目錄</a></h2>
+<ul>
+<li><a href="#%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95">基本語法</a></li>
+<li><a href="#%E6%A0%B8%E5%BF%83%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7">核心開發工具</a></li>
+<li><a href="#%E6%90%9C%E5%B0%8B%E5%B7%A5%E5%85%B7">搜尋工具</a></li>
+<li><a href="#%E8%B3%87%E6%96%99%E5%BA%AB">資料庫</a></li>
+<li><a href="#devops--%E9%83%A8%E7%BD%B2">DevOps &amp; 部署</a></li>
+<li><a href="#%E5%B0%88%E6%A1%88%E7%AE%A1%E7%90%86">專案管理</a></li>
+<li><a href="#%E9%96%8B%E7%99%BC%E8%BC%94%E5%8A%A9">開發輔助</a></li>
+<li><a href="#%E7%AE%A1%E7%90%86%E6%8C%87%E4%BB%A4">管理指令</a></li>
+<li><a href="#%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC">快速安裝腳本</a></li>
+<li><a href="#%E6%8E%A8%E8%96%A6%E7%B5%84%E5%90%88">推薦組合</a></li>
+</ul>
+<hr />
+<h2 id="基本語法"><a class="header" href="#基本語法">基本語法</a></h2>
+<pre><code class="language-bash"># stdio 傳輸（本地執行）
+claude mcp add &lt;名稱&gt; &lt;執行指令&gt; &lt;參數...&gt;
+
+# HTTP 傳輸（遠端服務）
+claude mcp add --transport http &lt;名稱&gt; &lt;URL&gt;
+
+# 範例
+claude mcp add git npx --yes @cyanheads/git-mcp-server
+claude mcp add --transport http grep https://mcp.grep.app
+</code></pre>
+<hr />
+<h2 id="核心開發工具"><a class="header" href="#核心開發工具">核心開發工具</a></h2>
+<h3 id="檔案系統操作"><a class="header" href="#檔案系統操作">檔案系統操作</a></h3>
+<pre><code class="language-bash"># 必須指定允許存取的目錄
+claude mcp add filesystem npx --yes @modelcontextprotocol/server-filesystem ~/projects
+
+# 多個目錄
+claude mcp add filesystem npx --yes @modelcontextprotocol/server-filesystem ~/projects ~/documents
+</code></pre>
+<h3 id="git-版本控制"><a class="header" href="#git-版本控制">Git 版本控制</a></h3>
+<pre><code class="language-bash"># 使用第三方套件
+claude mcp add git npx --yes @cyanheads/git-mcp-server
+</code></pre>
+<h3 id="github-api"><a class="header" href="#github-api">GitHub API</a></h3>
+<pre><code class="language-bash"># 需要先設定 GitHub Personal Access Token
+export GITHUB_TOKEN="ghp_your_token_here"
+claude mcp add github npx --yes @modelcontextprotocol/server-github
+</code></pre>
+<h3 id="記憶體持久化儲存"><a class="header" href="#記憶體持久化儲存">記憶體/持久化儲存</a></h3>
+<pre><code class="language-bash">claude mcp add memory npx --yes @modelcontextprotocol/server-memory
+</code></pre>
+<h3 id="sequential-thinking"><a class="header" href="#sequential-thinking">Sequential Thinking</a></h3>
+<pre><code class="language-bash">claude mcp add thinking npx --yes @modelcontextprotocol/server-sequential-thinking
+</code></pre>
+<hr />
+<h2 id="搜尋工具"><a class="header" href="#搜尋工具">搜尋工具</a></h2>
+<h3 id="github-程式碼搜尋"><a class="header" href="#github-程式碼搜尋">GitHub 程式碼搜尋</a></h3>
+<pre><code class="language-bash"># HTTP 版本（推薦）
+claude mcp add --transport http grep https://mcp.grep.app
+</code></pre>
+<hr />
+<h2 id="資料庫"><a class="header" href="#資料庫">資料庫</a></h2>
+<h3 id="postgresql"><a class="header" href="#postgresql">PostgreSQL</a></h3>
+<pre><code class="language-bash"># 需要設定資料庫連線字串
+export DATABASE_URL="postgresql://username:password@localhost:5432/database_name"
+claude mcp add postgres npx --yes @henkey/postgres-mcp-server
+</code></pre>
+<hr />
+<h2 id="devops--部署"><a class="header" href="#devops--部署">DevOps &amp; 部署</a></h2>
+<h3 id="docker"><a class="header" href="#docker">Docker</a></h3>
+<pre><code class="language-bash">claude mcp add docker npx --yes mcp-server-docker
+</code></pre>
+<h3 id="vercel"><a class="header" href="#vercel">Vercel</a></h3>
+<pre><code class="language-bash">export VERCEL_TOKEN="your-vercel-token"
+claude mcp add vercel npx --yes @sgrove/mcp-vercel
+</code></pre>
+<h3 id="cloudflare"><a class="header" href="#cloudflare">Cloudflare</a></h3>
+<pre><code class="language-bash">export CLOUDFLARE_API_TOKEN="your-token"
+claude mcp add cloudflare npx --yes @cloudflare/mcp-server-cloudflare
+</code></pre>
+<hr />
+<h2 id="專案管理"><a class="header" href="#專案管理">專案管理</a></h2>
+<h3 id="notion"><a class="header" href="#notion">Notion</a></h3>
+<pre><code class="language-bash">export NOTION_TOKEN="your-notion-integration-token"
+claude mcp add notion npx --yes @notionhq/notion-mcp-server
+</code></pre>
+<h3 id="slack"><a class="header" href="#slack">Slack</a></h3>
+<pre><code class="language-bash">export SLACK_BOT_TOKEN="xoxb-your-token"
+claude mcp add slack npx --yes @modelcontextprotocol/server-slack
+</code></pre>
+<h3 id="sentry"><a class="header" href="#sentry">Sentry</a></h3>
+<pre><code class="language-bash">claude mcp add sentry npx --yes @sentry/mcp-server
+</code></pre>
+<hr />
+<h2 id="開發輔助"><a class="header" href="#開發輔助">開發輔助</a></h2>
+<h3 id="playwright"><a class="header" href="#playwright">Playwright</a></h3>
+<pre><code class="language-bash"># 選項 1: ExecuteAutomation 版本
+claude mcp add playwright npx --yes @executeautomation/playwright-mcp-server
+
+# 選項 2: 官方 Playwright MCP
+claude mcp add playwright npx --yes @playwright/mcp
+
+# 選項 3: Better Playwright MCP
+claude mcp add playwright npx --yes better-playwright-mcp
+</code></pre>
+<h3 id="瀏覽器自動化"><a class="header" href="#瀏覽器自動化">瀏覽器自動化</a></h3>
+<pre><code class="language-bash">claude mcp add browser npx --yes @agent-infra/mcp-server-browser
+</code></pre>
+<hr />
+<h2 id="管理指令"><a class="header" href="#管理指令">管理指令</a></h2>
+<h3 id="基本管理"><a class="header" href="#基本管理">基本管理</a></h3>
+<pre><code class="language-bash"># 列出所有已安裝的 MCP
+claude mcp list
+
+# 檢查連線狀態（詳細）
+claude mcp list --verbose
+
+# 移除 MCP
+claude mcp remove &lt;名稱&gt;
+
+# 查看說明
+claude mcp --help
+</code></pre>
+<h3 id="故障排除"><a class="header" href="#故障排除">故障排除</a></h3>
+<pre><code class="language-bash"># 檢查特定 MCP 狀態
+claude mcp list | grep &lt;名稱&gt;
+
+# 重新安裝 MCP
+claude mcp remove &lt;名稱&gt;
+claude mcp add &lt;名稱&gt; &lt;指令&gt;
+
+# 查看設定檔
+cat ~/.claude/config.json
+</code></pre>
+<hr />
+<h2 id="快速安裝腳本"><a class="header" href="#快速安裝腳本">快速安裝腳本</a></h2>
+<h3 id="基礎開發環境"><a class="header" href="#基礎開發環境">基礎開發環境</a></h3>
+<pre><code class="language-bash">#!/bin/bash
+# basic-setup.sh
+
+echo "Installing basic MCP servers..."
+
+# 核心工具
+claude mcp add filesystem npx --yes @modelcontextprotocol/server-filesystem ~/projects
+claude mcp add memory npx --yes @modelcontextprotocol/server-memory
+
+# Git
+claude mcp add git npx --yes @cyanheads/git-mcp-server
+
+# 搜尋工具
+claude mcp add --transport http grep https://mcp.grep.app
+
+# GitHub（如果有 token）
+if [ -n "$GITHUB_TOKEN" ]; then
+    claude mcp add github npx --yes @modelcontextprotocol/server-github
+else
+    echo "Skipping GitHub MCP - set GITHUB_TOKEN first"
+fi
+
+# Playwright
+claude mcp add playwright npx --yes @executeautomation/playwright-mcp-server
+
+echo "Basic setup complete!"
+claude mcp list
+</code></pre>
+<h3 id="驗證套件存在性腳本"><a class="header" href="#驗證套件存在性腳本">驗證套件存在性腳本</a></h3>
+<pre><code class="language-bash">#!/bin/bash
+# verify-package.sh
+
+# 使用前先驗證套件是否存在
+verify_npm_package() {
+    local package=$1
+    npm view "$package" &gt; /dev/null 2&gt;&amp;1
+    if [ $? -eq 0 ]; then
+        echo "✅ $package exists"
+        return 0
+    else
+        echo "❌ $package does not exist"
+        return 1
+    fi
+}
+
+# 測試套件
+verify_npm_package "@modelcontextprotocol/server-filesystem"
+verify_npm_package "@cyanheads/git-mcp-server"
+verify_npm_package "@executeautomation/playwright-mcp-server"
+</code></pre>
+<hr />
+<h2 id="推薦組合"><a class="header" href="#推薦組合">推薦組合</a></h2>
+<h3 id="-前端開發者"><a class="header" href="#-前端開發者">🎨 前端開發者</a></h3>
+<pre><code class="language-bash"># 必備
+claude mcp add filesystem npx --yes @modelcontextprotocol/server-filesystem ~/projects
+claude mcp add git npx --yes @cyanheads/git-mcp-server
+claude mcp add --transport http grep https://mcp.grep.app
+
+# 部署
+claude mcp add vercel npx --yes @sgrove/mcp-vercel
+
+# 測試
+claude mcp add playwright npx --yes @executeautomation/playwright-mcp-server
+</code></pre>
+<h3 id="-後端開發者"><a class="header" href="#-後端開發者">🔧 後端開發者</a></h3>
+<pre><code class="language-bash"># 必備
+claude mcp add filesystem npx --yes @modelcontextprotocol/server-filesystem ~/projects
+claude mcp add git npx --yes @cyanheads/git-mcp-server
+claude mcp add --transport http grep https://mcp.grep.app
+
+# 資料庫（如果有設定）
+if [ -n "$DATABASE_URL" ]; then
+    claude mcp add postgres npx --yes @henkey/postgres-mcp-server
+fi
+
+# DevOps
+claude mcp add docker npx --yes mcp-server-docker
+</code></pre>
+<h3 id="-全端開發者"><a class="header" href="#-全端開發者">🚀 全端開發者</a></h3>
+<pre><code class="language-bash"># 基礎工具
+claude mcp add filesystem npx --yes @modelcontextprotocol/server-filesystem ~/projects
+claude mcp add git npx --yes @cyanheads/git-mcp-server
+claude mcp add memory npx --yes @modelcontextprotocol/server-memory
+claude mcp add --transport http grep https://mcp.grep.app
+
+# GitHub
+if [ -n "$GITHUB_TOKEN" ]; then
+    claude mcp add github npx --yes @modelcontextprotocol/server-github
+fi
+
+# 開發輔助
+claude mcp add playwright npx --yes @executeautomation/playwright-mcp-server
+claude mcp add browser npx --yes @agent-infra/mcp-server-browser
+
+# 部署
+claude mcp add docker npx --yes mcp-server-docker
+claude mcp add vercel npx --yes @sgrove/mcp-vercel
+</code></pre>
+<hr />
+<h2 id="使用技巧"><a class="header" href="#使用技巧">使用技巧</a></h2>
+<h3 id="1-測試-mcp-連線"><a class="header" href="#1-測試-mcp-連線">1. 測試 MCP 連線</a></h3>
+<pre><code class="language-bash"># 測試所有 MCP
+claude mcp list
+
+# 測試特定功能
+claude "用 grep 搜尋 React hooks 範例"
+claude "用 filesystem 列出 ~/projects 的檔案"
+</code></pre>
+<h3 id="2-驗證套件存在"><a class="header" href="#2-驗證套件存在">2. 驗證套件存在</a></h3>
+<pre><code class="language-bash"># 在安裝前先驗證
+npm search "套件名稱"
+npm view @套件名稱
+
+# 測試執行
+npx --yes @套件名稱 --version
+</code></pre>
+<h3 id="3-環境變數設定"><a class="header" href="#3-環境變數設定">3. 環境變數設定</a></h3>
+<pre><code class="language-bash"># 在 ~/.bashrc 或 ~/.zshrc 加入
+export GITHUB_TOKEN="your-token"
+export DATABASE_URL="postgresql://..."
+export VERCEL_TOKEN="..."
+
+# 重新載入
+source ~/.bashrc
+</code></pre>
+<h3 id="4-別名設定"><a class="header" href="#4-別名設定">4. 別名設定</a></h3>
+<pre><code class="language-bash"># 加速常用指令
+alias cc="claude"
+alias cchat="claude chat"
+alias ccode="claude code"
+alias cmcp="claude mcp"
+</code></pre>
+<hr />
+<h2 id="常見問題"><a class="header" href="#常見問題">常見問題</a></h2>
+<h3 id="q-如何確認套件是否存在"><a class="header" href="#q-如何確認套件是否存在">Q: 如何確認套件是否存在？</a></h3>
+<pre><code class="language-bash"># 方法 1: npm search
+npm search @modelcontextprotocol
+
+# 方法 2: npm view
+npm view @套件名稱
+
+# 方法 3: 直接測試
+npx --yes @套件名稱 --help
+</code></pre>
+<h3 id="q-mcp-連線失敗怎麼辦"><a class="header" href="#q-mcp-連線失敗怎麼辦">Q: MCP 連線失敗怎麼辦？</a></h3>
+<pre><code class="language-bash"># 1. 檢查網路
+curl -I https://mcp.grep.app
+
+# 2. 重新安裝
+claude mcp remove &lt;名稱&gt;
+claude mcp add &lt;名稱&gt; &lt;指令&gt;
+
+# 3. 檢查環境變數
+env | grep TOKEN
+</code></pre>
+<h3 id="q-如何更新-mcp"><a class="header" href="#q-如何更新-mcp">Q: 如何更新 MCP？</a></h3>
+<pre><code class="language-bash"># 移除舊版本
+claude mcp remove &lt;名稱&gt;
+
+# 安裝新版本
+claude mcp add &lt;名稱&gt; npx --yes @latest-version
+</code></pre>
+<h3 id="q-設定檔在哪裡"><a class="header" href="#q-設定檔在哪裡">Q: 設定檔在哪裡？</a></h3>
+<pre><code class="language-bash"># 可能的位置
+~/.claude/config.json
+~/.config/claude-code/config.json
+~/.claude-code/config.json
+
+# 尋找設定檔
+find ~ -name "config.json" -path "*/claude*" 2&gt;/dev/null
+</code></pre>
+<hr />
+<h2 id="確認可用的套件列表"><a class="header" href="#確認可用的套件列表">確認可用的套件列表</a></h2>
+<h3 id="官方套件-modelcontextprotocol"><a class="header" href="#官方套件-modelcontextprotocol">官方套件 (@modelcontextprotocol)</a></h3>
+<ul>
+<li>@modelcontextprotocol/server-filesystem</li>
+<li>@modelcontextprotocol/server-memory</li>
+<li>@modelcontextprotocol/server-github</li>
+<li>@modelcontextprotocol/server-sequential-thinking</li>
+<li>@modelcontextprotocol/server-slack</li>
+</ul>
+<h3 id="第三方套件"><a class="header" href="#第三方套件">第三方套件</a></h3>
+<ul>
+<li>@cyanheads/git-mcp-server</li>
+<li>@henkey/postgres-mcp-server</li>
+<li>@executeautomation/playwright-mcp-server</li>
+<li>@playwright/mcp</li>
+<li>better-playwright-mcp</li>
+<li>@notionhq/notion-mcp-server</li>
+<li>@sentry/mcp-server</li>
+<li>@cloudflare/mcp-server-cloudflare</li>
+<li>@sgrove/mcp-vercel</li>
+<li>@agent-infra/mcp-server-browser</li>
+<li>mcp-server-docker</li>
+</ul>
+<hr />
+<h2 id="更新紀錄"><a class="header" href="#更新紀錄">更新紀錄</a></h2>
+<ul>
+<li>2025-01-27: 移除所有不存在的套件，保留經過驗證的可用套件</li>
+<li>2025-01: 初始版本</li>
+</ul>
+<hr />
+<h2 id="相關資源"><a class="header" href="#相關資源">相關資源</a></h2>
+<ul>
+<li><a href="https://modelcontextprotocol.io">MCP 官方文件</a></li>
+<li><a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code 文件</a></li>
+<li><a href="https://www.npmjs.com">NPM Registry</a> - 驗證套件是否存在</li>
+<li><a href="https://github.com/modelcontextprotocol/servers">GitHub MCP Servers</a> - 官方服務列表</li>
+</ul>
+<hr />
+<h2 id="授權"><a class="header" href="#授權">授權</a></h2>
+<p>本文件為公開參考資料，歡迎自由使用與分享。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../tools/mcp-setup-guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../tools/mcp_engineers_guide.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../tools/mcp-setup-guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../tools/mcp_engineers_guide.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

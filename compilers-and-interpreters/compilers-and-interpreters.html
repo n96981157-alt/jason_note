@@ -1,0 +1,929 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>編譯器與直譯器 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="編譯器與直譯器"><a class="header" href="#編譯器與直譯器">編譯器與直譯器</a></h1>
+<p>本目錄收集了編譯器、直譯器、虛擬機的學習資源、實作教學和專案範例。從零基礎到進階主題，提供完整的學習路徑與實作指引。</p>
+<p><strong>適合對象：</strong></p>
+<ul>
+<li>想了解程式語言如何運作的開發者</li>
+<li>希望實作自己的程式語言或 DSL</li>
+<li>對編譯器最佳化技術感興趣的工程師</li>
+<li>準備相關面試或研究所考試的學生</li>
+</ul>
+<h2 id="目錄結構"><a class="header" href="#目錄結構">目錄結構</a></h2>
+<h3 id="data"><a class="header" href="#data">data/</a></h3>
+<p>包含編譯器與直譯器相關的學習材料和專案實作範例。</p>
+<h3 id="crafting-interpreters中文翻譯"><a class="header" href="#crafting-interpreters中文翻譯">Crafting Interpreters（中文翻譯）</a></h3>
+<p>一本免費且優秀的編譯器和直譯器入門書籍，提供詳細的實踐指導。</p>
+<p><strong>主要內容：</strong></p>
+<ul>
+<li>詞彙分析與語法分析的完整實現</li>
+<li>AST 建構和遞迴下降解析</li>
+<li>變數作用域和環境管理</li>
+<li>函數定義與調用機制</li>
+<li>控制流和迴圈實現</li>
+<li>物件導向語言特性</li>
+</ul>
+<p><strong>學習價值：</strong></p>
+<ul>
+<li>從零開始實現 Lox 語言編譯器</li>
+<li>理解直譯器工作原理</li>
+<li>代碼實例清晰易懂</li>
+<li>適合初學者入門</li>
+</ul>
+<p><strong>資源連結：</strong></p>
+<ul>
+<li><a href="https://shihyu.github.io/crafting_interpreters_zh_tw/">Crafting Interpreters 繁體中文版</a></li>
+<li><a href="https://craftinginterpreters.com/">官方英文版</a></li>
+</ul>
+<h3 id="sicp-計算機程式的構造和解釋python-版本"><a class="header" href="#sicp-計算機程式的構造和解釋python-版本">SICP 計算機程式的構造和解釋（Python 版本）</a></h3>
+<p>經典的計算機科學教材，以 Python 重新編寫，強調程式設計基礎概念。</p>
+<p><strong>主要內容：</strong></p>
+<ul>
+<li>程式語言的設計與實現</li>
+<li>過程抽象 (Procedural Abstraction)</li>
+<li>資料抽象 (Data Abstraction)</li>
+<li>元程式設計 (Metaprogramming)</li>
+<li>編譯器設計基礎</li>
+<li>虛擬機和求值器實現</li>
+</ul>
+<p><strong>學習價值：</strong></p>
+<ul>
+<li>深入理解編程語言的本質</li>
+<li>從直譯器和編譯器角度思考問題</li>
+<li>強調抽象層次和模組化設計</li>
+<li>培養系統思維能力</li>
+</ul>
+<p><strong>資源連結：</strong></p>
+<ul>
+<li><a href="https://shihyu.github.io/sicp-py-zh-tw/">SICP Python 繁體中文版</a></li>
+<li><a href="https://composingprograms.com/">官方英文版</a></li>
+</ul>
+<h2 id="編譯器與直譯器核心概念"><a class="header" href="#編譯器與直譯器核心概念">編譯器與直譯器核心概念</a></h2>
+<h3 id="編譯器的角色"><a class="header" href="#編譯器的角色">編譯器的角色</a></h3>
+<p>編譯器是連接高級語言和作業系統之間的橋樑：</p>
+<p><strong>編譯過程三大階段：</strong></p>
+<ol>
+<li>
+<p><strong>前端 (Frontend)</strong></p>
+<ul>
+<li>詞彙分析 (Lexical Analysis)：源碼 → Token 流</li>
+<li>語法分析 (Syntax Analysis)：Token 流 → AST（抽象語法樹）</li>
+<li>語意分析 (Semantic Analysis)：型別檢查、符號表管理</li>
+</ul>
+</li>
+<li>
+<p><strong>中端 (Middle-end)</strong></p>
+<ul>
+<li>中間表示 (IR) 轉換</li>
+<li>代碼最佳化：循環最佳化、死代碼消除、內聯展開</li>
+<li>控制流分析、資料流分析</li>
+</ul>
+</li>
+<li>
+<p><strong>後端 (Backend)</strong></p>
+<ul>
+<li>代碼生成：IR → 匯編代碼</li>
+<li>暫存器分配</li>
+<li>指令調度</li>
+<li>機器碼生成</li>
+</ul>
+</li>
+</ol>
+<h3 id="直譯器與虛擬機"><a class="header" href="#直譯器與虛擬機">直譯器與虛擬機</a></h3>
+<ul>
+<li><strong>直譯器 (Interpreter)</strong>：逐行執行位元組碼或 AST，無編譯過程</li>
+<li><strong>JIT 編譯 (Just-In-Time)</strong>：運行時動態編譯熱點代碼，結合編譯器和直譯器的優點</li>
+<li><strong>虛擬機 (Virtual Machine)</strong>：提供執行環境和資源管理（如 JVM、Python VM）</li>
+<li><strong>位元組碼 (Bytecode)</strong>：編譯器和直譯器的中間格式</li>
+</ul>
+<h3 id="系統軟體開發關鍵環節"><a class="header" href="#系統軟體開發關鍵環節">系統軟體開發關鍵環節</a></h3>
+<pre><code>源碼 → 詞彙分析 → 語法分析 → 語意分析 → 中間代碼 → 代碼最佳化 → 代碼生成 → 匯編 → 連結 → 可執行檔
+</code></pre>
+<h2 id="編譯器種類"><a class="header" href="#編譯器種類">編譯器種類</a></h2>
+<h3 id="按輸出分類"><a class="header" href="#按輸出分類">按輸出分類</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>類型</th><th>描述</th><th>應用場景</th></tr></thead><tbody>
+<tr><td><strong>原生編譯器</strong></td><td>編譯為機器碼</td><td>C++、Rust、Go</td></tr>
+<tr><td><strong>直譯器</strong></td><td>直接執行源碼或位元組碼</td><td>Python、JavaScript、Ruby</td></tr>
+<tr><td><strong>JIT 編譯器</strong></td><td>運行時編譯</td><td>Java、JavaScript (V8)、C#</td></tr>
+<tr><td><strong>交叉編譯器</strong></td><td>在一個平臺生成另一平臺代碼</td><td>嵌入式開發、ARM 編譯</td></tr>
+</tbody></table>
+</div>
+<h3 id="按技術分類"><a class="header" href="#按技術分類">按技術分類</a></h3>
+<ul>
+<li><strong>靜態編譯</strong>：編譯時進行所有分析與最佳化</li>
+<li><strong>動態編譯</strong>：運行時進行編譯和最佳化</li>
+<li><strong>增量編譯</strong>：只重新編譯改變的部分</li>
+<li><strong>形式化驗證</strong>：證明代碼正確性（如 seL4）</li>
+</ul>
+<h2 id="關鍵學習路徑"><a class="header" href="#關鍵學習路徑">關鍵學習路徑</a></h2>
+<h3 id="1-編譯器基礎從易到難"><a class="header" href="#1-編譯器基礎從易到難">1. 編譯器基礎（從易到難）</a></h3>
+<p><strong>初級：</strong></p>
+<ul>
+<li>詞彙分析和語法分析（正規表示式、有限狀態自動機）</li>
+<li>構建簡單計算器或玩具語言編譯器</li>
+<li>理解 AST 和遞迴下降解析</li>
+</ul>
+<p><strong>中級：</strong></p>
+<ul>
+<li>語意分析與型別檢查</li>
+<li>中間代碼生成</li>
+<li>基本代碼最佳化（常數折疊、死代碼消除）</li>
+</ul>
+<p><strong>進階：</strong></p>
+<ul>
+<li>進階最佳化（迴圈轉換、向量化）</li>
+<li>暫存器分配演算法</li>
+<li>機器碼生成與指令調度</li>
+<li>形式化驗證</li>
+</ul>
+<h3 id="2-語言與工具鏈"><a class="header" href="#2-語言與工具鏈">2. 語言與工具鏈</a></h3>
+<p><strong>常見實現語言：</strong></p>
+<ul>
+<li><strong>C/C++</strong>：傳統編譯器實現（GCC、Clang）</li>
+<li><strong>Rust</strong>：現代編譯器開發（rustc、Cranelift）</li>
+<li><strong>OCaml/Haskell</strong>：函數式編譯器（Reason、GHC）</li>
+<li><strong>Java/Kotlin</strong>：基於 JVM 的編譯器</li>
+<li><strong>Python</strong>：原型設計與教學用途</li>
+</ul>
+<p><strong>編譯器基礎設施：</strong></p>
+<ul>
+<li><strong>LLVM</strong>：模組化編譯器框架</li>
+<li><strong>GCC</strong>：傳統編譯器</li>
+<li><strong>Cranelift</strong>：Rust 寫的快速編譯器</li>
+<li><strong>TVM</strong>：機器學習編譯器</li>
+</ul>
+<p><strong>目標平臺：</strong></p>
+<ul>
+<li><strong>RISC-V</strong>：開放指令集架構</li>
+<li><strong>x86-64</strong>：主流處理器架構</li>
+<li><strong>ARM</strong>：行動與嵌入式系統</li>
+<li><strong>WebAssembly</strong>：瀏覽器與跨平臺</li>
+</ul>
+<h3 id="3-虛擬機與直譯器範例"><a class="header" href="#3-虛擬機與直譯器範例">3. 虛擬機與直譯器範例</a></h3>
+<ul>
+<li><strong>CPython</strong>：Python 官方直譯器（位元組碼）</li>
+<li><strong>JVM</strong>：Java 虛擬機（JIT 編譯）</li>
+<li><strong>V8</strong>：JavaScript 引擎（多層 JIT）</li>
+<li><strong>LuaJIT</strong>：高效能 Lua JIT 編譯器</li>
+<li><strong>WebAssembly VM</strong>：安全沙盒執行環境</li>
+</ul>
+<h2 id="實踐建議"><a class="header" href="#實踐建議">實踐建議</a></h2>
+<h3 id="從零開始的學習順序"><a class="header" href="#從零開始的學習順序">從零開始的學習順序</a></h3>
+<p><strong>第一階段：編譯器基礎</strong></p>
+<ol>
+<li>
+<p>學習理論基礎</p>
+<ul>
+<li>正規表達式與有限狀態機</li>
+<li>上下文無關文法（CFG）</li>
+<li>詞彙分析與語法分析算法</li>
+</ul>
+</li>
+<li>
+<p>實作練習</p>
+<ul>
+<li>簡單計算器（支援四則運算）</li>
+<li>表達式求值器（含變數）</li>
+<li>Lox 語言編譯器（跟隨 Crafting Interpreters）</li>
+</ul>
+</li>
+</ol>
+<p><strong>第二階段：中階技術</strong></p>
+<ol>
+<li>
+<p>語意分析與型別系統</p>
+<ul>
+<li>符號表管理</li>
+<li>型別檢查與推導</li>
+<li>作用域分析</li>
+</ul>
+</li>
+<li>
+<p>中間表示與最佳化</p>
+<ul>
+<li>AST 與 IR 設計</li>
+<li>基礎最佳化（常數折疊、死代碼消除）</li>
+<li>控制流與資料流分析</li>
+</ul>
+</li>
+</ol>
+<p><strong>第三階段：進階主題</strong></p>
+<ol>
+<li>
+<p>代碼生成</p>
+<ul>
+<li>目標機器指令選擇</li>
+<li>暫存器分配</li>
+<li>指令調度</li>
+</ul>
+</li>
+<li>
+<p>進階最佳化</p>
+<ul>
+<li>SSA 形式</li>
+<li>迴圈最佳化</li>
+<li>內聯與逃逸分析</li>
+</ul>
+</li>
+<li>
+<p>現代技術</p>
+<ul>
+<li>JIT 編譯</li>
+<li>垃圾回收</li>
+<li>並行編譯</li>
+</ul>
+</li>
+</ol>
+<h3 id="編譯器開發路線圖"><a class="header" href="#編譯器開發路線圖">編譯器開發路線圖</a></h3>
+<pre><code>編譯原理基礎
+    ↓
+簡單直譯器（Python/JavaScript 子集）
+    ↓
+位元組碼編譯器（編譯到位元組碼）
+    ↓
+原生代碼編譯器（編譯到機器碼）
+    ↓
+最佳化編譯器（加入各種最佳化）
+    ↓
+JIT 編譯器（運行時編譯）
+</code></pre>
+<h2 id="編譯器-vs-直譯器"><a class="header" href="#編譯器-vs-直譯器">編譯器 vs 直譯器</a></h2>
+<h3 id="編譯器優點"><a class="header" href="#編譯器優點">編譯器優點</a></h3>
+<p>✅ 執行速度快（預先編譯為機器碼）
+✅ 代碼最佳化充分
+✅ 錯誤提前發現
+✅ 二進制分發（保護源碼）</p>
+<h3 id="編譯器缺點"><a class="header" href="#編譯器缺點">編譯器缺點</a></h3>
+<p>❌ 編譯時間長
+❌ 缺乏靈活性
+❌ 跨平臺需重新編譯</p>
+<h3 id="直譯器優點"><a class="header" href="#直譯器優點">直譯器優點</a></h3>
+<p>✅ 快速開發迭代
+✅ 動態特性豐富
+✅ 跨平臺自動支援
+✅ 動態除錯和自省</p>
+<h3 id="直譯器缺點"><a class="header" href="#直譯器缺點">直譯器缺點</a></h3>
+<p>❌ 執行速度慢
+❌ 記憶體開銷大
+❌ 無法提前最佳化</p>
+<h2 id="編譯器與直譯器學習資源"><a class="header" href="#編譯器與直譯器學習資源">編譯器與直譯器學習資源</a></h2>
+<h3 id="-入門書籍與教材"><a class="header" href="#-入門書籍與教材">📚 入門書籍與教材</a></h3>
+<p><strong>免費線上資源：</strong></p>
+<ul>
+<li>
+<p><strong><a href="https://shihyu.github.io/crafting_interpreters_zh_tw/">Crafting Interpreters 繁體中文版</a></strong> ⭐ 強力推薦</p>
+<ul>
+<li>從零開始實現 Lox 語言</li>
+<li>包含樹走訪直譯器（Java）和位元組碼虛擬機（C）</li>
+<li>詞彙分析、語法分析、AST、環境管理、閉包實現</li>
+<li>適合完全初學者，代碼清晰易懂</li>
+<li><a href="https://craftinginterpreters.com/">官方英文版</a></li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://shihyu.github.io/sicp-py-zh-tw/">SICP Python 繁體中文版</a></strong></p>
+<ul>
+<li>經典計算機科學教材的 Python 改寫版</li>
+<li>語言設計哲學與抽象思維</li>
+<li>求值器與編譯器基礎</li>
+<li>元語言抽象與程式即資料</li>
+<li><a href="https://composingprograms.com/">官方英文版</a></li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://compilers.iecc.com/crenshaw/">Let's Build a Compiler (Jack Crenshaw)</a></strong></p>
+<ul>
+<li>經典的編譯器教學系列</li>
+<li>遞迴下降解析器</li>
+<li>直接生成彙編代碼</li>
+<li>實用導向</li>
+</ul>
+</li>
+</ul>
+<p><strong>經典教科書：</strong></p>
+<ul>
+<li>
+<p><strong>Dragon Book</strong> - <a href="https://suif.stanford.edu/dragonbook/">Compilers: Principles, Techniques, and Tools</a></p>
+<ul>
+<li>編譯器領域的聖經</li>
+<li>理論完整但較艱深</li>
+<li>適合作為參考書</li>
+</ul>
+</li>
+<li>
+<p><strong>Engineering a Compiler (Cooper &amp; Torczon)</strong></p>
+<ul>
+<li>現代編譯器設計</li>
+<li>重視最佳化技術</li>
+<li>工程實踐導向</li>
+</ul>
+</li>
+<li>
+<p><strong>Modern Compiler Implementation (Appel)</strong></p>
+<ul>
+<li>提供 C/Java/ML 三種語言版本</li>
+<li>Tiger 語言完整實現</li>
+<li>理論與實作兼顧</li>
+</ul>
+</li>
+</ul>
+<h3 id="-線上課程"><a class="header" href="#-線上課程">🎓 線上課程</a></h3>
+<ul>
+<li>
+<p><strong><a href="https://web.stanford.edu/class/cs143/">Stanford CS143: Compilers</a></strong></p>
+<ul>
+<li>史丹佛大學編譯器課程</li>
+<li>Cool 語言編譯器實作</li>
+<li>完整的課程影片與作業</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/">MIT 6.035: Computer Language Engineering</a></strong></p>
+<ul>
+<li>MIT 開放課程</li>
+<li>Decaf 語言編譯器</li>
+<li>進階最佳化技術</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://www.buildyourownlisp.com/">Building a LISP</a></strong></p>
+<ul>
+<li>用 C 實現 LISP 直譯器</li>
+<li>從解析到求值的完整過程</li>
+</ul>
+</li>
+</ul>
+<h3 id="-編譯器框架與專案"><a class="header" href="#-編譯器框架與專案">🛠️ 編譯器框架與專案</a></h3>
+<p><strong>產業級框架：</strong></p>
+<ul>
+<li>
+<p><strong><a href="https://llvm.org/">LLVM</a></strong> - 模組化編譯器基礎架構</p>
+<ul>
+<li><a href="https://llvm.org/docs/tutorial/">LLVM Tutorial</a> - Kaleidoscope 語言教學</li>
+<li>SSA 中間表示</li>
+<li>強大的最佳化 Pass 系統</li>
+<li>多目標平臺支援</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://gcc.gnu.org/">GCC</a></strong> - GNU 編譯器集合</p>
+<ul>
+<li>C/C++/Fortran/Ada 等多語言支援</li>
+<li>GIMPLE 中間表示</li>
+<li><a href="https://gcc.gnu.org/onlinedocs/gccint/">GCC Internals</a></li>
+</ul>
+</li>
+</ul>
+<p><strong>現代編譯器專案：</strong></p>
+<ul>
+<li>
+<p><strong><a href="https://github.com/rust-lang/rust">Rust 編譯器 (rustc)</a></strong></p>
+<ul>
+<li><a href="https://rustc-dev-guide.rust-lang.org/">Rustc Dev Guide</a> - 編譯器開發指南</li>
+<li>借用檢查器與生命週期分析</li>
+<li>MIR（中階中間表示）設計</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://github.com/bytecodealliance/cranelift">Cranelift</a></strong></p>
+<ul>
+<li>Rust 實現的快速代碼生成器</li>
+<li>用於 WebAssembly 和 Rust</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://bellard.org/tcc/">TinyCC (TCC)</a></strong></p>
+<ul>
+<li>極小的 C 編譯器</li>
+<li>編譯速度極快</li>
+<li>適合學習 C 編譯器實現</li>
+</ul>
+</li>
+</ul>
+<h3 id="-直譯器實作資源"><a class="header" href="#-直譯器實作資源">💻 直譯器實作資源</a></h3>
+<p><strong>直譯器教學專案：</strong></p>
+<ul>
+<li>
+<p><strong><a href="https://interpreterbook.com/">Write an Interpreter in Go</a></strong></p>
+<ul>
+<li>Monkey 語言直譯器</li>
+<li>用 Go 實現</li>
+<li>詞彙分析、語法分析、求值</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://www.buildyourownlisp.com/">Build Your Own Lisp in C</a></strong></p>
+<ul>
+<li>從零開始的 LISP 直譯器</li>
+<li>理解 S-表達式與求值</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://github.com/kanaka/mal">mal (Make a Lisp)</a></strong></p>
+<ul>
+<li>用任何語言實現 LISP</li>
+<li>支援超過 80 種語言版本</li>
+<li>逐步引導的教學</li>
+</ul>
+</li>
+</ul>
+<p><strong>虛擬機設計：</strong></p>
+<ul>
+<li>
+<p><strong><a href="https://www.jmeiners.com/lc3-vm/">Write a Simple 16-bit VM</a></strong></p>
+<ul>
+<li>LC-3 虛擬機實現</li>
+<li>理解指令集與執行循環</li>
+</ul>
+</li>
+<li>
+<p><strong><a href="https://www.aosabook.org/en/500L/a-python-interpreter-written-in-python.html">A Python Interpreter Written in Python</a></strong></p>
+<ul>
+<li>Byterun：Python 位元組碼直譯器</li>
+<li>理解 CPython 內部運作</li>
+</ul>
+</li>
+</ul>
+<h3 id="-進階主題"><a class="header" href="#-進階主題">🔬 進階主題</a></h3>
+<p><strong>最佳化技術：</strong></p>
+<ul>
+<li><strong><a href="https://pfalcon.github.io/ssabook/latest/book-full.pdf">SSA Book</a></strong> - Static Single Assignment 形式</li>
+<li><strong><a href="https://www.clear.rice.edu/comp512/">Optimizing Compilers</a></strong> - Rice 大學課程</li>
+</ul>
+<p><strong>型別系統：</strong></p>
+<ul>
+<li><strong><a href="http://lucacardelli.name/Topics/TypeSystems/">Type Systems</a></strong> - Luca Cardelli</li>
+<li><strong><a href="https://www.cis.upenn.edu/~bcpierce/tapl/">Types and Programming Languages (TAPL)</a></strong> - Benjamin Pierce</li>
+</ul>
+<p><strong>垃圾回收：</strong></p>
+<ul>
+<li><strong><a href="https://gchandbook.org/">The Garbage Collection Handbook</a></strong></li>
+<li><strong><a href="https://journal.stuffwithstuff.com/2013/12/08/babys-first-garbage-collector/">Baby's First Garbage Collector</a></strong></li>
+</ul>
+<h3 id="-實作練習建議"><a class="header" href="#-實作練習建議">🎯 實作練習建議</a></h3>
+<p><strong>初學者專案（1-2 週）：</strong></p>
+<ol>
+<li>正規表達式引擎（詞彙分析基礎）</li>
+<li>JSON/INI 解析器（練習遞迴下降）</li>
+<li>簡單計算器（含變數）</li>
+<li>Lisp 子集直譯器</li>
+</ol>
+<p><strong>中階專案（4-8 週）：</strong></p>
+<ol>
+<li>Lox 語言完整實現（跟隨 Crafting Interpreters）</li>
+<li>Scheme 子集編譯器</li>
+<li>Stack-based 虛擬機</li>
+<li>簡單型別推導系統</li>
+</ol>
+<p><strong>進階專案（12+ 週）：</strong></p>
+<ol>
+<li>LLVM 前端（自定義語言 → LLVM IR）</li>
+<li>JIT 編譯器（結合直譯與編譯）</li>
+<li>增量編譯器（如 TypeScript）</li>
+<li>帶 GC 的語言實現</li>
+</ol>
+<h3 id="-社群與論壇"><a class="header" href="#-社群與論壇">🌐 社群與論壇</a></h3>
+<ul>
+<li><strong><a href="https://www.reddit.com/r/Compilers/">/r/Compilers</a></strong> - Reddit 編譯器社群</li>
+<li><strong><a href="https://discourse.llvm.org/">LLVM Discourse</a></strong> - LLVM 官方論壇</li>
+<li><strong><a href="https://godbolt.org/">Compiler Explorer (Godbolt)</a></strong> - 線上編譯器探索工具</li>
+</ul>
+<h2 id="編譯器相關延伸閱讀"><a class="header" href="#編譯器相關延伸閱讀">編譯器相關延伸閱讀</a></h2>
+<h3 id="編譯器工具鏈"><a class="header" href="#編譯器工具鏈">編譯器工具鏈</a></h3>
+<ul>
+<li><a href="../tools/llvm_guide.html">LLVM 編譯器架構與語言效能深度解析</a></li>
+<li><a href="../tools/cross-compiler-llvm-gcc-guide.html">Cross Compiler 與 LLVM vs GCC 完整解析</a></li>
+<li><a href="../kernel/linker-loader-guide.html">Linker and Loader Guide</a></li>
+</ul>
+<h3 id="虛擬機與執行時環境"><a class="header" href="#虛擬機與執行時環境">虛擬機與執行時環境</a></h3>
+<ul>
+<li><a href="../web/wasm_compatibility_guide.html">WebAssembly 相容性與載入器完整指南</a></li>
+<li><a href="../web/webassembly_complete_guide.html">WebAssembly (WASM) 完整開發指南</a></li>
+</ul>
+<h1 id="線上編譯器--ide--編譯器分析工具整理"><a class="header" href="#線上編譯器--ide--編譯器分析工具整理">線上編譯器 / IDE / 編譯器分析工具整理</a></h1>
+<p>本表整理常用的線上程式編譯、執行與反組譯工具，依用途分成兩大類：</p>
+<ol>
+<li><strong>多語言線上編譯器 / IDE</strong></li>
+<li><strong>編譯器產物分析（組語 / 反組譯）</strong></li>
+</ol>
+<hr />
+<h2 id="一支援多種程式語言的線上編譯器--ide"><a class="header" href="#一支援多種程式語言的線上編譯器--ide">一、支援多種程式語言的線上編譯器 / IDE</a></h2>
+<p>這類平台主要用來 <strong>編譯、執行程式碼</strong>，快速測試語法或分享程式碼片段。</p>
+<div class="table-wrapper"><table><thead><tr><th>網站名稱</th><th>主要特色</th><th>支援語言數量</th></tr></thead><tbody>
+<tr><td><a href="https://www.jdoodle.com/">JDoodle</a></td><td>簡潔、易用，支援執行及 API 呼叫</td><td>超過 <strong>88</strong> 種語言</td></tr>
+<tr><td><a href="https://www.ideone.com/">Ideone</a></td><td>老牌線上編譯器，適合快速測試程式碼片段</td><td>超過 <strong>60</strong> 種語言</td></tr>
+<tr><td><a href="https://replit.com/">Replit</a></td><td>完整線上 IDE，支援專案結構、協作、部署</td><td>超過 <strong>60</strong> 種語言與框架</td></tr>
+<tr><td><a href="https://wandbox.org/">Wandbox</a></td><td>專注在 C++ 多版本、多編譯器測試（GCC / Clang）</td><td>多種語言（主打 C/C++）</td></tr>
+</tbody></table>
+</div>
+<h3 id="補充推薦"><a class="header" href="#補充推薦">💡補充推薦</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>網站名稱</th><th>特色補充</th></tr></thead><tbody>
+<tr><td><a href="https://www.onlinegdb.com/">OnlineGDB</a></td><td>支援 <strong>除錯器 (Debugger)</strong>，可逐步執行、觀察變數（C/C++/Java/Python）</td></tr>
+<tr><td><a href="https://paiza.io/">Paiza.IO</a></td><td>免登入快速執行程式，速度快</td></tr>
+<tr><td><a href="https://glot.io/">Glot.io</a></td><td>支援 API，可用來當作「線上沙盒」執行程式碼</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="二編譯器輸出分析組合語言--反組譯器"><a class="header" href="#二編譯器輸出分析組合語言--反組譯器">二、編譯器輸出分析（組合語言 / 反組譯器）</a></h2>
+<p>這類網站著重於 <strong>研究編譯器產生的機器碼</strong>，適合系統工程師、逆向工程、優化分析。</p>
+<div class="table-wrapper"><table><thead><tr><th>網站名稱</th><th>主要特色</th><th>支援語言 / 目標</th></tr></thead><tbody>
+<tr><td><a href="https://godbolt.org/">Compiler Explorer (Godbolt)</a></td><td>即時顯示不同編譯器輸出的組合語言；常用於 C++ 優化分析</td><td>C/C++, Rust, Go, Zig, D, C#, Python 等</td></tr>
+<tr><td><a href="https://dogbolt.org/">Decompiler Explorer (Dogbolt.org)</a></td><td>同一個二進位檔可用多種反組譯器分析輸出（Ghidra / IDA / Hex-Rays 等）</td><td>ELF, PE, Mach-O 等多種格式</td></tr>
+<tr><td><a href="https://www.decompiler.com/">Online Java Decompiler</a></td><td>專門將 <code>.class</code> / <code>.jar</code> 反組譯回 Java 原始碼</td><td>Java bytecode</td></tr>
+</tbody></table>
+</div>
+<h3 id="補充推薦逆向工具"><a class="header" href="#補充推薦逆向工具">💡補充推薦（逆向工具）</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>工具名稱</th><th>特色</th></tr></thead><tbody>
+<tr><td><a href="https://godbolt.org/">Godbolt Rust MIR / LLVM IR</a></td><td>Godbolt 除了組語，也能顯示 Rust MIR、LLVM IR，用於學習編譯流程</td></tr>
+<tr><td><a href="https://mbebenita.github.io/WasmExplorer/">WebAssembly Explorer</a></td><td>將 C/C++ 轉成 WASM，查看編譯細節</td></tr>
+<tr><td><a href="https://www.jsfuck.com/">JSFuck</a> / <a href="https://babeljs.io/repl">Babel Repl</a></td><td>適合看 JS 如何被轉換、壓縮、混淆</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="三用途總結"><a class="header" href="#三用途總結">三、用途總結</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>用途</th><th>推薦工具</th></tr></thead><tbody>
+<tr><td><strong>快速跑程式碼 / 多語言支援</strong></td><td>Replit、JDoodle、Ideone、Paiza、OnlineGDB</td></tr>
+<tr><td><strong>研究編譯器行為（組合語言）</strong></td><td>Compiler Explorer (Godbolt)</td></tr>
+<tr><td><strong>研究二進位、反組譯、逆向工程</strong></td><td>Decompiler Explorer、Ghidra（需本地）</td></tr>
+<tr><td><strong>測試 C/C++ 不同編譯器 / ABI</strong></td><td>Wandbox、Godbolt</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="編譯器開發實用工具"><a class="header" href="#編譯器開發實用工具">編譯器開發實用工具</a></h2>
+<h3 id="解析器生成器-parser-generators"><a class="header" href="#解析器生成器-parser-generators">解析器生成器 (Parser Generators)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>工具</th><th>語言</th><th>特色</th></tr></thead><tbody>
+<tr><td><strong><a href="https://www.antlr.org/">ANTLR</a></strong></td><td>Java/C#/Python/C++/Go</td><td>強大的 LL(*) 解析器，支援多種目標語言</td></tr>
+<tr><td><strong><a href="https://www.gnu.org/software/bison/">Bison</a></strong></td><td>C/C++</td><td>GNU 項目，LALR 解析器生成器</td></tr>
+<tr><td><strong><a href="http://dinosaur.compilertools.net/">Yacc</a></strong></td><td>C</td><td>經典的 LALR 解析器</td></tr>
+<tr><td><strong><a href="https://pegjs.org/">PEG.js</a></strong></td><td>JavaScript</td><td>PEG 解析器，適合 JS 生態</td></tr>
+<tr><td><strong><a href="https://pest.rs/">Pest</a></strong></td><td>Rust</td><td>Rust 的 PEG 解析器</td></tr>
+<tr><td><strong><a href="https://tree-sitter.github.io/tree-sitter/">Tree-sitter</a></strong></td><td>多語言</td><td>增量解析器，用於編輯器與代碼分析</td></tr>
+</tbody></table>
+</div>
+<h3 id="詞彙分析工具-lexer-generators"><a class="header" href="#詞彙分析工具-lexer-generators">詞彙分析工具 (Lexer Generators)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>工具</th><th>語言</th><th>特色</th></tr></thead><tbody>
+<tr><td><strong><a href="https://github.com/westes/flex">Flex</a></strong></td><td>C/C++</td><td>Fast Lexical Analyzer，業界標準</td></tr>
+<tr><td><strong><a href="http://dinosaur.compilertools.net/">Lex</a></strong></td><td>C</td><td>經典詞彙分析器生成器</td></tr>
+<tr><td><strong><a href="https://www.genivia.com/doc/reflex/html/">RE/flex</a></strong></td><td>C++</td><td>現代化的 Flex 替代品</td></tr>
+</tbody></table>
+</div>
+<h3 id="中間表示與最佳化框架"><a class="header" href="#中間表示與最佳化框架">中間表示與最佳化框架</a></h3>
+<ul>
+<li><strong><a href="https://llvm.org/">LLVM</a></strong> - 模組化編譯器框架，SSA 形式</li>
+<li><strong><a href="https://mlir.llvm.org/">MLIR</a></strong> - 多層次中間表示（用於機器學習編譯器）</li>
+<li><strong><a href="https://www.graalvm.org/">Graal</a></strong> - 多語言 JIT 編譯器</li>
+<li><strong><a href="https://cranelift.dev/">Cranelift</a></strong> - 快速代碼生成器（Rust）</li>
+</ul>
+<h3 id="除錯與分析工具"><a class="header" href="#除錯與分析工具">除錯與分析工具</a></h3>
+<ul>
+<li><strong><a href="https://valgrind.org/">Valgrind</a></strong> - 記憶體檢查與性能分析</li>
+<li><strong><a href="https://www.gnu.org/software/gdb/">GDB</a></strong> - GNU 除錯器</li>
+<li><strong><a href="https://lldb.llvm.org/">LLDB</a></strong> - LLVM 除錯器</li>
+<li><strong><a href="https://perf.wiki.kernel.org/">perf</a></strong> - Linux 性能分析</li>
+<li><strong><a href="https://www.brendangregg.com/flamegraphs.html">Flamegraph</a></strong> - 視覺化性能分析</li>
+</ul>
+<hr />
+<h2 id="快速參考"><a class="header" href="#快速參考">快速參考</a></h2>
+<h3 id="編譯器實作核心步驟"><a class="header" href="#編譯器實作核心步驟">編譯器實作核心步驟</a></h3>
+<pre><code>1. 詞彙分析 (Lexical Analysis)
+   輸入：源代碼字串
+   輸出：Token 流
+   工具：手寫/Flex/Lex
+
+2. 語法分析 (Syntax Analysis)
+   輸入：Token 流
+   輸出：抽象語法樹 (AST)
+   方法：遞迴下降/LL/LR/PEG
+   工具：手寫/ANTLR/Bison
+
+3. 語意分析 (Semantic Analysis)
+   - 符號表建立與查詢
+   - 型別檢查
+   - 作用域解析
+   輸出：帶標註的 AST
+
+4. 中間代碼生成 (IR Generation)
+   輸入：AST
+   輸出：中間表示（如 LLVM IR、三地址碼）
+
+5. 最佳化 (Optimization)
+   - 控制流分析（CFG）
+   - 資料流分析（DFA）
+   - SSA 轉換
+   - 常見優化：
+     * 常數折疊
+     * 死代碼消除
+     * 公共子表達式消除
+     * 迴圈不變量外提
+     * 內聯
+
+6. 代碼生成 (Code Generation)
+   - 指令選擇
+   - 暫存器分配
+   - 指令調度
+   輸出：組合語言或機器碼
+</code></pre>
+<h3 id="常見文法類型"><a class="header" href="#常見文法類型">常見文法類型</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>文法類型</th><th>解析方法</th><th>特點</th><th>適用場景</th></tr></thead><tbody>
+<tr><td><strong>LL(1)</strong></td><td>遞迴下降</td><td>左到右掃描，最左推導</td><td>手寫解析器</td></tr>
+<tr><td><strong>LR(1)</strong></td><td>移進-歸約</td><td>左到右掃描，最右推導</td><td>解析器生成器</td></tr>
+<tr><td><strong>LALR(1)</strong></td><td>LR 簡化版</td><td>狀態數較少</td><td>Yacc/Bison</td></tr>
+<tr><td><strong>PEG</strong></td><td>Packrat</td><td>有序選擇，無歧義</td><td>現代解析器</td></tr>
+</tbody></table>
+</div>
+<h3 id="中間表示形式"><a class="header" href="#中間表示形式">中間表示形式</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>IR 類型</th><th>代表</th><th>特點</th></tr></thead><tbody>
+<tr><td><strong>AST</strong></td><td>抽象語法樹</td><td>高階，保留語法結構</td></tr>
+<tr><td><strong>三地址碼</strong></td><td>x = y op z</td><td>簡單，易於最佳化</td></tr>
+<tr><td><strong>SSA</strong></td><td>Static Single Assignment</td><td>每個變數只賦值一次</td></tr>
+<tr><td><strong>CPS</strong></td><td>Continuation-Passing Style</td><td>函數式風格</td></tr>
+<tr><td><strong>字節碼</strong></td><td>JVM bytecode, Python bytecode</td><td>便於直譯執行</td></tr>
+</tbody></table>
+</div>
+<h3 id="型別系統分類"><a class="header" href="#型別系統分類">型別系統分類</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>分類維度</th><th>類型</th><th>範例語言</th></tr></thead><tbody>
+<tr><td><strong>型別檢查時機</strong></td><td>靜態</td><td>C, Java, Rust, Haskell</td></tr>
+<tr><td></td><td>動態</td><td>Python, JavaScript, Ruby</td></tr>
+<tr><td><strong>型別強度</strong></td><td>強型別</td><td>Java, Python, Haskell</td></tr>
+<tr><td></td><td>弱型別</td><td>C, JavaScript</td></tr>
+<tr><td><strong>型別推導</strong></td><td>顯式</td><td>C, Java</td></tr>
+<tr><td></td><td>隱式</td><td>Haskell, OCaml, Rust（部分）</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="學習路線圖總結"><a class="header" href="#學習路線圖總結">學習路線圖總結</a></h2>
+<pre><code>階段 1: 基礎理論（2-4 週）
+├─ 自動機理論與形式語言
+├─ 正規表達式與 DFA/NFA
+└─ 上下文無關文法
+
+階段 2: 前端開發（4-8 週）
+├─ 詞彙分析器實作
+├─ 語法分析器實作（遞迴下降）
+├─ AST 設計與走訪
+└─ 符號表與作用域
+
+階段 3: 語意與型別（4-6 週）
+├─ 型別檢查
+├─ 型別推導（Hindley-Milner）
+└─ 錯誤恢復與報告
+
+階段 4: 中端技術（6-8 週）
+├─ IR 設計（三地址碼、SSA）
+├─ 控制流圖（CFG）
+├─ 資料流分析
+└─ 基礎最佳化
+
+階段 5: 後端開發（8-12 週）
+├─ 指令選擇
+├─ 暫存器分配（圖著色）
+├─ 指令調度
+└─ 代碼發射
+
+階段 6: 進階主題（持續學習）
+├─ JIT 編譯
+├─ 垃圾回收
+├─ 並行編譯
+└─ 特定領域最佳化
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../network/linux_network_api_reference.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../compilers-and-interpreters/language-comparison-full.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../network/linux_network_api_reference.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../compilers-and-interpreters/language-comparison-full.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

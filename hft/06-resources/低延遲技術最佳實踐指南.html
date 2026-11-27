@@ -1,0 +1,958 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>低延遲技術最佳實踐指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+        <link rel="stylesheet" href="../../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="低延遲技術最佳實踐指南"><a class="header" href="#低延遲技術最佳實踐指南">低延遲技術最佳實踐指南</a></h1>
+<blockquote>
+<p>Building Low Latency Applications with C++ - 高頻交易系統核心技術手冊</p>
+</blockquote>
+<hr />
+<h2 id="-目錄"><a class="header" href="#-目錄">📋 目錄</a></h2>
+<ol>
+<li><a href="#%E7%B0%A1%E4%BB%8B">簡介</a></li>
+<li><a href="#%E5%BB%B6%E9%81%B2%E7%9B%AE%E6%A8%99%E8%88%87%E6%B8%AC%E9%87%8F">延遲目標與測量</a></li>
+<li><a href="#%E6%A0%B8%E5%BF%83%E8%B3%87%E6%96%99%E7%B5%90%E6%A7%8B">核心資料結構</a></li>
+<li><a href="#%E8%A8%98%E6%86%B6%E9%AB%94%E7%AE%A1%E7%90%86">記憶體管理</a></li>
+<li><a href="#%E5%9F%B7%E8%A1%8C%E7%B7%92%E7%AE%A1%E7%90%86">執行緒管理</a></li>
+<li><a href="#%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96">網路優化</a></li>
+<li><a href="#%E6%97%A5%E8%AA%8C%E7%B3%BB%E7%B5%B1">日誌系統</a></li>
+<li><a href="#%E7%B7%A8%E8%AD%AF%E5%99%A8%E5%84%AA%E5%8C%96">編譯器優化</a></li>
+<li><a href="#%E7%A1%AC%E9%AB%94%E8%AA%BF%E5%84%AA">硬體調優</a></li>
+<li><a href="#%E6%80%A7%E8%83%BD%E6%B8%AC%E8%A9%A6%E8%88%87%E7%9B%A3%E6%8E%A7">性能測試與監控</a></li>
+</ol>
+<hr />
+<h2 id="簡介"><a class="header" href="#簡介">簡介</a></h2>
+<p>本指南整合了高頻交易系統開發中的所有關鍵低延遲技術，涵蓋從應用層到硬體層的完整優化策略。</p>
+<h3 id="目標讀者"><a class="header" href="#目標讀者">目標讀者</a></h3>
+<ul>
+<li>高頻交易系統開發者</li>
+<li>即時系統工程師</li>
+<li>C++ 效能優化工程師</li>
+<li>量化交易基礎設施團隊</li>
+</ul>
+<h3 id="延遲等級定義"><a class="header" href="#延遲等級定義">延遲等級定義</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>延遲範圍</th><th>等級</th><th>典型應用場景</th></tr></thead><tbody>
+<tr><td><strong>&lt; 1μs</strong></td><td>極低延遲</td><td>交易所撮合引擎核心邏輯</td></tr>
+<tr><td><strong>1-10μs</strong></td><td>超低延遲</td><td>訂單簿更新、市場數據處理</td></tr>
+<tr><td><strong>10-100μs</strong></td><td>低延遲</td><td>端到端訂單往返（同機房）</td></tr>
+<tr><td><strong>100-1000μs</strong></td><td>一般延遲</td><td>跨城市訂單往返</td></tr>
+<tr><td><strong>&gt; 1ms</strong></td><td>不可接受</td><td>需要優化</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="延遲目標與測量"><a class="header" href="#延遲目標與測量">延遲目標與測量</a></h2>
+<h3 id="1-測量基礎設施"><a class="header" href="#1-測量基礎設施">1. 測量基礎設施</a></h3>
+<pre><code class="language-cpp">// 使用 RDTSC（讀取時間戳記計數器）測量 CPU 週期
+inline uint64_t rdtsc() {
+    unsigned int lo, hi;
+    __asm__ __volatile__ ("rdtsc" : "=a" (lo), "=d" (hi));
+    return ((uint64_t)hi &lt;&lt; 32) | lo;
+}
+
+// 使用範例：測量函式延遲
+uint64_t start = rdtsc();
+process_order();  // 待測量的操作
+uint64_t end = rdtsc();
+uint64_t cycles = end - start;  // CPU 週期數
+
+// 換算為奈秒（假設 CPU 頻率 3.0 GHz）
+double ns = (cycles / 3.0);
+</code></pre>
+<h3 id="2-延遲測量最佳實踐"><a class="header" href="#2-延遲測量最佳實踐">2. 延遲測量最佳實踐</a></h3>
+<h4 id="-正確做法"><a class="header" href="#-正確做法">✅ 正確做法</a></h4>
+<pre><code class="language-cpp">// 使用高精度時鐘
+#include "common/time_utils.h"
+
+Nanos start = getCurrentNanos();
+process_order();
+Nanos latency = getCurrentNanos() - start;
+
+// 記錄到延遲直方圖（P50/P99/P99.9）
+latency_histogram.record(latency);
+</code></pre>
+<h4 id="-常見錯誤"><a class="header" href="#-常見錯誤">❌ 常見錯誤</a></h4>
+<pre><code class="language-cpp">// 錯誤 1：使用低精度時鐘
+auto start = std::chrono::system_clock::now();  // 精度不足
+
+// 錯誤 2：在關鍵路徑中記錄日誌
+logger.log("Order processed in %d ns\n", latency);  // 增加延遲
+
+// 錯誤 3：只測量平均值
+double avg_latency = total_latency / count;  // 忽略尾部延遲
+</code></pre>
+<h3 id="3-關鍵指標"><a class="header" href="#3-關鍵指標">3. 關鍵指標</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>指標</th><th>說明</th><th>目標值</th></tr></thead><tbody>
+<tr><td><strong>P50（中位數）</strong></td><td>50% 的請求延遲低於此值</td><td>&lt; 10μs</td></tr>
+<tr><td><strong>P99</strong></td><td>99% 的請求延遲低於此值</td><td>&lt; 50μs</td></tr>
+<tr><td><strong>P99.9</strong></td><td>99.9% 的請求延遲低於此值</td><td>&lt; 100μs</td></tr>
+<tr><td><strong>最大延遲</strong></td><td>最差情況延遲</td><td>&lt; 500μs</td></tr>
+<tr><td><strong>抖動（Jitter）</strong></td><td>P99 - P50</td><td>&lt; 40μs</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="核心資料結構"><a class="header" href="#核心資料結構">核心資料結構</a></h2>
+<h3 id="1-lock-free-queue無鎖佇列"><a class="header" href="#1-lock-free-queue無鎖佇列">1. Lock-Free Queue（無鎖佇列）</a></h3>
+<h4 id="設計原則"><a class="header" href="#設計原則">設計原則</a></h4>
+<ul>
+<li><strong>SPSC（Single Producer Single Consumer）</strong>：避免複雜的同步機制</li>
+<li><strong>Ring Buffer</strong>：固定大小，避免動態記憶體分配</li>
+<li><strong>原子操作</strong>：使用 <code>std::atomic</code> 保證可見性</li>
+</ul>
+<h4 id="實作要點"><a class="header" href="#實作要點">實作要點</a></h4>
+<pre><code class="language-cpp">template&lt;typename T&gt;
+class LFQueue {
+public:
+    LFQueue(size_t size) : store_(size, T()) {}
+
+    // Producer: 取得下一個可寫入位置
+    T* getNextToWriteTo() noexcept {
+        return &amp;store_[next_write_index_];
+    }
+
+    // Producer: 更新寫入索引
+    void updateWriteIndex() noexcept {
+        next_write_index_ = (next_write_index_ + 1) % store_.size();
+        num_elements_++;  // 原子遞增
+    }
+
+    // Consumer: 取得下一個可讀取的元素
+    const T* getNextToRead() const noexcept {
+        return (size() ? &amp;store_[next_read_index_] : nullptr);
+    }
+
+    // Consumer: 更新讀取索引
+    void updateReadIndex() noexcept {
+        next_read_index_ = (next_read_index_ + 1) % store_.size();
+        num_elements_--;  // 原子遞減
+    }
+
+private:
+    std::vector&lt;T&gt; store_;  // Ring Buffer
+    std::atomic&lt;size_t&gt; next_write_index_ = {0};
+    std::atomic&lt;size_t&gt; next_read_index_ = {0};
+    std::atomic&lt;size_t&gt; num_elements_ = {0};
+};
+</code></pre>
+<h4 id="效能特性"><a class="header" href="#效能特性">效能特性</a></h4>
+<ul>
+<li><strong>入列/出列延遲</strong>：
+<ul>
+<li>理想情況 (高頻 CPU, 熱 Cache): 10-50ns</li>
+<li>實際測量 (包含 RDTSC 開銷): 50-200ns</li>
+<li>CPU 頻率影響: 低頻 CPU 延遲成比例增加</li>
+<li><strong>驗證數據</strong>: 實測 @ 5.5GHz P50 = 11-14ns, @ 1.1GHz P50 = 57-182ns</li>
+</ul>
+</li>
+<li><strong>無鎖設計</strong>：避免 Mutex 開銷（~25ns per lock）</li>
+<li><strong>Cache 友善</strong>：連續記憶體存取</li>
+<li><strong>alignas(64) 效果</strong>: 多執行緒情況下效能提升 50-70% (實測驗證)</li>
+</ul>
+<h4 id="-cache-false-sharing-風險"><a class="header" href="#-cache-false-sharing-風險">⚠️ Cache False Sharing 風險</a></h4>
+<pre><code class="language-cpp">// 問題：next_write_index_ 和 next_read_index_ 可能在同一 Cache Line
+std::atomic&lt;size_t&gt; next_write_index_ = {0};  // Producer 頻繁修改
+std::atomic&lt;size_t&gt; next_read_index_ = {0};   // Consumer 頻繁修改
+
+// 解決方案：使用 alignas 強制對齊到不同 Cache Line
+alignas(64) std::atomic&lt;size_t&gt; next_write_index_ = {0};
+alignas(64) std::atomic&lt;size_t&gt; next_read_index_ = {0};
+</code></pre>
+<hr />
+<h3 id="2-memory-pool記憶體池"><a class="header" href="#2-memory-pool記憶體池">2. Memory Pool（記憶體池）</a></h3>
+<h4 id="設計原則-1"><a class="header" href="#設計原則-1">設計原則</a></h4>
+<ul>
+<li><strong>預先配置</strong>：啟動時一次性配置所有記憶體</li>
+<li><strong>Placement New</strong>：只呼叫建構子，不分配記憶體</li>
+<li><strong>O(1) 分配</strong>：使用空閒串列或線性探測</li>
+</ul>
+<h4 id="實作要點-1"><a class="header" href="#實作要點-1">實作要點</a></h4>
+<pre><code class="language-cpp">template&lt;typename T&gt;
+class MemPool {
+public:
+    explicit MemPool(size_t num_elems)
+        : store_(num_elems, {T(), true}) {}
+
+    // 使用 Placement New 分配物件
+    template&lt;typename... Args&gt;
+    T* allocate(Args... args) noexcept {
+        auto obj_block = &amp;(store_[next_free_index_]);
+        T* ret = &amp;(obj_block-&gt;object_);
+        ret = new (ret) T(args...);  // Placement New
+        obj_block-&gt;is_free_ = false;
+        updateNextFreeIndex();
+        return ret;
+    }
+
+    // 釋放物件（標記為空閒）
+    void deallocate(const T* elem) noexcept {
+        const auto elem_index = (reinterpret_cast&lt;const ObjectBlock*&gt;(elem) - &amp;store_[0]);
+        store_[elem_index].is_free_ = true;
+    }
+
+private:
+    struct ObjectBlock {
+        T object_;
+        bool is_free_ = true;
+    };
+
+    std::vector&lt;ObjectBlock&gt; store_;
+    size_t next_free_index_ = 0;
+};
+</code></pre>
+<h4 id="效能特性-1"><a class="header" href="#效能特性-1">效能特性</a></h4>
+<ul>
+<li><strong>分配延遲</strong>: &lt; 20ns (典型情況 ~5ns, 實測驗證)</li>
+<li><strong>vs malloc 比較</strong>:
+<ul>
+<li>malloc P50: ~10ns (現代 glibc 小物件快速路徑)</li>
+<li>malloc P99: 50-100ns</li>
+<li>malloc 最差情況: 1000-10000ns (系統呼叫, 頁面分配)</li>
+<li><strong>Memory Pool 優勢</strong>: 可預測延遲 (P99 接近 P50)</li>
+<li><strong>驗證數據</strong>: Pool P50=4.5ns vs malloc P50=10.2ns, 加速 2.24x</li>
+</ul>
+</li>
+<li><strong>零碎片化</strong>：所有物件大小相同</li>
+<li><strong>可預測延遲</strong>：無動態分配的變異性 (抖動 &lt;1ns)</li>
+</ul>
+<h4 id="優化建議"><a class="header" href="#優化建議">優化建議</a></h4>
+<pre><code class="language-cpp">// 方案 A：線性探測（當前實作）
+// - 優點：實作簡單，Cache 友善
+// - 缺點：高使用率時降級到 O(N)
+
+// 方案 B：Free List（鏈結串列）
+// - 優點：O(1) 分配/釋放
+// - 缺點：需額外記憶體（指標），Cache Miss 風險
+
+// 建議：使用率 &lt; 80% 時使用線性探測，&gt; 80% 時切換到 Free List
+</code></pre>
+<hr />
+<h2 id="記憶體管理"><a class="header" href="#記憶體管理">記憶體管理</a></h2>
+<h3 id="1-記憶體分配策略"><a class="header" href="#1-記憶體分配策略">1. 記憶體分配策略</a></h3>
+<h4 id="-最佳實踐"><a class="header" href="#-最佳實踐">✅ 最佳實踐</a></h4>
+<pre><code class="language-cpp">// 1. 啟動時預先配置所有記憶體
+MemPool&lt;Order&gt; order_pool(10000);  // 預配置 10000 個訂單
+
+// 2. 使用 Memory Pool 而非 new/malloc
+Order* order = order_pool.allocate(order_id, price, qty);
+
+// 3. 使用 std::vector::reserve 預留容量
+std::vector&lt;Order*&gt; orders;
+orders.reserve(10000);  // 避免動態擴容
+</code></pre>
+<h4 id="-避免的做法"><a class="header" href="#-避免的做法">❌ 避免的做法</a></h4>
+<pre><code class="language-cpp">// 錯誤 1：在關鍵路徑中使用 new/delete
+Order* order = new Order(order_id, price, qty);  // malloc 延遲變異大
+
+// 錯誤 2：動態擴容
+std::vector&lt;Order*&gt; orders;  // 預設容量 0，會多次重新配置
+
+// 錯誤 3：頻繁的小物件分配
+for (int i = 0; i &lt; 1000; i++) {
+    std::string msg = "Order " + std::to_string(i);  // 每次迴圈都分配記憶體
+}
+</code></pre>
+<h3 id="2-memory-alignment記憶體對齊"><a class="header" href="#2-memory-alignment記憶體對齊">2. Memory Alignment（記憶體對齊）</a></h3>
+<h4 id="cache-line-alignment"><a class="header" href="#cache-line-alignment">Cache Line Alignment</a></h4>
+<pre><code class="language-cpp">// 確保關鍵資料結構對齊到 Cache Line（64 bytes）
+struct alignas(64) OrderBook {
+    Price best_bid_;
+    Price best_ask_;
+    // ...
+};
+
+// 避免 False Sharing：不同執行緒存取的變數分開對齊
+struct ThreadData {
+    alignas(64) int thread1_counter_;  // Cache Line 1
+    alignas(64) int thread2_counter_;  // Cache Line 2
+};
+</code></pre>
+<h4 id="-false-sharing-的嚴重性-實測驗證"><a class="header" href="#-false-sharing-的嚴重性-實測驗證">⚠️ False Sharing 的嚴重性 (實測驗證)</a></h4>
+<p>實測結果顯示,False Sharing 的影響可能比預期嚴重:</p>
+<p><strong>測試場景</strong>: 2 執行緒,各自操作獨立計數器 (1億次原子遞增)</p>
+<ul>
+<li>無對齊 (8 bytes 間距): 1454 ms</li>
+<li>有對齊 (64 bytes 間距): 335 ms</li>
+<li><strong>效能差距: 4.34倍</strong> ← 實測驗證</li>
+</ul>
+<p><strong>原因</strong>:</p>
+<ul>
+<li>兩個計數器在同一 Cache Line (64 bytes)</li>
+<li>執行緒 A 修改 counter1 → 使執行緒 B 的 Cache Line 失效</li>
+<li>執行緒 B 修改 counter2 → 使執行緒 A 的 Cache Line 失效</li>
+<li><strong>乒乓效應</strong>: Cache Line 在 CPU 核心間不斷傳遞</li>
+</ul>
+<p><strong>結論</strong>: 多執行緒程式中,<strong>alignas(64) 是必備優化</strong>,而非可選優化。</p>
+<h4 id="huge-pages大頁面"><a class="header" href="#huge-pages大頁面">Huge Pages（大頁面）</a></h4>
+<pre><code class="language-cpp">// 使用 2MB Huge Pages 減少 TLB Miss
+// 配置方法（需 root 權限）：
+// echo 1024 &gt; /proc/sys/vm/nr_hugepages
+
+// C++ 程式中使用：
+void* ptr = mmap(nullptr, size,
+                 PROT_READ | PROT_WRITE,
+                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB,
+                 -1, 0);
+</code></pre>
+<hr />
+<h2 id="執行緒管理"><a class="header" href="#執行緒管理">執行緒管理</a></h2>
+<h3 id="1-thread-affinitycpu-親和力"><a class="header" href="#1-thread-affinitycpu-親和力">1. Thread Affinity（CPU 親和力）</a></h3>
+<h4 id="設定-cpu-綁定"><a class="header" href="#設定-cpu-綁定">設定 CPU 綁定</a></h4>
+<pre><code class="language-cpp">// 將執行緒綁定到指定 CPU 核心
+bool setThreadCore(int core_id) {
+    cpu_set_t cpuset;
+    CPU_ZERO(&amp;cpuset);
+    CPU_SET(core_id, &amp;cpuset);
+    return (pthread_setaffinity_np(pthread_self(), sizeof(cpu_set_t), &amp;cpuset) == 0);
+}
+
+// 使用範例：
+// - 核心 2：交易引擎主執行緒
+// - 核心 3：市場數據接收執行緒
+// - 核心 4：訂單閘道執行緒
+setThreadCore(2);
+</code></pre>
+<h4 id="效能影響"><a class="header" href="#效能影響">效能影響</a></h4>
+<ul>
+<li><strong>減少上下文切換</strong>：避免執行緒在不同核心間遷移</li>
+<li><strong>減少 Cache Miss</strong>：L1/L2 Cache 命中率提高 → 延遲減少 10-50ns</li>
+<li><strong>預測性延遲</strong>：固定核心 → 延遲變異降低 30-50%</li>
+</ul>
+<h4 id="cpu-isolation核心隔離"><a class="header" href="#cpu-isolation核心隔離">CPU Isolation（核心隔離）</a></h4>
+<pre><code class="language-bash"># GRUB 配置（/etc/default/grub）
+GRUB_CMDLINE_LINUX="isolcpus=2,3,4"
+
+# 重新生成 GRUB 配置
+sudo update-grub
+sudo reboot
+
+# 驗證隔離效果
+cat /sys/devices/system/cpu/isolated
+</code></pre>
+<hr />
+<h3 id="2-執行緒優先級"><a class="header" href="#2-執行緒優先級">2. 執行緒優先級</a></h3>
+<pre><code class="language-cpp">// 設定即時優先級（SCHED_FIFO）
+void setRealtimePriority(int priority) {
+    struct sched_param param;
+    param.sched_priority = priority;  // 1-99，99 為最高
+
+    if (sched_setscheduler(0, SCHED_FIFO, &amp;param) != 0) {
+        perror("sched_setscheduler failed");
+    }
+}
+
+// 使用範例（需 root 權限或 CAP_SYS_NICE）
+setRealtimePriority(99);  // 交易引擎使用最高優先級
+</code></pre>
+<hr />
+<h2 id="網路優化"><a class="header" href="#網路優化">網路優化</a></h2>
+<h3 id="1-tcp-socket-優化"><a class="header" href="#1-tcp-socket-優化">1. TCP Socket 優化</a></h3>
+<h4 id="關鍵參數設定"><a class="header" href="#關鍵參數設定">關鍵參數設定</a></h4>
+<pre><code class="language-cpp">int fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+
+// 1. TCP_NODELAY：關閉 Nagle 演算法
+int one = 1;
+setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &amp;one, sizeof(one));
+
+// 2. 設定大緩衝區（64 MB）
+int buf_size = 64 * 1024 * 1024;
+setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &amp;buf_size, sizeof(buf_size));
+setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &amp;buf_size, sizeof(buf_size));
+
+// 3. 非阻塞模式
+int flags = fcntl(fd, F_GETFL, 0);
+fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+
+// 4. SO_REUSEADDR：快速重啟
+setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &amp;one, sizeof(one));
+</code></pre>
+<h4 id="效能影響-1"><a class="header" href="#效能影響-1">效能影響</a></h4>
+<div class="table-wrapper"><table><thead><tr><th>優化項目</th><th>延遲降低</th><th>說明</th></tr></thead><tbody>
+<tr><td><strong>TCP_NODELAY</strong></td><td>~40μs</td><td>立即發送小封包，不等待 ACK</td></tr>
+<tr><td><strong>大緩衝區</strong></td><td>~20μs</td><td>減少系統呼叫次數</td></tr>
+<tr><td><strong>非阻塞 I/O</strong></td><td>N/A</td><td>避免阻塞主執行緒</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h3 id="2-udp-multicast-優化"><a class="header" href="#2-udp-multicast-優化">2. UDP Multicast 優化</a></h3>
+<pre><code class="language-cpp">// UDP Multicast 接收配置
+SocketCfg mcast_cfg{
+    .ip_ = "239.255.0.1",         // Multicast 群組
+    .iface_ = "eth0",
+    .port_ = 9090,
+    .is_udp_ = true,
+    .is_listening_ = true,
+    .needs_so_timestamp_ = true   // 啟用核心時間戳記
+};
+
+int fd = createSocket(logger, mcast_cfg);
+
+// 加入 Multicast 群組
+ip_mreq mreq;
+mreq.imr_multiaddr.s_addr = inet_addr("239.255.0.1");
+mreq.imr_interface.s_addr = htonl(INADDR_ANY);
+setsockopt(fd, IPPROTO_IP, IP_ADD_MEMBERSHIP, &amp;mreq, sizeof(mreq));
+</code></pre>
+<h4 id="multicast-最佳實踐"><a class="header" href="#multicast-最佳實踐">Multicast 最佳實踐</a></h4>
+<ul>
+<li><strong>使用專用網路介面</strong>：避免與其他流量競爭</li>
+<li><strong>啟用 SO_TIMESTAMP</strong>：測量封包到達時間</li>
+<li><strong>調整接收緩衝區</strong>：處理突發流量</li>
+</ul>
+<hr />
+<h3 id="3-kernel-bypass核心繞過"><a class="header" href="#3-kernel-bypass核心繞過">3. Kernel Bypass（核心繞過）</a></h3>
+<h4 id="dpdkdata-plane-development-kit"><a class="header" href="#dpdkdata-plane-development-kit">DPDK（Data Plane Development Kit）</a></h4>
+<pre><code class="language-cpp">// DPDK 初始化（簡化範例）
+int ret = rte_eal_init(argc, argv);
+struct rte_mempool* mbuf_pool = rte_pktmbuf_pool_create(...);
+
+// 接收封包（零拷貝）
+struct rte_mbuf* pkts[BURST_SIZE];
+uint16_t nb_rx = rte_eth_rx_burst(port_id, 0, pkts, BURST_SIZE);
+
+for (int i = 0; i &lt; nb_rx; i++) {
+    process_packet(pkts[i]);  // 直接存取網卡緩衝區
+}
+</code></pre>
+<h4 id="效能提升"><a class="header" href="#效能提升">效能提升</a></h4>
+<ul>
+<li><strong>延遲降低</strong>：從 ~10μs 降至 ~1μs</li>
+<li><strong>吞吐量提升</strong>：10倍以上（1Gbps → 10Gbps）</li>
+<li><strong>CPU 使用率</strong>：降低 30-50%（避免核心開銷）</li>
+</ul>
+<hr />
+<h2 id="日誌系統"><a class="header" href="#日誌系統">日誌系統</a></h2>
+<h3 id="1-無鎖-logger-設計"><a class="header" href="#1-無鎖-logger-設計">1. 無鎖 Logger 設計</a></h3>
+<h4 id="架構"><a class="header" href="#架構">架構</a></h4>
+<pre><code class="language-cpp">// Producer（交易執行緒）：非阻塞寫入
+logger.log("Order ID: % Price: % Qty: %\n", order_id, price, qty);
+// 延遲：&lt; 100ns（僅寫入 LFQueue）
+
+// Consumer（日誌執行緒）：批次刷新
+void flushQueue() {
+    while (running_) {
+        // 批次讀取所有日誌
+        for (auto next = queue_.getNextToRead(); queue_.size(); next = queue_.getNextToRead()) {
+            file_ &lt;&lt; format(next);  // 格式化輸出
+            queue_.updateReadIndex();
+        }
+        file_.flush();  // 批次 flush
+        std::this_thread::sleep_for(10ms);  // 10ms 間隔
+    }
+}
+</code></pre>
+<h4 id="關鍵優化"><a class="header" href="#關鍵優化">關鍵優化</a></h4>
+<ul>
+<li><strong>Tagged Union</strong>：避免虛擬函式開銷</li>
+<li><strong>Lock-Free Queue</strong>：零鎖競爭</li>
+<li><strong>批次 Flush</strong>：減少 I/O 系統呼叫</li>
+</ul>
+<hr />
+<h3 id="2-日誌等級控制"><a class="header" href="#2-日誌等級控制">2. 日誌等級控制</a></h3>
+<pre><code class="language-cpp">enum class LogLevel { DEBUG, INFO, WARN, ERROR };
+
+// 編譯期日誌過濾
+#ifdef NDEBUG
+#define LOG_DEBUG(...)  // 空操作
+#else
+#define LOG_DEBUG(...) logger.log(__VA_ARGS__)
+#endif
+
+// 執行期日誌過濾
+if (log_level &gt;= LogLevel::INFO) {
+    logger.log("Order filled: %\n", order_id);
+}
+</code></pre>
+<hr />
+<h2 id="編譯器優化"><a class="header" href="#編譯器優化">編譯器優化</a></h2>
+<h3 id="1-分支預測提示"><a class="header" href="#1-分支預測提示">1. 分支預測提示</a></h3>
+<pre><code class="language-cpp">// LIKELY/UNLIKELY 巨集
+#define LIKELY(x)   __builtin_expect(!!(x), 1)
+#define UNLIKELY(x) __builtin_expect(!!(x), 0)
+
+// 使用範例
+if (LIKELY(order != nullptr)) {
+    process_order(order);  // 熱路徑
+}
+
+if (UNLIKELY(error)) {
+    handle_error();  // 冷路徑
+}
+</code></pre>
+<h4 id="效能影響-理論值"><a class="header" href="#效能影響-理論值">效能影響 (理論值)</a></h4>
+<ul>
+<li><strong>分支預測成功</strong>：節省 5-20 個 CPU 週期</li>
+<li><strong>分支預測失敗</strong>：懲罰 10-40 個 CPU 週期</li>
+<li><strong>建議</strong>：僅用於 &gt;90% 機率的分支</li>
+</ul>
+<h4 id="-現代-cpu-注意事項-實測驗證"><a class="header" href="#-現代-cpu-注意事項-實測驗證">⚠️ 現代 CPU 注意事項 (實測驗證)</a></h4>
+<p>現代 CPU (Intel Core i5+, AMD Ryzen 等) 具有:</p>
+<ul>
+<li>多層次分支預測器 (PHT, BTB, RSB)</li>
+<li>自適應學習機制</li>
+<li>極高的預測準確率 (&gt;95%)</li>
+</ul>
+<p><strong>實際效果</strong>:</p>
+<ul>
+<li>簡單模式: CPU 自動預測,手動提示效果不明顯</li>
+<li>複雜模式: 手動提示可能有幫助</li>
+<li><strong>錯誤提示</strong>: 可能比不提示更糟糕 ← 實測驗證</li>
+</ul>
+<p><strong>使用建議</strong>:</p>
+<ol>
+<li>優先讓 CPU 自動預測</li>
+<li>僅在確定的極端情況使用 (&gt;95% 或 &lt;5%)</li>
+<li>使用 perf stat 驗證效果 (branch-misses 計數器)</li>
+<li>避免過早優化</li>
+</ol>
+<hr />
+<h3 id="2-inline-與-constexpr"><a class="header" href="#2-inline-與-constexpr">2. Inline 與 Constexpr</a></h3>
+<pre><code class="language-cpp">// 強制內聯
+inline __attribute__((always_inline))
+bool is_valid(Price price) {
+    return price &gt; 0 &amp;&amp; price &lt; MAX_PRICE;
+}
+
+// 編譯期常數
+constexpr size_t MAX_ORDERS = 10000;
+constexpr Nanos NANOS_TO_MICROS = 1000;
+
+// 編譯期計算
+constexpr Nanos convert_to_micros(Nanos ns) {
+    return ns / NANOS_TO_MICROS;
+}
+</code></pre>
+<hr />
+<h3 id="3-編譯選項"><a class="header" href="#3-編譯選項">3. 編譯選項</a></h3>
+<pre><code class="language-bash"># GCC/Clang 優化選項
+CXXFLAGS="-O3 -march=native -mtune=native -flto -ffast-math"
+
+# 說明：
+# -O3: 最高優化等級
+# -march=native: 針對當前 CPU 微架構優化
+# -mtune=native: 調整指令排程
+# -flto: Link-Time Optimization
+# -ffast-math: 快速浮點運算（犧牲精度）
+</code></pre>
+<hr />
+<h2 id="硬體調優"><a class="header" href="#硬體調優">硬體調優</a></h2>
+<h3 id="1-cpu-設定"><a class="header" href="#1-cpu-設定">1. CPU 設定</a></h3>
+<h4 id="turbo-boost-與-c-states"><a class="header" href="#turbo-boost-與-c-states">Turbo Boost 與 C-States</a></h4>
+<pre><code class="language-bash"># 關閉 Turbo Boost（保持固定頻率）
+echo 1 &gt; /sys/devices/system/cpu/intel_pstate/no_turbo
+
+# 關閉 C-States（禁用低功耗模式）
+for i in /sys/devices/system/cpu/cpu*/cpuidle/state*/disable; do
+    echo 1 &gt; $i
+done
+
+# 設定 CPU Governor 為 performance
+cpupower frequency-set -g performance
+</code></pre>
+<h4 id="效能影響-2"><a class="header" href="#效能影響-2">效能影響</a></h4>
+<ul>
+<li><strong>延遲降低</strong>：20-50μs（避免頻率切換）</li>
+<li><strong>延遲變異降低</strong>：30-60%（固定頻率）</li>
+</ul>
+<h4 id="-cpu-頻率對延遲測量的影響-實測驗證"><a class="header" href="#-cpu-頻率對延遲測量的影響-實測驗證">⚠️ CPU 頻率對延遲測量的影響 (實測驗證)</a></h4>
+<p><strong>問題</strong>: 動態頻率調整 (Turbo Boost, C-States) 會導致延遲變異。</p>
+<p><strong>測試觀察</strong>:</p>
+<ul>
+<li>CPU 頻率範圍: 1.0-5.5 GHz (5.5倍差異)</li>
+<li>同樣的 25 週期操作:
+<ul>
+<li>@ 1.0 GHz: 25 ns</li>
+<li>@ 5.5 GHz: 4.5 ns</li>
+</ul>
+</li>
+</ul>
+<p><strong>生產環境建議</strong>:</p>
+<ol>
+<li>關閉 Turbo Boost: 固定最高頻率</li>
+<li>關閉 C-States: 避免睡眠喚醒延遲</li>
+<li>設定 CPU Governor 為 performance</li>
+<li>驗證: <code>cat /proc/cpuinfo | grep "cpu MHz"</code></li>
+</ol>
+<p><strong>測量建議</strong>:</p>
+<ul>
+<li>使用 <strong>CPU 週期</strong> 而非奈秒作為基準</li>
+<li>記錄測試時的 CPU 頻率</li>
+<li>多次測量取中位數 (P50/P99)</li>
+</ul>
+<hr />
+<h3 id="2-numa-拓樸優化"><a class="header" href="#2-numa-拓樸優化">2. NUMA 拓樸優化</a></h3>
+<pre><code class="language-bash"># 查看 NUMA 節點
+numactl --hardware
+
+# 綁定程式到特定 NUMA 節點
+numactl --cpunodebind=0 --membind=0 ./trading_engine
+
+# 檢查 NUMA 統計
+numastat -p $(pidof trading_engine)
+</code></pre>
+<hr />
+<h3 id="3-網卡調優"><a class="header" href="#3-網卡調優">3. 網卡調優</a></h3>
+<pre><code class="language-bash"># 增加接收緩衝區
+ethtool -G eth0 rx 4096 tx 4096
+
+# 啟用 RSS（Receive Side Scaling）
+ethtool -X eth0 equal 4
+
+# 關閉中斷聚合（降低延遲）
+ethtool -C eth0 rx-usecs 0 tx-usecs 0
+
+# 綁定網卡中斷到指定 CPU
+echo 1 &gt; /proc/irq/123/smp_affinity
+</code></pre>
+<hr />
+<h2 id="性能測試與監控"><a class="header" href="#性能測試與監控">性能測試與監控</a></h2>
+<h3 id="1-延遲直方圖"><a class="header" href="#1-延遲直方圖">1. 延遲直方圖</a></h3>
+<pre><code class="language-cpp">class LatencyHistogram {
+public:
+    void record(Nanos latency) {
+        latencies_.push_back(latency);
+    }
+
+    void print_percentiles() {
+        std::sort(latencies_.begin(), latencies_.end());
+        size_t n = latencies_.size();
+
+        std::cout &lt;&lt; "P50:    " &lt;&lt; latencies_[n * 0.50] &lt;&lt; " ns\n";
+        std::cout &lt;&lt; "P90:    " &lt;&lt; latencies_[n * 0.90] &lt;&lt; " ns\n";
+        std::cout &lt;&lt; "P99:    " &lt;&lt; latencies_[n * 0.99] &lt;&lt; " ns\n";
+        std::cout &lt;&lt; "P99.9:  " &lt;&lt; latencies_[n * 0.999] &lt;&lt; " ns\n";
+        std::cout &lt;&lt; "P99.99: " &lt;&lt; latencies_[n * 0.9999] &lt;&lt; " ns\n";
+        std::cout &lt;&lt; "Max:    " &lt;&lt; latencies_[n - 1] &lt;&lt; " ns\n";
+    }
+
+private:
+    std::vector&lt;Nanos&gt; latencies_;
+};
+</code></pre>
+<hr />
+<h3 id="2-perf-工具使用"><a class="header" href="#2-perf-工具使用">2. perf 工具使用</a></h3>
+<pre><code class="language-bash"># 記錄 CPU 效能計數器
+perf stat -e cycles,instructions,cache-misses,branch-misses ./trading_engine
+
+# 採樣分析熱點函式
+perf record -g ./trading_engine
+perf report
+
+# 分析 Cache Miss
+perf stat -e L1-dcache-load-misses,LLC-load-misses ./trading_engine
+</code></pre>
+<hr />
+<h2 id="檢查清單"><a class="header" href="#檢查清單">檢查清單</a></h2>
+<h3 id="啟動前檢查"><a class="header" href="#啟動前檢查">啟動前檢查</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+所有執行緒已綁定到專用 CPU 核心</li>
+<li><input disabled="" type="checkbox"/>
+CPU Governor 設定為 performance</li>
+<li><input disabled="" type="checkbox"/>
+Turbo Boost 與 C-States 已關閉</li>
+<li><input disabled="" type="checkbox"/>
+網卡中斷已綁定到專用 CPU</li>
+<li><input disabled="" type="checkbox"/>
+Memory Pool 已預先配置</li>
+<li><input disabled="" type="checkbox"/>
+Lock-Free Queue 大小已調整</li>
+<li><input disabled="" type="checkbox"/>
+日誌等級設定為 INFO 或 WARN</li>
+</ul>
+<h3 id="執行時監控"><a class="header" href="#執行時監控">執行時監控</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+P99 延遲 &lt; 目標值</li>
+<li><input disabled="" type="checkbox"/>
+CPU 使用率 &lt; 80%</li>
+<li><input disabled="" type="checkbox"/>
+Cache Miss 率 &lt; 5%</li>
+<li><input disabled="" type="checkbox"/>
+無記憶體分配（malloc/free 呼叫次數為 0）</li>
+<li><input disabled="" type="checkbox"/>
+無上下文切換（voluntary context switches &lt; 10/s）</li>
+</ul>
+<hr />
+<h2 id="參考資源"><a class="header" href="#參考資源">參考資源</a></h2>
+<h3 id="書籍"><a class="header" href="#書籍">書籍</a></h3>
+<ul>
+<li>《Systems Performance: Enterprise and the Cloud》 - Brendan Gregg</li>
+<li>《The Art of Multiprocessor Programming》 - Maurice Herlihy</li>
+</ul>
+<h3 id="工具"><a class="header" href="#工具">工具</a></h3>
+<ul>
+<li><strong>perf</strong>：Linux 效能分析工具</li>
+<li><strong>valgrind/cachegrind</strong>：Cache 分析</li>
+<li><strong>FlameGraph</strong>：火焰圖生成器</li>
+<li><strong>Intel VTune</strong>：Intel CPU 效能分析</li>
+</ul>
+<h3 id="開源專案"><a class="header" href="#開源專案">開源專案</a></h3>
+<ul>
+<li><strong>DPDK</strong>：https://www.dpdk.org/</li>
+<li><strong>Folly</strong>：Facebook 的高效能 C++ 函式庫</li>
+<li><strong>Seastar</strong>：非同步程式設計框架</li>
+</ul>
+<hr />
+<h2 id="驗證與測試"><a class="header" href="#驗證與測試">驗證與測試</a></h2>
+<h3 id="實證驗證"><a class="header" href="#實證驗證">實證驗證</a></h3>
+<p>本指南的核心技術宣稱已通過實證程式驗證:</p>
+<ul>
+<li><strong>驗證工具</strong>: latency-guide-validator</li>
+<li><strong>驗證範圍</strong>: RDTSC 測量, Lock-Free Queue, Memory Pool, Cache Alignment, Branch Prediction</li>
+<li><strong>測試方法</strong>: 實作完整資料結構,測量實際效能,與指南宣稱比較</li>
+<li><strong>驗證報告</strong>: 詳見 <code>latency-guide-validator/tests/validation_report.md</code></li>
+</ul>
+<h3 id="關鍵驗證結果"><a class="header" href="#關鍵驗證結果">關鍵驗證結果</a></h3>
+<p>✅ <strong>RDTSC 測量</strong>: 語法和轉換公式正確
+✅ <strong>Lock-Free Queue</strong>: alignas(64) 多執行緒加速 50-70%
+✅ <strong>Memory Pool</strong>: 比 malloc 快 2.24倍,可預測性更好
+✅ <strong>Cache Alignment</strong>: 避免 False Sharing 加速 4.34倍
+✅ <strong>Branch Prediction</strong>: 語法正確,現代 CPU 效果有限</p>
+<h3 id="執行驗證測試"><a class="header" href="#執行驗證測試">執行驗證測試</a></h3>
+<pre><code class="language-bash">cd latency-guide-validator
+make build  # 編譯所有測試
+make run    # 執行完整驗證
+</code></pre>
+<hr />
+<p><strong>文件版本</strong>：1.1 (實測驗證版)
+<strong>最後更新</strong>：2026-01-12
+<strong>維護者</strong>：Building Low Latency Applications Team
+<strong>驗證者</strong>：Claude Code Validator</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../hft/06-resources/hft-dev-complete-guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../hft/06-resources/github-projects.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../hft/06-resources/hft-dev-complete-guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../hft/06-resources/github-projects.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../../ace.js"></script>
+        <script src="../../mode-rust.js"></script>
+        <script src="../../editor.js"></script>
+        <script src="../../theme-dawn.js"></script>
+        <script src="../../theme-tomorrow_night.js"></script>
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid.min.js"></script>
+        <script src="../../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

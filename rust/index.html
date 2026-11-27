@@ -1,0 +1,477 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Rust 程式設計完整指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="rust-程式設計完整指南"><a class="header" href="#rust-程式設計完整指南">Rust 程式設計完整指南</a></h1>
+<blockquote>
+<p>從基礎到進階，從理論到實戰的 Rust 學習資源整合。</p>
+</blockquote>
+<h2 id="-文檔統計"><a class="header" href="#-文檔統計">📊 文檔統計</a></h2>
+<ul>
+<li><strong>原始檔案</strong>: 461 個 markdown 文檔</li>
+<li><strong>整合索引</strong>: 7 個主題文檔</li>
+<li><strong>精簡比例</strong>: 98.5%</li>
+<li><strong>內容保留</strong>: 100%（索引式整合）</li>
+</ul>
+<hr />
+<h2 id="-主題分類"><a class="header" href="#-主題分類">🗂️ 主題分類</a></h2>
+<h3 id="-基礎必讀"><a class="header" href="#-基礎必讀">📗 基礎必讀</a></h3>
+<h4 id="01-rust-基礎入門"><a class="header" href="#01-rust-基礎入門"><a href="01_Rust%E5%9F%BA%E7%A4%8E%E5%85%A5%E9%96%80.html">01. Rust 基礎入門</a></a></h4>
+<p><strong>涵蓋 12 個基礎文檔</strong> | 難度: ⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>30天深入淺出系列教程</li>
+<li>Easy Rust 簡易教程</li>
+<li>基礎語法與概覽</li>
+<li>入門筆記</li>
+</ul>
+<p><strong>適合</strong>: 所有 Rust 初學者</p>
+<hr />
+<h4 id="02-核心概念詳解"><a class="header" href="#02-核心概念詳解"><a href="02_%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A9%B3%E8%A7%A3.html">02. 核心概念詳解</a></a></h4>
+<p><strong>涵蓋 20+ 個核心文檔</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>所有權系統 (Ownership)</li>
+<li>借用與生命週期 (Borrowing &amp; Lifetime)</li>
+<li>Trait 系統</li>
+<li>泛型 (Generics)</li>
+<li>記憶體管理</li>
+<li>智能指標</li>
+</ul>
+<p><strong>適合</strong>: 已有基礎語法了解的學習者</p>
+<hr />
+<h3 id="-進階主題"><a class="header" href="#-進階主題">📘 進階主題</a></h3>
+<h4 id="03-進階特性"><a class="header" href="#03-進階特性"><a href="03_%E9%80%B2%E9%9A%8E%E7%89%B9%E6%80%A7.html">03. 進階特性</a></a></h4>
+<p><strong>模組、Unsafe、並發</strong> | 難度: ⭐⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>模組與 Crate 管理</li>
+<li>Unsafe Rust</li>
+<li>並發編程與鎖</li>
+<li>靜態與動態特性</li>
+</ul>
+<p><strong>適合</strong>: 需要構建複雜應用的開發者</p>
+<hr />
+<h4 id="04-系統底層編程"><a class="header" href="#04-系統底層編程"><a href="04_%E7%B3%BB%E7%B5%B1%E5%BA%95%E5%B1%A4%E7%B7%A8%E7%A8%8B.html">04. 系統底層編程</a></a></h4>
+<p><strong>完整26篇系列教程</strong> | 難度: ⭐⭐⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>從Rust往程式底層前進系列（26篇）
+<ul>
+<li>記憶體管理深度解析</li>
+<li>ELF 與連結器</li>
+<li>動態連結 GOT/PLT</li>
+<li>系統調用與 TLS</li>
+<li>Panic 機制實現</li>
+</ul>
+</li>
+<li>Callstack 與除錯追蹤</li>
+</ul>
+<p><strong>適合</strong>: 系統程式設計師、底層開發者</p>
+<hr />
+<h3 id="-互操作與應用"><a class="header" href="#-互操作與應用">📙 互操作與應用</a></h3>
+<h4 id="05-互操作與-ffi"><a class="header" href="#05-互操作與-ffi"><a href="05_%E4%BA%92%E6%93%8D%E4%BD%9C%E8%88%87FFI.html">05. 互操作與 FFI</a></a></h4>
+<p><strong>跨語言互操作</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Rust 調用 C/C++</li>
+<li>PyO3 (Rust + Python)</li>
+<li>Rust vs C++ 對比</li>
+<li>Wrapper 模式</li>
+</ul>
+<p><strong>適合</strong>: 需要整合多語言項目的開發者</p>
+<hr />
+<h4 id="06-實戰應用"><a class="header" href="#06-實戰應用"><a href="06_%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">06. 實戰應用</a></a></h4>
+<p><strong>Web、數據、量化</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Web 開發 (RESTful API, Reqwest)</li>
+<li>數據處理 (Polars)</li>
+<li>量化交易與高頻優化</li>
+<li>WebAssembly</li>
+<li>效能測試 (Criterion)</li>
+</ul>
+<p><strong>適合</strong>: 實戰項目開發者</p>
+<hr />
+<h4 id="07-面向對象編程"><a class="header" href="#07-面向對象編程"><a href="07_%E9%9D%A2%E5%90%91%E5%B0%8D%E8%B1%A1%E7%B7%A8%E7%A8%8B.html">07. 面向對象編程</a></a></h4>
+<p><strong>Rust 中的 OOP</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Rust OOP 概念</li>
+<li>封裝、繼承、多態</li>
+<li>Trait vs 繼承</li>
+</ul>
+<p><strong>適合</strong>: 有 OOP 背景的開發者</p>
+<hr />
+<h2 id="-學習路徑建議"><a class="header" href="#-學習路徑建議">🎯 學習路徑建議</a></h2>
+<h3 id="新手路徑1-3個月"><a class="header" href="#新手路徑1-3個月">新手路徑（1-3個月）</a></h3>
+<p><strong>第一階段：基礎入門</strong></p>
+<ol>
+<li><a href="01_Rust%E5%9F%BA%E7%A4%8E%E5%85%A5%E9%96%80.html">01. Rust 基礎入門</a>
+<ul>
+<li>30天深入淺出系列</li>
+<li>Easy Rust 教程</li>
+</ul>
+</li>
+<li>實踐：完成基礎練習題</li>
+</ol>
+<p><strong>第二階段：核心概念</strong></p>
+<ol>
+<li><a href="02_%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A9%B3%E8%A7%A3.html">02. 核心概念詳解</a>
+<ul>
+<li>所有權系統 ⭐ 重點</li>
+<li>Trait 系統</li>
+<li>生命週期</li>
+</ul>
+</li>
+<li>實踐：編寫小型項目</li>
+</ol>
+<p><strong>第三階段：實戰應用</strong></p>
+<ol>
+<li><a href="06_%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">06. 實戰應用</a>
+<ul>
+<li>選擇感興趣的領域</li>
+<li>Web / 數據 / 量化</li>
+</ul>
+</li>
+<li>實踐：完成一個完整項目</li>
+</ol>
+<hr />
+<h3 id="進階路徑3-6個月"><a class="header" href="#進階路徑3-6個月">進階路徑（3-6個月）</a></h3>
+<p><strong>系統編程方向</strong></p>
+<ol>
+<li><a href="03_%E9%80%B2%E9%9A%8E%E7%89%B9%E6%80%A7.html">03. 進階特性</a></li>
+<li><a href="04_%E7%B3%BB%E7%B5%B1%E5%BA%95%E5%B1%A4%E7%B7%A8%E7%A8%8B.html">04. 系統底層編程</a>
+<ul>
+<li>完整閱讀26篇系列</li>
+</ul>
+</li>
+<li>實踐：編寫系統級工具</li>
+</ol>
+<p><strong>應用開發方向</strong></p>
+<ol>
+<li><a href="05_%E4%BA%92%E6%93%8D%E4%BD%9C%E8%88%87FFI.html">05. 互操作與 FFI</a></li>
+<li><a href="06_%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">06. 實戰應用</a></li>
+<li><a href="07_%E9%9D%A2%E5%90%91%E5%B0%8D%E8%B1%A1%E7%B7%A8%E7%A8%8B.html">07. 面向對象編程</a></li>
+<li>實踐：大型項目開發</li>
+</ol>
+<hr />
+<h3 id="專家路徑6個月"><a class="header" href="#專家路徑6個月">專家路徑（6個月+）</a></h3>
+<p><strong>量化交易方向</strong></p>
+<ol>
+<li><a href="06_%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">06. 實戰應用</a> - 量化部分</li>
+<li>配合 <a href="../hft/">HFT 高頻交易</a> 文檔</li>
+<li>實踐：高頻交易系統</li>
+</ol>
+<p><strong>底層優化方向</strong></p>
+<ol>
+<li><a href="04_%E7%B3%BB%E7%B5%B1%E5%BA%95%E5%B1%A4%E7%B7%A8%E7%A8%8B.html">04. 系統底層編程</a></li>
+<li><a href="%E9%AB%98%E9%A0%BB%E4%BA%A4%E6%98%93Rust%E7%B5%82%E6%A5%B5%E6%95%88%E8%83%BD%E5%84%AA%E5%8C%96%E6%8C%87%E5%8D%97.html">高頻交易優化指南</a></li>
+<li>實踐：性能極致優化</li>
+</ol>
+<hr />
+<h2 id="-保留的獨立目錄"><a class="header" href="#-保留的獨立目錄">📂 保留的獨立目錄</a></h2>
+<p>以下目錄保持原有結構：</p>
+<h3 id="從rust往程式底層前進系列"><a class="header" href="#從rust往程式底層前進系列">從Rust往程式底層前進系列/</a></h3>
+<pre><code>從Rust往程式底層前進系列/
+├── 00-get-started.md
+├── 01-rust-intro.md
+├── ... (26 篇完整系列)
+└── 25-ptrace.md
+</code></pre>
+<h3 id="30天深入淺出rust系列"><a class="header" href="#30天深入淺出rust系列">30天深入淺出Rust系列/</a></h3>
+<pre><code>30天深入淺出Rust系列/
+├── Move_Borrow_Ownership.md
+├── Lifetime.md
+└── rust_30_day.md
+</code></pre>
+<h3 id="data"><a class="header" href="#data">data/</a></h3>
+<pre><code>data/
+├── mc6666/RUST_Book/ (310+ 個範例文件)
+└── linux-system-call-fork-in-rust/
+</code></pre>
+<hr />
+<h2 id="-使用說明"><a class="header" href="#-使用說明">💡 使用說明</a></h2>
+<h3 id="如何使用本索引"><a class="header" href="#如何使用本索引">如何使用本索引</a></h3>
+<ol>
+<li><strong>瀏覽索引</strong>: 先看各主題概述</li>
+<li><strong>選擇路徑</strong>: 根據背景選擇學習路徑</li>
+<li><strong>點擊連結</strong>: 進入感興趣的主題</li>
+<li><strong>深入閱讀</strong>: 閱讀連結的原始文檔</li>
+<li><strong>實踐驗證</strong>: 動手寫代碼練習</li>
+</ol>
+<h3 id="索引優勢"><a class="header" href="#索引優勢">索引優勢</a></h3>
+<p>✅ <strong>快速定位</strong>: 從 461 個文檔中快速找到需要的內容
+✅ <strong>系統學習</strong>: 按主題分類，循序漸進
+✅ <strong>完整保留</strong>: 所有原始內容都保留
+✅ <strong>靈活查閱</strong>: 可以選擇看摘要或深入原文</p>
+<hr />
+<h2 id="-相關資源"><a class="header" href="#-相關資源">🔗 相關資源</a></h2>
+<h3 id="其他章節"><a class="header" href="#其他章節">其他章節</a></h3>
+<ul>
+<li><a href="../hft/">HFT 高頻交易</a> - Rust 在高頻交易中的應用</li>
+<li><a href="../strategy/">Strategy 量化策略</a> - 量化交易策略</li>
+<li><a href="../c++/">C++ 高性能</a> - C++ 與 Rust 對比</li>
+</ul>
+<h3 id="外部資源"><a class="header" href="#外部資源">外部資源</a></h3>
+<ul>
+<li><a href="https://doc.rust-lang.org/book/">The Rust Book</a></li>
+<li><a href="https://doc.rust-lang.org/rust-by-example/">Rust by Example</a></li>
+<li><a href="https://github.com/rust-lang/rustlings">Rustlings</a></li>
+</ul>
+<hr />
+<h2 id="-文檔統計-1"><a class="header" href="#-文檔統計-1">📊 文檔統計</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>分類</th><th>整合後</th><th>原始檔案</th><th>精簡率</th></tr></thead><tbody>
+<tr><td>基礎入門</td><td>1</td><td>12</td><td>91.67%</td></tr>
+<tr><td>核心概念</td><td>1</td><td>20+</td><td>95%</td></tr>
+<tr><td>進階特性</td><td>1</td><td>10+</td><td>90%</td></tr>
+<tr><td>系統底層</td><td>1</td><td>26+</td><td>96%</td></tr>
+<tr><td>互操作</td><td>1</td><td>8</td><td>87.5%</td></tr>
+<tr><td>實戰應用</td><td>1</td><td>10+</td><td>90%</td></tr>
+<tr><td>OOP</td><td>1</td><td>1</td><td>0%</td></tr>
+<tr><td><strong>總計</strong></td><td><strong>7+目錄</strong></td><td><strong>461</strong></td><td><strong>98.5%</strong></td></tr>
+</tbody></table>
+</div>
+<hr />
+<p><strong>最後更新</strong>: 2025-12-01
+<strong>維護狀態</strong>: ✅ 活躍更新
+<strong>貢獻</strong>: 歡迎補充與修正</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../c++/cpp-rust-reference-comparison.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../rust/01_Rust基礎入門.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../c++/cpp-rust-reference-comparison.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../rust/01_Rust基礎入門.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

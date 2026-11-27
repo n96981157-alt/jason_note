@@ -1,0 +1,544 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>雙Claude並行協作架構建議 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="關於你的雙-claude-並行設計"><a class="header" href="#關於你的雙-claude-並行設計">關於你的雙 Claude 並行設計</a></h1>
+<h2 id="是的這是並行架構"><a class="header" href="#是的這是並行架構">是的，這是並行架構</a></h2>
+<p>從你的描述來看：</p>
+<ul>
+<li><strong>Claude A（QA）</strong>：找問題與寫測試</li>
+<li><strong>Claude B（Dev）</strong>：修問題與優化</li>
+</ul>
+<p>透過 <strong>GitHub Issue 與 PR</strong> 作為溝通介面，這是很聰明的設計。</p>
+<hr />
+<h2 id="協作流程推測"><a class="header" href="#協作流程推測">協作流程推測</a></h2>
+<pre><code class="language-text">Claude A 發現問題
+    ↓
+開 GitHub Issue（描述 bug + 測試案例）
+    ↓
+Claude B 看 Issue
+    ↓
+提交 PR 修復
+    ↓
+Claude A 跑測試驗證
+    ↓
+通過 -&gt; merge；失敗 -&gt; 重開 Issue
+</code></pre>
+<p><strong>優點：</strong></p>
+<ul>
+<li>Issue/PR 本身就是「規格文件」</li>
+<li>有 Git history 可追溯</li>
+<li>測試結果可直接在 CI 上執行</li>
+</ul>
+<hr />
+<h2 id="本機實作建議"><a class="header" href="#本機實作建議">本機實作建議</a></h2>
+<p>既然你問「實用性方法」，我給你幾個選項：</p>
+<h3 id="方案-1檔案系統最簡單"><a class="header" href="#方案-1檔案系統最簡單">方案 1：檔案系統（最簡單）</a></h3>
+<pre><code class="language-text">project/
+├── .ai-workspace/
+│   ├── issues/          # Claude A 寫的 issue
+│   │   └── issue-001.md
+│   ├── fixes/           # Claude B 的修復
+│   │   └── fix-001.diff
+│   └── tests/           # 測試結果
+│       └── test-001.log
+</code></pre>
+<p><strong>實作方式：</strong></p>
+<ul>
+<li>Claude A 寫 Markdown issue</li>
+<li>Claude B 讀 issue，產生 diff/patch</li>
+<li>用 file watcher 觸發彼此的工作</li>
+</ul>
+<h3 id="方案-2sqlite結構化"><a class="header" href="#方案-2sqlite結構化">方案 2：SQLite（結構化）</a></h3>
+<pre><code class="language-sql">CREATE TABLE issues (
+    id INTEGER PRIMARY KEY,
+    description TEXT,
+    test_code TEXT,
+    status TEXT,  -- open/in_progress/closed
+    created_by TEXT  -- claude_a/claude_b
+);
+
+CREATE TABLE fixes (
+    id INTEGER PRIMARY KEY,
+    issue_id INTEGER,
+    diff TEXT,
+    test_result TEXT
+);
+</code></pre>
+<p><strong>優點：</strong></p>
+<ul>
+<li>可查詢、統計</li>
+<li>支援複雜狀態機</li>
+</ul>
+<h3 id="方案-3git-based最像-github"><a class="header" href="#方案-3git-based最像-github">方案 3：Git-based（最像 GitHub）</a></h3>
+<pre><code class="language-bash"># Claude A
+git checkout -b qa/issue-001
+echo "測試案例" &gt; tests/test_001.py
+git commit -m "Found: XSS vulnerability"
+
+# Claude B
+git checkout -b fix/issue-001
+# 修改程式碼
+git commit -m "Fix: sanitize user input"
+
+# Merge via git merge
+</code></pre>
+<p><strong>優點：</strong></p>
+<ul>
+<li>完全模擬真實開發流程</li>
+<li>可用 git hooks 自動化</li>
+</ul>
+<hr />
+<h2 id="我會選方案-3"><a class="header" href="#我會選方案-3">我會選方案 3</a></h2>
+<p>因為：</p>
+<ol>
+<li><strong>Git 本身就是協作協議</strong>：不用重新發明輪子</li>
+<li><strong>Commit message 是溝通介面</strong>：Claude 讀得懂</li>
+<li><strong>Branch 是工作隔離</strong>：不會互相干擾</li>
+<li><strong>可直接接上真 GitHub</strong>：未來擴展容易</li>
+</ol>
+<hr />
+<h2 id="實作範例pseudo"><a class="header" href="#實作範例pseudo">實作範例（Pseudo）</a></h2>
+<pre><code class="language-python"># Claude A (QA Agent)
+class QAAgent:
+    def scan_code(self):
+        issues = self.find_bugs()
+        for issue in issues:
+            branch = f"qa/issue-{issue.id}"
+            self.git.checkout(branch, create=True)
+            self.write_test(issue)
+            self.git.commit(f"Test: {issue.title}")
+
+# Claude B (Dev Agent)
+class DevAgent:
+    def fix_issues(self):
+        qa_branches = self.git.branches(pattern="qa/*")
+        for branch in qa_branches:
+            issue = self.parse_issue(branch)
+            fix_branch = f"fix/{issue.id}"
+            self.git.checkout(fix_branch, create=True)
+            self.apply_fix(issue)
+            self.git.commit(f"Fix: {issue.title}")
+            self.run_tests()  # 跑 Claude A 寫的測試
+</code></pre>
+<hr />
+<h2 id="關鍵問題"><a class="header" href="#關鍵問題">關鍵問題</a></h2>
+<p>你提到「跑了一天一夜」，這表示：</p>
+<ol>
+<li><strong>需要 Rate Limiting</strong>：避免 API 被打爆</li>
+<li><strong>需要 State Management</strong>：記住誰在做什麼</li>
+<li><strong>需要 Conflict Resolution</strong>：兩個 Claude 改同一行怎麼辦？</li>
+</ol>
+<hr />
+<h2 id="你的左右互搏術很妙"><a class="header" href="#你的左右互搏術很妙">你的「左右互搏術」很妙</a></h2>
+<p>但要注意：</p>
+<ul>
+<li><strong>成本</strong>：兩個 Claude 同時跑，API 費用約 x2</li>
+<li><strong>收斂性</strong>：會不會無限循環？（A 說有 bug -&gt; B 修 -&gt; A 又說有 bug）</li>
+<li><strong>優先級</strong>：該先修哪個 bug？</li>
+</ul>
+<p>可以加一個「仲裁者 Claude C」專門決定優先級。</p>
+<hr />
+<h2 id="建議升級ab-並行--coordinator必要"><a class="header" href="#建議升級ab-並行--coordinator必要">建議升級：A/B 並行 + Coordinator（必要）</a></h2>
+<p>如果要穩定跑長時間，建議最小升級成 3 角色：</p>
+<ul>
+<li><code>Claude A (QA)</code>：只負責產生可重現測試與驗收條件</li>
+<li><code>Claude B (Dev)</code>：只負責修復與提交 patch</li>
+<li><code>Coordinator</code>：只負責排程、鎖定、合併策略、停止條件</li>
+</ul>
+<p>這樣可以避免 A/B 互相覆蓋與無限循環。</p>
+<hr />
+<h2 id="任務狀態機避免鬼打牆"><a class="header" href="#任務狀態機避免鬼打牆">任務狀態機（避免鬼打牆）</a></h2>
+<pre><code class="language-text">OPEN
+  -&gt; QA_READY        (A 已提交 failing test)
+  -&gt; DEV_WORKING     (B 已領取任務)
+  -&gt; DEV_READY       (B 已提交 fix + 本地測試)
+  -&gt; QA_VERIFYING    (A 驗證中)
+  -&gt; DONE            (驗證通過)
+  -&gt; REOPENED        (驗證失敗，附新證據)
+  -&gt; BLOCKED         (衝突/依賴缺失/超時)
+</code></pre>
+<p>規則：</p>
+<ul>
+<li><code>REOPENED</code> 最多 2 次，超過直接進 <code>BLOCKED</code> 交給 C</li>
+<li>每個 issue 設定 <code>max_iterations=3</code></li>
+<li>單任務 TTL（例如 30 分鐘），超時回收</li>
+</ul>
+<hr />
+<h2 id="衝突處理策略同檔同區塊修改"><a class="header" href="#衝突處理策略同檔同區塊修改">衝突處理策略（同檔同區塊修改）</a></h2>
+<p>採用「先測試、後合併、再重放」：</p>
+<ol>
+<li>A 的測試分支先 merge 到整合分支</li>
+<li>B 的修復分支 rebase 到整合分支最新</li>
+<li>若衝突：
+<ul>
+<li>同檔同函式：交給 C 做一次性裁決</li>
+<li>不同函式：自動合併</li>
+</ul>
+</li>
+<li>合併後固定跑：
+<ul>
+<li>目標測試（A 提交的測試）</li>
+<li>快速 smoke test</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="最小資料結構json"><a class="header" href="#最小資料結構json">最小資料結構（JSON）</a></h2>
+<pre><code class="language-json">{
+  "issue_id": "ISSUE-042",
+  "title": "xss in comment preview",
+  "priority": "high",
+  "owner": "claude_b",
+  "status": "DEV_WORKING",
+  "qa_branch": "qa/ISSUE-042",
+  "dev_branch": "fix/ISSUE-042",
+  "acceptance": [
+    "test_xss_preview fails before fix",
+    "test_xss_preview passes after fix"
+  ],
+  "iterations": 1,
+  "ttl_minutes": 30
+}
+</code></pre>
+<hr />
+<h2 id="可直接落地的目錄"><a class="header" href="#可直接落地的目錄">可直接落地的目錄</a></h2>
+<pre><code class="language-text">.ai-orchestrator/
+├── queue/
+│   ├── open/
+│   ├── working/
+│   ├── verify/
+│   └── done/
+├── locks/
+│   └── ISSUE-042.lock
+├── logs/
+│   ├── qa.log
+│   ├── dev.log
+│   └── coordinator.log
+└── state/
+    └── ISSUE-042.json
+</code></pre>
+<hr />
+<h2 id="coordinator-核心守則精簡版"><a class="header" href="#coordinator-核心守則精簡版">Coordinator 核心守則（精簡版）</a></h2>
+<ul>
+<li>一次只允許一個 agent 持有同一個 <code>issue lock</code></li>
+<li>若 <code>test baseline</code> 改變，強制重新驗證所有 <code>DEV_READY</code></li>
+<li>每輪只放行 <code>Top-N</code> 高優先級 issue（避免 token 爆量）</li>
+<li>每日預算上限：
+<ul>
+<li>token budget</li>
+<li>API cost budget</li>
+<li>max active issues</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="你可直接補資料的區塊模板"><a class="header" href="#你可直接補資料的區塊模板">你可直接補資料的區塊模板</a></h2>
+<p>把你後續要給我的內容直接填在這裡，我可再幫你轉成流程與腳本：</p>
+<pre><code class="language-markdown">### 專案背景
+- 
+
+### 目前技術棧
+- 
+
+### 已知痛點
+- 
+
+### 必要限制（成本/時間/模型配額）
+- 
+
+### 你想優先自動化的 3 件事
+1. 
+2. 
+3. 
+</code></pre>
+<hr />
+<h2 id="開源專案候選多-agent-協作"><a class="header" href="#開源專案候選多-agent-協作">開源專案候選（多 Agent 協作）</a></h2>
+<blockquote>
+<p>註：星數與活躍度會變動，以下以「架構匹配度」為主。</p>
+</blockquote>
+<div class="table-wrapper"><table><thead><tr><th>專案名稱</th><th>連結</th><th>核心特色</th><th>對應你的場景</th></tr></thead><tbody>
+<tr><td>MetaGPT</td><td>https://github.com/geekan/MetaGPT</td><td>多角色軟體公司流程（PM/Architect/Engineer），可輸出文件與程式碼，適合 SOP 化協作</td><td>可映射 <code>Claude A(QA)</code> / <code>Claude B(Dev)</code>，並由 Coordinator 控管流程</td></tr>
+<tr><td>ChatDev</td><td>https://github.com/OpenBMB/ChatDev</td><td>角色對話式開發（CEO/CTO/Programmer/Reviewer/Tester），支援分階段協作</td><td>適合做「QA 產測試 -&gt; Dev 修復 -&gt; QA 驗證」回圈</td></tr>
+<tr><td>PR-Agent</td><td>https://github.com/qodo-ai/pr-agent</td><td>針對 PR 的自動審查、摘要與建議，整合 GitHub 流程</td><td>可作為 B 提交後的自動審核層，補強 QA Gate</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="導入順序建議最小風險"><a class="header" href="#導入順序建議最小風險">導入順序建議（最小風險）</a></h2>
+<ol>
+<li>先上 <code>MetaGPT</code> 做單一 repo PoC，只開 1 條 issue 流水線驗證可行性。</li>
+<li>加入 <code>PR-Agent</code> 接在 PR 階段，讓審查標準固定化。</li>
+<li>需要更多角色對話時再引入 <code>ChatDev</code>，避免初期系統過重。</li>
+</ol>
+<hr />
+<h2 id="與-abcoordinator-的映射"><a class="header" href="#與-abcoordinator-的映射">與 A/B/Coordinator 的映射</a></h2>
+<ul>
+<li><code>Claude A (QA)</code>：
+<ul>
+<li>產 failing tests</li>
+<li>定義 acceptance criteria</li>
+<li>驗證 <code>DEV_READY</code></li>
+</ul>
+</li>
+<li><code>Claude B (Dev)</code>：
+<ul>
+<li>依 issue 與測試修復</li>
+<li>提交 fix branch / PR</li>
+</ul>
+</li>
+<li><code>Coordinator</code>：
+<ul>
+<li>控 <code>lock</code>、TTL、重試次數</li>
+<li>決定 merge 順序與優先級</li>
+<li>超過迭代上限時標記 <code>BLOCKED</code></li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="快速啟動原則避免跑一天一夜"><a class="header" href="#快速啟動原則避免跑一天一夜">快速啟動原則（避免跑一天一夜）</a></h2>
+<ul>
+<li>限制並行數：<code>max_active_issues = 3</code></li>
+<li>限制迭代數：<code>max_iterations = 3</code></li>
+<li>限制驗證時間：<code>ttl_minutes = 30</code></li>
+<li>固定節流：每輪 agent 呼叫加入延遲（rate limit）</li>
+<li>預算硬上限：token / cost / 日任務數超限即停</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../ai_agent/Clawdbot-Guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../ai_agent/claude-code-agent-teams-guide.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../ai_agent/Clawdbot-Guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../ai_agent/claude-code-agent-teams-guide.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

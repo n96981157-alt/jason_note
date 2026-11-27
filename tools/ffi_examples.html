@@ -1,0 +1,704 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>FFI Examples - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="ffi-跨語言程式設計範例指南"><a class="header" href="#ffi-跨語言程式設計範例指南">FFI 跨語言程式設計範例指南</a></h1>
+<h2 id="目錄"><a class="header" href="#目錄">目錄</a></h2>
+<ul>
+<li><a href="#%E7%B0%A1%E4%BB%8B">簡介</a></li>
+<li><a href="#%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B%E5%B0%88%E6%A1%88">完整範例專案</a></li>
+<li><a href="#1-c-%E5%87%BD%E6%95%B8%E5%BA%AB%E5%9F%BA%E7%A4%8E">1. C 函數庫（基礎）</a></li>
+<li><a href="#2-python-%E8%AA%BF%E7%94%A8-c">2. Python 調用 C</a></li>
+<li><a href="#3-rust-%E8%AA%BF%E7%94%A8-c">3. Rust 調用 C</a></li>
+<li><a href="#4-rust-%E5%89%B5%E5%BB%BA%E5%87%BD%E5%BC%8F%E5%BA%AB%E4%BE%9B-python-%E8%AA%BF%E7%94%A8">4. Rust 創建函式庫供 Python 調用</a></li>
+<li><a href="#5-c-%E8%88%87-c-%E7%9A%84%E4%BA%92%E6%93%8D%E4%BD%9C">5. C++ 與 C 的互操作</a></li>
+<li><a href="#%E9%87%8D%E8%A6%81%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85">重要注意事項</a></li>
+<li><a href="#%E7%B7%A8%E8%AD%AF%E6%8C%87%E4%BB%A4%E7%B8%BD%E7%B5%90">編譯指令總結</a></li>
+</ul>
+<h2 id="簡介"><a class="header" href="#簡介">簡介</a></h2>
+<p>FFI (Foreign Function Interface) 是一種讓不同程式語言之間能夠相互調用的機制。本文檔展示 C/C++、Rust 和 Python 三種語言之間的互操作範例。</p>
+<h2 id="完整範例專案"><a class="header" href="#完整範例專案">完整範例專案</a></h2>
+<p><strong>📁 完整可執行的範例代碼已放在 <code>data/ffi_examples/</code> 目錄中！</strong></p>
+<h3 id="快速開始"><a class="header" href="#快速開始">快速開始</a></h3>
+<pre><code class="language-bash"># 進入範例目錄
+cd data/ffi_examples
+
+# 編譯所有函式庫並執行測試
+make all
+
+# 只編譯
+make build
+
+# 只測試
+make test
+
+# 查看幫助
+make help
+</code></pre>
+<h3 id="專案結構"><a class="header" href="#專案結構">專案結構</a></h3>
+<pre><code>data/ffi_examples/
+├── c_libs/              # C/C++ 函式庫
+│   ├── math_lib.c      # C 函式庫實作（擴展版）
+│   ├── math_lib.h      # C 函式庫標頭檔
+│   └── cpp_wrapper.cpp # C++ 封裝與擴展
+├── python/              # Python 範例
+│   ├── python_ffi.py        # Python 調用 C（完整測試）
+│   ├── python_call_rust.py  # Python 調用 Rust（完整測試）
+│   └── python_call_cpp.py   # Python 調用 C++（完整測試）
+├── rust_libs/           # Rust 程式
+│   ├── rust_ffi/       # Rust 調用 C 範例
+│   └── rust_lib/       # Rust 函式庫供其他語言調用
+├── Makefile            # 自動化編譯腳本（支援所有平臺）
+└── README.md           # 詳細說明文件
+</code></pre>
+<h3 id="範例特色"><a class="header" href="#範例特色">範例特色</a></h3>
+<ol>
+<li><strong>完整的測試案例</strong>：每個範例都包含完整的測試函數</li>
+<li><strong>錯誤處理</strong>：展示正確的錯誤處理方式</li>
+<li><strong>記憶體管理</strong>：示範跨語言邊界的記憶體管理</li>
+<li><strong>結構體傳遞</strong>：展示複雜數據結構的傳遞</li>
+<li><strong>字串處理</strong>：處理不同語言的字串編碼問題</li>
+<li><strong>自動化編譯</strong>：Makefile 支援一鍵編譯和測試</li>
+</ol>
+<h2 id="1-c-函數庫基礎"><a class="header" href="#1-c-函數庫基礎">1. C 函數庫（基礎）</a></h2>
+<p>首先創建一個簡單的 C 函數庫作為被調用方：</p>
+<h3 id="math_libc"><a class="header" href="#math_libc">math_lib.c</a></h3>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+// 簡單的加法函數
+int add(int a, int b) {
+    return a + b;
+}
+
+// 計算階乘
+int factorial(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+// 打印訊息
+void say_hello(const char* name) {
+    printf("Hello, %s from C!\n", name);
+}
+</code></pre>
+<h3 id="math_libh"><a class="header" href="#math_libh">math_lib.h</a></h3>
+<pre><code class="language-c">#ifndef MATH_LIB_H
+#define MATH_LIB_H
+
+int add(int a, int b);
+int factorial(int n);
+void say_hello(const char* name);
+
+#endif
+</code></pre>
+<h3 id="編譯指令"><a class="header" href="#編譯指令">編譯指令</a></h3>
+<pre><code class="language-bash"># Linux/Mac
+gcc -shared -fPIC -o libmath.so math_lib.c
+
+# Windows
+gcc -shared -o math.dll math_lib.c
+</code></pre>
+<h2 id="2-python-調用-c"><a class="header" href="#2-python-調用-c">2. Python 調用 C</a></h2>
+<h3 id="python_ffipy"><a class="header" href="#python_ffipy">python_ffi.py</a></h3>
+<pre><code class="language-python">import ctypes
+import os
+
+# 載入 C 函式庫
+if os.name == 'nt':  # Windows
+    lib = ctypes.CDLL('./math.dll')
+else:  # Linux/Mac
+    lib = ctypes.CDLL('./libmath.so')
+
+# 定義函數簽名
+lib.add.argtypes = (ctypes.c_int, ctypes.c_int)
+lib.add.restype = ctypes.c_int
+
+lib.factorial.argtypes = (ctypes.c_int,)
+lib.factorial.restype = ctypes.c_int
+
+lib.say_hello.argtypes = (ctypes.c_char_p,)
+lib.say_hello.restype = None
+
+# 使用 C 函數
+result = lib.add(10, 20)
+print(f"10 + 20 = {result}")
+
+fact = lib.factorial(5)
+print(f"5! = {fact}")
+
+lib.say_hello(b"Python")
+</code></pre>
+<h3 id="執行"><a class="header" href="#執行">執行</a></h3>
+<pre><code class="language-bash">python python_ffi.py
+</code></pre>
+<h3 id="預期輸出"><a class="header" href="#預期輸出">預期輸出</a></h3>
+<pre><code>10 + 20 = 30
+5! = 120
+Hello, Python from C!
+</code></pre>
+<h2 id="3-rust-調用-c"><a class="header" href="#3-rust-調用-c">3. Rust 調用 C</a></h2>
+<h3 id="專案結構-1"><a class="header" href="#專案結構-1">專案結構</a></h3>
+<pre><code>rust_ffi/
+├── Cargo.toml
+└── src/
+    └── main.rs
+</code></pre>
+<h3 id="cargotoml"><a class="header" href="#cargotoml">Cargo.toml</a></h3>
+<pre><code class="language-toml">[package]
+name = "rust_ffi"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libc = "0.2"
+</code></pre>
+<h3 id="srcmainrs"><a class="header" href="#srcmainrs">src/main.rs</a></h3>
+<pre><pre class="playground"><code class="language-rust">use std::ffi::CString;
+use std::os::raw::{c_char, c_int};
+
+// 聲明外部 C 函數
+#[link(name = "math")]
+extern "C" {
+    fn add(a: c_int, b: c_int) -&gt; c_int;
+    fn factorial(n: c_int) -&gt; c_int;
+    fn say_hello(name: *const c_char);
+}
+
+fn main() {
+    unsafe {
+        // 調用 add 函數
+        let result = add(10, 20);
+        println!("10 + 20 = {}", result);
+        
+        // 調用 factorial 函數
+        let fact = factorial(5);
+        println!("5! = {}", fact);
+        
+        // 調用 say_hello 函數
+        let name = CString::new("Rust").unwrap();
+        say_hello(name.as_ptr());
+    }
+}</code></pre></pre>
+<h3 id="編譯與執行"><a class="header" href="#編譯與執行">編譯與執行</a></h3>
+<pre><code class="language-bash"># 設置函式庫路徑
+export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH
+
+# 編譯並執行
+cargo build
+cargo run
+</code></pre>
+<h2 id="4-rust-創建函式庫供-python-調用"><a class="header" href="#4-rust-創建函式庫供-python-調用">4. Rust 創建函式庫供 Python 調用</a></h2>
+<h3 id="專案結構-2"><a class="header" href="#專案結構-2">專案結構</a></h3>
+<pre><code>rust_lib/
+├── Cargo.toml
+└── src/
+    └── lib.rs
+</code></pre>
+<h3 id="cargotoml-1"><a class="header" href="#cargotoml-1">Cargo.toml</a></h3>
+<pre><code class="language-toml">[package]
+name = "rust_lib"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+</code></pre>
+<h3 id="srclibrs"><a class="header" href="#srclibrs">src/lib.rs</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::ffi::{CStr, CString};
+use std::os::raw::{c_char, c_int};
+
+#[no_mangle]
+pub extern "C" fn rust_add(a: c_int, b: c_int) -&gt; c_int {
+    a + b
+}
+
+#[no_mangle]
+pub extern "C" fn rust_multiply(a: c_int, b: c_int) -&gt; c_int {
+    a * b
+}
+
+#[no_mangle]
+pub extern "C" fn rust_greet(name: *const c_char) -&gt; *mut c_char {
+    unsafe {
+        let name_str = CStr::from_ptr(name).to_str().unwrap();
+        let greeting = format!("Hello, {} from Rust!", name_str);
+        CString::new(greeting).unwrap().into_raw()
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn free_string(s: *mut c_char) {
+    unsafe {
+        if s.is_null() { return; }
+        CString::from_raw(s);
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="編譯-rust-函式庫"><a class="header" href="#編譯-rust-函式庫">編譯 Rust 函式庫</a></h3>
+<pre><code class="language-bash">cargo build --release
+</code></pre>
+<h3 id="python-調用-rust-python_call_rustpy"><a class="header" href="#python-調用-rust-python_call_rustpy">Python 調用 Rust (python_call_rust.py)</a></h3>
+<pre><code class="language-python">import ctypes
+import platform
+
+# 載入 Rust 函式庫
+system = platform.system()
+if system == "Linux":
+    lib = ctypes.CDLL('./target/release/librust_lib.so')
+elif system == "Darwin":  # macOS
+    lib = ctypes.CDLL('./target/release/librust_lib.dylib')
+elif system == "Windows":
+    lib = ctypes.CDLL('./target/release/rust_lib.dll')
+
+# 定義函數簽名
+lib.rust_add.argtypes = (ctypes.c_int, ctypes.c_int)
+lib.rust_add.restype = ctypes.c_int
+
+lib.rust_multiply.argtypes = (ctypes.c_int, ctypes.c_int)
+lib.rust_multiply.restype = ctypes.c_int
+
+lib.rust_greet.argtypes = (ctypes.c_char_p,)
+lib.rust_greet.restype = ctypes.c_char_p
+
+lib.free_string.argtypes = (ctypes.c_char_p,)
+
+# 使用 Rust 函數
+print(f"Rust: 5 + 3 = {lib.rust_add(5, 3)}")
+print(f"Rust: 4 * 7 = {lib.rust_multiply(4, 7)}")
+
+# 字串處理
+greeting = lib.rust_greet(b"World")
+print(greeting.decode('utf-8'))
+lib.free_string(greeting)  # 釋放記憶體
+</code></pre>
+<h2 id="5-c-與-c-的互操作"><a class="header" href="#5-c-與-c-的互操作">5. C++ 與 C 的互操作</a></h2>
+<h3 id="cpp_wrappercpp"><a class="header" href="#cpp_wrappercpp">cpp_wrapper.cpp</a></h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+extern "C" {
+    #include "math_lib.h"
+}
+
+// C++ 類別
+class Calculator {
+public:
+    int multiply(int a, int b) {
+        return a * b;
+    }
+    
+    // 使用 C 函數
+    int add_and_factorial(int a, int b) {
+        int sum = add(a, b);  // 調用 C 函數
+        return factorial(sum); // 調用 C 函數
+    }
+};
+
+// 導出 C 介面供其他語言使用
+extern "C" {
+    Calculator* Calculator_new() { 
+        return new Calculator(); 
+    }
+    
+    void Calculator_delete(Calculator* calc) { 
+        delete calc; 
+    }
+    
+    int Calculator_multiply(Calculator* calc, int a, int b) {
+        return calc-&gt;multiply(a, b);
+    }
+    
+    int Calculator_add_and_factorial(Calculator* calc, int a, int b) {
+        return calc-&gt;add_and_factorial(a, b);
+    }
+}
+</code></pre>
+<h3 id="編譯-c-函式庫"><a class="header" href="#編譯-c-函式庫">編譯 C++ 函式庫</a></h3>
+<pre><code class="language-bash">g++ -shared -fPIC -o libcpp_wrapper.so cpp_wrapper.cpp -L. -lmath
+</code></pre>
+<h3 id="python-調用-c-python_call_cpppy"><a class="header" href="#python-調用-c-python_call_cpppy">Python 調用 C++ (python_call_cpp.py)</a></h3>
+<pre><code class="language-python">import ctypes
+
+# 載入 C++ 函式庫
+lib = ctypes.CDLL('./libcpp_wrapper.so')
+
+# 定義 Calculator 類別的函數
+lib.Calculator_new.restype = ctypes.c_void_p
+
+lib.Calculator_delete.argtypes = (ctypes.c_void_p,)
+
+lib.Calculator_multiply.argtypes = (ctypes.c_void_p, ctypes.c_int, ctypes.c_int)
+lib.Calculator_multiply.restype = ctypes.c_int
+
+lib.Calculator_add_and_factorial.argtypes = (ctypes.c_void_p, ctypes.c_int, ctypes.c_int)
+lib.Calculator_add_and_factorial.restype = ctypes.c_int
+
+# 創建 Calculator 實例
+calc = lib.Calculator_new()
+
+# 使用 C++ 方法
+result = lib.Calculator_multiply(calc, 6, 7)
+print(f"C++: 6 * 7 = {result}")
+
+# 使用混合 C/C++ 功能
+result = lib.Calculator_add_and_factorial(calc, 3, 2)
+print(f"C++/C: factorial(3 + 2) = {result}")
+
+# 清理記憶體
+lib.Calculator_delete(calc)
+</code></pre>
+<h2 id="重要注意事項"><a class="header" href="#重要注意事項">重要注意事項</a></h2>
+<h3 id="1-c-abi-相容性"><a class="header" href="#1-c-abi-相容性">1. C ABI 相容性</a></h3>
+<ul>
+<li>所有語言都支援 C ABI (Application Binary Interface)</li>
+<li>C++ 需要使用 <code>extern "C"</code> 來確保 C 相容性</li>
+<li>Rust 使用 <code>#[no_mangle]</code> 和 <code>extern "C"</code> 屬性</li>
+</ul>
+<h3 id="2-類型映射"><a class="header" href="#2-類型映射">2. 類型映射</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>C 類型</th><th>Python (ctypes)</th><th>Rust</th></tr></thead><tbody>
+<tr><td>int</td><td>c_int</td><td>c_int</td></tr>
+<tr><td>char*</td><td>c_char_p</td><td>*const c_char</td></tr>
+<tr><td>void</td><td>None</td><td>()</td></tr>
+<tr><td>float</td><td>c_float</td><td>c_float</td></tr>
+<tr><td>double</td><td>c_double</td><td>c_double</td></tr>
+</tbody></table>
+</div>
+<h3 id="3-記憶體管理"><a class="header" href="#3-記憶體管理">3. 記憶體管理</a></h3>
+<ul>
+<li><strong>誰分配，誰釋放</strong>：同一語言分配的記憶體應由同一語言釋放</li>
+<li>Rust 的 <code>CString::into_raw()</code> 需要對應的 <code>CString::from_raw()</code> 來釋放</li>
+<li>Python 的 ctypes 自動管理簡單類型，但複雜類型需要手動管理</li>
+</ul>
+<h3 id="4-字串處理"><a class="header" href="#4-字串處理">4. 字串處理</a></h3>
+<ul>
+<li>C 使用 null-terminated 字串</li>
+<li>Python 字串需要編碼為 bytes (使用 <code>b"string"</code> 或 <code>.encode()</code>)</li>
+<li>Rust 需要使用 <code>CString</code> 和 <code>CStr</code> 進行轉換</li>
+</ul>
+<h3 id="5-錯誤處理"><a class="header" href="#5-錯誤處理">5. 錯誤處理</a></h3>
+<ul>
+<li>FFI 邊界不能傳遞異常</li>
+<li>建議使用錯誤碼或結果結構體</li>
+<li>Rust 的 panic 不應該跨越 FFI 邊界</li>
+</ul>
+<h2 id="編譯指令總結"><a class="header" href="#編譯指令總結">編譯指令總結</a></h2>
+<h3 id="c-函式庫"><a class="header" href="#c-函式庫">C 函式庫</a></h3>
+<pre><code class="language-bash"># Linux/Mac
+gcc -shared -fPIC -o libmath.so math_lib.c
+
+# Windows
+gcc -shared -o math.dll math_lib.c
+</code></pre>
+<h3 id="rust-函式庫"><a class="header" href="#rust-函式庫">Rust 函式庫</a></h3>
+<pre><code class="language-bash">cargo build --release
+</code></pre>
+<h3 id="c-函式庫-1"><a class="header" href="#c-函式庫-1">C++ 函式庫</a></h3>
+<pre><code class="language-bash"># Linux/Mac
+g++ -shared -fPIC -o libcpp_wrapper.so cpp_wrapper.cpp -L. -lmath
+
+# Windows
+g++ -shared -o cpp_wrapper.dll cpp_wrapper.cpp -L. -lmath
+</code></pre>
+<h3 id="設置函式庫路徑"><a class="header" href="#設置函式庫路徑">設置函式庫路徑</a></h3>
+<pre><code class="language-bash"># Linux
+export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH
+
+# macOS
+export DYLD_LIBRARY_PATH=.:$DYLD_LIBRARY_PATH
+
+# Windows
+set PATH=%PATH%;.
+</code></pre>
+<h2 id="專案結構建議"><a class="header" href="#專案結構建議">專案結構建議</a></h2>
+<pre><code>ffi_project/
+├── c_libs/
+│   ├── math_lib.c
+│   ├── math_lib.h
+│   └── cpp_wrapper.cpp
+├── rust_libs/
+│   ├── rust_ffi/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   │       └── main.rs
+│   └── rust_lib/
+│       ├── Cargo.toml
+│       └── src/
+│           └── lib.rs
+├── python/
+│   ├── python_ffi.py
+│   ├── python_call_rust.py
+│   └── python_call_cpp.py
+├── build.sh
+└── README.md
+</code></pre>
+<h2 id="建置腳本範例-buildsh"><a class="header" href="#建置腳本範例-buildsh">建置腳本範例 (build.sh)</a></h2>
+<pre><code class="language-bash">#!/bin/bash
+
+echo "Building C library..."
+gcc -shared -fPIC -o libmath.so c_libs/math_lib.c
+
+echo "Building C++ wrapper..."
+g++ -shared -fPIC -o libcpp_wrapper.so c_libs/cpp_wrapper.cpp -L. -lmath
+
+echo "Building Rust library..."
+cd rust_libs/rust_lib
+cargo build --release
+cd ../..
+
+echo "Copying libraries to root..."
+cp rust_libs/rust_lib/target/release/librust_lib.so .
+
+echo "Build complete!"
+</code></pre>
+<h2 id="結語"><a class="header" href="#結語">結語</a></h2>
+<p>FFI 是強大的工具，讓你能夠：</p>
+<ul>
+<li>重用現有的 C/C++ 函式庫</li>
+<li>在效能關鍵部分使用系統語言</li>
+<li>在高階語言中使用低階功能</li>
+<li>建立多語言的軟體架構</li>
+</ul>
+<p>記住始終注意記憶體安全、類型相容性和錯誤處理，這些是 FFI 程式設計的關鍵挑戰。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../tools/makefile-params-guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../tools/python-pycryptodome-aes-symmetric-encryption-tutorial-examples.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../tools/makefile-params-guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../tools/python-pycryptodome-aes-symmetric-encryption-tutorial-examples.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

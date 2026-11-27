@@ -1,0 +1,1474 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Qlib × DEAP × Optuna 實戰白話指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="qlib--deap--optuna-實戰白話指南"><a class="header" href="#qlib--deap--optuna-實戰白話指南">Qlib × DEAP × Optuna 實戰白話指南</a></h1>
+<blockquote>
+<p>一句話總結：</p>
+<ul>
+<li><strong>Qlib</strong>：微軟開源的「量化研究工廠」，負責 <strong>資料 → 因子 → 模型 → 回測 → 分析</strong> 整條流水線。</li>
+<li><strong>DEAP</strong>：「演化演算法工具箱」，適合 <strong>自動挖掘因子公式</strong>，也能做策略參數搜尋（像生物演化，一代代淘汰找出好的）。</li>
+<li><strong>Optuna</strong>：「智慧型調參器」，適合 <strong>調模型超參數／策略參數</strong>，比亂猜和網格搜尋省時間很多。</li>
+</ul>
+<p>三者組合起來：<strong>DEAP 找因子 → Qlib 訓練與回測 → Optuna 調參數</strong>。</p>
+</blockquote>
+<blockquote>
+<p>⚠️ 本文是技術教學，不是投資建議。策略實際上線（尤其虛擬資產相關）須依台灣法規並諮詢法遵。</p>
+</blockquote>
+<hr />
+<h2 id="目錄"><a class="header" href="#目錄">目錄</a></h2>
+<ol>
+<li><a href="#1-%E4%B8%89%E5%80%8B%E5%B7%A5%E5%85%B7%E7%9A%84%E5%88%86%E5%B7%A5">三個工具的分工</a></li>
+<li><a href="#2-qlib%E5%AE%89%E8%A3%9D%E8%B3%87%E6%96%99%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5">Qlib：安裝、資料、核心概念</a></li>
+<li><a href="#3-qlib-%E5%AF%A6%E9%9A%9B%E7%94%A8%E6%B3%95">Qlib 實際用法（YAML 一鍵跑 &amp; Python 寫法）</a></li>
+<li><a href="#4-qlib-%E8%87%AA%E8%A8%82%E5%9B%A0%E5%AD%90%E8%A1%A8%E9%81%94%E5%BC%8F%E5%BC%95%E6%93%8E">Qlib 自訂因子（表達式引擎）</a></li>
+<li><a href="#5-qlib-%E5%8C%AF%E5%85%A5%E8%87%AA%E5%B7%B1%E7%9A%84%E8%B3%87%E6%96%99%E5%8F%B0%E8%82%A1%E5%8A%A0%E5%AF%86%E8%B2%A8%E5%B9%A3">Qlib 匯入自己的資料（台股／加密貨幣）</a></li>
+<li><a href="#6-deap%E6%BC%94%E5%8C%96%E6%BC%94%E7%AE%97%E6%B3%95%E7%99%BD%E8%A9%B1%E8%A7%A3%E8%AA%AA">DEAP：演化演算法白話解說</a></li>
+<li><a href="#7-deap-%E5%AF%A6%E6%88%B0%E9%81%BA%E5%82%B3%E8%A6%8F%E5%8A%83gp%E8%87%AA%E5%8B%95%E6%8C%96%E5%9B%A0%E5%AD%90">DEAP 實戰：遺傳規劃自動挖因子</a></li>
+<li><a href="#8-optuna%E6%99%BA%E6%85%A7%E8%AA%BF%E5%8F%83%E7%99%BD%E8%A9%B1%E8%A7%A3%E8%AA%AA">Optuna：智慧調參白話解說</a></li>
+<li><a href="#9-optuna-%E5%AF%A6%E6%88%B0">Optuna 實戰：調 Qlib LightGBM 與策略參數</a></li>
+<li><a href="#10-%E4%B8%89%E8%80%85%E4%B8%B2%E6%8E%A5%E7%9A%84%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B">三者串接的完整流程</a></li>
+<li><a href="#11-%E9%98%B2%E9%81%8E%E6%93%AC%E5%90%88%E6%9C%80%E5%AE%B9%E6%98%93%E8%B8%A9%E7%9A%84%E5%9D%91">防過擬合：最容易踩的坑</a></li>
+<li><a href="#12-deap-vs-optuna-%E6%80%8E%E9%BA%BC%E9%81%B8">DEAP vs Optuna 怎麼選</a></li>
+<li><a href="#13-deap-%E9%80%B2%E9%9A%8E">DEAP 進階：演算法、多目標、Checkpoint</a></li>
+<li><a href="#14-optuna-%E9%80%B2%E9%9A%8E">Optuna 進階：Sampler 選擇、整合、平行</a></li>
+<li><a href="#15-%E5%85%B6%E4%BB%96%E7%9B%B8%E9%97%9C%E5%B7%A5%E5%85%B7">其他相關工具（調參／演化／挖因子／回測／分析）</a></li>
+<li><a href="#16-%E5%B7%A5%E5%85%B7%E7%B8%BD%E8%A1%A8">工具總表：什麼情境用什麼</a></li>
+</ol>
+<hr />
+<h2 id="1-三個工具的分工"><a class="header" href="#1-三個工具的分工">1. 三個工具的分工</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>工具</th><th>白話比喻</th><th>擅長</th><th>不擅長</th></tr></thead><tbody>
+<tr><td><strong>Qlib</strong></td><td>量化研究工廠</td><td>資料管理、內建上百個因子、ML 模型、回測、績效報告</td><td>自動找新因子、自動調參</td></tr>
+<tr><td><strong>DEAP</strong></td><td>生物演化模擬器</td><td>搜尋「結構」：因子公式、規則組合；離散/不連續問題</td><td>樣本效率低，要評估很多次</td></tr>
+<tr><td><strong>Optuna</strong></td><td>會學習的調參師傅</td><td>搜尋「數值」：學習率、樹深、持股數、停損比例</td><td>搜尋公式這種樹狀結構</td></tr>
+</tbody></table>
+</div>
+<p><img src="qlib-deap-optuna-diagrams/qlib-pipeline.png" alt="三工具分工與串接" /></p>
+<blockquote>
+<p>原始檔（可縮放）：<a href="qlib-deap-optuna-diagrams/qlib-pipeline.html">qlib-pipeline.html</a></p>
+</blockquote>
+<hr />
+<h2 id="2-qlib安裝資料核心概念"><a class="header" href="#2-qlib安裝資料核心概念">2. Qlib：安裝、資料、核心概念</a></h2>
+<h3 id="21-安裝"><a class="header" href="#21-安裝">2.1 安裝</a></h3>
+<pre><code class="language-bash"># 建議 Python 3.8 ~ 3.12，使用虛擬環境
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install pyqlib            # 官方 PyPI 套件名是 pyqlib（不是 qlib）
+pip install lightgbm optuna optuna-integration deap cmaes plotly
+</code></pre>
+<blockquote>
+<p>實測環境（2026-11）：Python 3.11、pyqlib 0.9.7、mlflow 3.18、deap 1.4.4、optuna 5.1.0、lightgbm 4.7.0、pandas 3.1.1、numpy 2.4.6。</p>
+</blockquote>
+<h3 id="211--新版-mlflow-必改設定不改會直接報錯"><a class="header" href="#211--新版-mlflow-必改設定不改會直接報錯">2.1.1 ⚠️ 新版 MLflow 必改設定（不改會直接報錯）</a></h3>
+<p>Qlib 預設把實驗紀錄寫到 <code>./mlruns</code> 資料夾，但 <strong>MLflow 3.x 新版預設拒絕這種檔案儲存</strong>，會出現：</p>
+<pre><code>MlflowException: The filesystem tracking backend (e.g., './mlruns') is in maintenance mode ...
+</code></pre>
+<p>而且<strong>不只 <code>R.start()</code>，連 <code>LGBModel.fit()</code> 內部也會寫紀錄</strong>，所以每次 <code>qlib.init</code> 都要指定 SQLite：</p>
+<pre><code class="language-python">import os
+EXP_MANAGER = {
+    "class": "MLflowExpManager",
+    "module_path": "qlib.workflow.expm",
+    "kwargs": {"uri": "sqlite:///" + os.path.abspath("mlflow.db"),
+               "default_exp_name": "Experiment"},
+}
+qlib.init(provider_uri="~/.qlib/qlib_data/cn_data", region=REG_CN, exp_manager=EXP_MANAGER)
+</code></pre>
+<blockquote>
+<p>替代方案：設環境變數 <code>MLFLOW_ALLOW_FILE_STORE=true</code> 沿用舊的檔案儲存，但 MLflow 已不再維護該後端，不建議。</p>
+</blockquote>
+<blockquote>
+<p>注意套件名：官方是 <code>pyqlib</code>（發行者 Microsoft）。PyPI 上名稱相近的其他套件不要裝。</p>
+</blockquote>
+<h3 id="22-下載範例資料"><a class="header" href="#22-下載範例資料">2.2 下載範例資料</a></h3>
+<pre><code class="language-bash"># 官方指令（中國 A 股日線）
+python -m qlib.run.get_data qlib_data --target_dir ~/.qlib/qlib_data/cn_data --region cn
+</code></pre>
+<blockquote>
+<p>官方資料源曾因資料授權問題暫停，若下載失敗，官方 README 會指向社群維護的資料集（如 GitHub <code>chenditc/investment_data</code> 的 release）。下載前先看 Qlib README 的最新說明；非官方資料使用前要自行驗證品質。</p>
+</blockquote>
+<h3 id="23-核心概念白話"><a class="header" href="#23-核心概念白話">2.3 核心概念（白話）</a></h3>
+<p><img src="qlib-deap-optuna-diagrams/qlib-workflow.png" alt="Qlib 工作流七步驟" /></p>
+<div class="table-wrapper"><table><thead><tr><th>概念</th><th>白話解釋</th></tr></thead><tbody>
+<tr><td><code>provider_uri</code></td><td>資料放哪個資料夾</td></tr>
+<tr><td><code>instruments</code></td><td>股票池，例如 <code>csi300</code>（滬深 300）、<code>all</code></td></tr>
+<tr><td><strong>Expression（表達式）</strong></td><td>用字串寫因子，例如 <code>$close/Ref($close,5)-1</code> = 5 日報酬</td></tr>
+<tr><td><strong>DataHandler</strong></td><td>「因子工廠」：把原始價量變成特徵 X 和標籤 Y，內建 <code>Alpha158</code>、<code>Alpha360</code></td></tr>
+<tr><td><strong>Dataset</strong></td><td>把資料切成 train / valid / test 三段時間</td></tr>
+<tr><td><strong>Model</strong></td><td>預測模型：LightGBM、XGBoost、LSTM、GRU、Transformer、TRA…</td></tr>
+<tr><td><strong>Strategy</strong></td><td>拿模型分數決定買賣，例如 <code>TopkDropoutStrategy</code>（買分數前 K 名，每次換掉 N 支）</td></tr>
+<tr><td><strong>Executor / Backtest</strong></td><td>模擬撮合、手續費、漲跌停</td></tr>
+<tr><td><strong>Recorder (R)</strong></td><td>實驗紀錄（底層是 MLflow），自動存模型、預測值、回測報告</td></tr>
+</tbody></table>
+</div>
+<h3 id="24-最小可跑讀資料"><a class="header" href="#24-最小可跑讀資料">2.4 最小可跑：讀資料</a></h3>
+<pre><code class="language-python">import qlib
+from qlib.constant import REG_CN
+from qlib.data import D
+
+qlib.init(provider_uri="~/.qlib/qlib_data/cn_data", region=REG_CN)
+
+# 取交易日曆
+print(D.calendar(start_time="2020-01-01", end_time="2020-01-31"))
+
+# 取股票池
+instruments = D.instruments("csi300")
+
+# 取特徵（用表達式）
+df = D.features(
+    instruments,
+    fields=["$close", "$volume", "$close/Ref($close,1)-1", "Mean($close,20)"],
+    start_time="2020-01-01",
+    end_time="2020-12-31",
+)
+print(df.head())   # MultiIndex: (instrument, datetime)
+</code></pre>
+<hr />
+<h2 id="3-qlib-實際用法"><a class="header" href="#3-qlib-實際用法">3. Qlib 實際用法</a></h2>
+<h3 id="31-方法-ayaml-一鍵跑qrun-最快上手"><a class="header" href="#31-方法-ayaml-一鍵跑qrun-最快上手">3.1 方法 A：YAML 一鍵跑（qrun）— 最快上手</a></h3>
+<p>建立 <code>workflow_lgb.yaml</code>：</p>
+<pre><code class="language-yaml">qlib_init:
+    provider_uri: "~/.qlib/qlib_data/cn_data"
+    region: cn
+    exp_manager:                      # 新版 MLflow 必加，見 2.1.1
+        class: MLflowExpManager
+        module_path: qlib.workflow.expm
+        kwargs:
+            uri: "sqlite:///mlflow.db"
+            default_exp_name: Experiment
+
+market: &amp;market csi300
+benchmark: &amp;benchmark SH000300
+
+data_handler_config: &amp;data_handler_config
+    start_time: 2008-01-01
+    end_time: 2020-08-01
+    fit_start_time: 2008-01-01
+    fit_end_time: 2014-12-31
+    instruments: *market
+
+port_analysis_config: &amp;port_analysis_config
+    strategy:
+        class: TopkDropoutStrategy
+        module_path: qlib.contrib.strategy
+        kwargs:
+            signal: &lt;PRED&gt;
+            topk: 50          # 持有分數最高 50 支
+            n_drop: 5         # 每天最多換掉 5 支
+    backtest:
+        start_time: 2017-01-01
+        end_time: 2020-08-01
+        account: 100000000
+        benchmark: *benchmark
+        exchange_kwargs:
+            limit_threshold: 0.095   # 漲跌停
+            deal_price: close
+            open_cost: 0.0005
+            close_cost: 0.0015
+            min_cost: 5
+
+task:
+    model:
+        class: LGBModel
+        module_path: qlib.contrib.model.gbdt
+        kwargs:
+            loss: mse
+            learning_rate: 0.2
+            num_leaves: 210
+            max_depth: 8
+            colsample_bytree: 0.8879
+            subsample: 0.8789
+            lambda_l1: 205.6999
+            lambda_l2: 580.9768
+            num_threads: 20
+    dataset:
+        class: DatasetH
+        module_path: qlib.data.dataset
+        kwargs:
+            handler:
+                class: Alpha158
+                module_path: qlib.contrib.data.handler
+                kwargs: *data_handler_config
+            segments:
+                train: [2008-01-01, 2014-12-31]
+                valid: [2015-01-01, 2016-12-31]
+                test:  [2017-01-01, 2020-08-01]
+    record:
+        - class: SignalRecord
+          module_path: qlib.workflow.record_temp
+          kwargs: {model: &lt;MODEL&gt;, dataset: &lt;DATASET&gt;}
+        - class: SigAnaRecord          # 算 IC / ICIR
+          module_path: qlib.workflow.record_temp
+          kwargs: {ana_long_short: False, ann_scaler: 252}
+        - class: PortAnaRecord         # 回測 + 報酬分析
+          module_path: qlib.workflow.record_temp
+          kwargs: {config: *port_analysis_config}
+</code></pre>
+<p>執行：</p>
+<pre><code class="language-bash">qrun workflow_lgb.yaml
+# 結果在 mlflow.db，可用 mlflow ui 查看
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+</code></pre>
+<blockquote>
+<p>⚠️ <strong>回測結束日不能等於資料最後一天</strong>：Qlib 回測每一步都要看「下一個交易日」，<code>backtest.end_time</code> 設成資料最後一天會報 <code>IndexError: index N is out of bounds</code>。結束日至少要比資料最後一天早一個交易日（test segment 的結尾也一樣處理）。</p>
+</blockquote>
+<blockquote>
+<p>官方 repo 的 <code>examples/benchmarks/</code> 下有各模型（LightGBM、GRU、Transformer…）的現成 YAML，直接改日期和股票池最省事。</p>
+</blockquote>
+<h3 id="32-方法-bpython-程式寫法--想客製化時用"><a class="header" href="#32-方法-bpython-程式寫法--想客製化時用">3.2 方法 B：Python 程式寫法 — 想客製化時用</a></h3>
+<pre><code class="language-python">import qlib
+from qlib.constant import REG_CN
+from qlib.utils import init_instance_by_config
+from qlib.workflow import R
+from qlib.workflow.record_temp import SignalRecord, SigAnaRecord, PortAnaRecord
+
+qlib.init(provider_uri="~/.qlib/qlib_data/cn_data", region=REG_CN,
+          exp_manager=EXP_MANAGER)          # 見 2.1.1
+
+# 回測設定：同上面 YAML 的 port_analysis_config（改寫成 dict）
+port_analysis_config = {
+    "strategy": {"class": "TopkDropoutStrategy", "module_path": "qlib.contrib.strategy",
+                 "kwargs": {"signal": "&lt;PRED&gt;", "topk": 50, "n_drop": 5}},
+    "backtest": {"start_time": "2017-01-01", "end_time": "2020-07-31",
+                 "account": 100000000, "benchmark": "SH000300",
+                 "exchange_kwargs": {"limit_threshold": 0.095, "deal_price": "close",
+                                     "open_cost": 0.0005, "close_cost": 0.0015, "min_cost": 5}},
+}
+
+# 直接沿用上面 YAML 的 task 區塊（改寫成 dict）
+task = {
+    "model": {
+        "class": "LGBModel",
+        "module_path": "qlib.contrib.model.gbdt",
+        "kwargs": {"loss": "mse", "learning_rate": 0.05, "num_leaves": 64},
+    },
+    "dataset": {
+        "class": "DatasetH",
+        "module_path": "qlib.data.dataset",
+        "kwargs": {
+            "handler": {
+                "class": "Alpha158",
+                "module_path": "qlib.contrib.data.handler",
+                "kwargs": {
+                    "start_time": "2008-01-01", "end_time": "2020-08-01",
+                    "fit_start_time": "2008-01-01", "fit_end_time": "2014-12-31",
+                    "instruments": "csi300",
+                },
+            },
+            "segments": {
+                "train": ("2008-01-01", "2014-12-31"),
+                "valid": ("2015-01-01", "2016-12-31"),
+                "test":  ("2017-01-01", "2020-08-01"),
+            },
+        },
+    },
+}
+
+model = init_instance_by_config(task["model"])
+dataset = init_instance_by_config(task["dataset"])
+
+with R.start(experiment_name="lgb_demo"):
+    model.fit(dataset)
+    R.save_objects(trained_model=model)
+    rec = R.get_recorder()
+
+    SignalRecord(model, dataset, rec).generate()          # 存預測值 pred.pkl
+    SigAnaRecord(rec).generate()                           # IC 分析
+    PortAnaRecord(rec, port_analysis_config).generate()    # 回測
+    rid = rec.id                                           # 記下 recorder id
+</code></pre>
+<h3 id="33-讀結果"><a class="header" href="#33-讀結果">3.3 讀結果</a></h3>
+<pre><code class="language-python">rec = R.get_recorder(recorder_id=rid, experiment_name="lgb_demo")
+print(rec.list_artifacts())   # ['label.pkl', 'portfolio_analysis', 'pred.pkl', 'sig_analysis', 'trained_model']
+pred = rec.load_object("pred.pkl")    # 每日每檔股票的分數，index 是 (datetime, instrument)
+ic   = rec.load_object("sig_analysis/ic.pkl")                        # 每日 IC
+report = rec.load_object("portfolio_analysis/report_normal_1day.pkl")  # 每日淨值
+analysis = rec.load_object("portfolio_analysis/port_analysis_1day.pkl") # 年化報酬、MDD、IR
+print(analysis)
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>指標</th><th>白話</th><th>參考值</th></tr></thead><tbody>
+<tr><td><strong>IC</strong></td><td>預測分數跟隔天真實報酬的相關係數</td><td>日頻 &gt; 0.03 就算有用</td></tr>
+<tr><td><strong>ICIR</strong></td><td>IC 平均 / IC 標準差，越高代表越穩</td><td>&gt; 0.3 不錯</td></tr>
+<tr><td><strong>Rank IC</strong></td><td>用排名算的 IC，較不受極端值影響</td><td>同上</td></tr>
+<tr><td><strong>annualized_return</strong></td><td>年化超額報酬</td><td>—</td></tr>
+<tr><td><strong>information_ratio</strong></td><td>超額報酬 / 波動</td><td>&gt; 1 不錯</td></tr>
+<tr><td><strong>max_drawdown</strong></td><td>最大回撤</td><td>越小越好</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="4-qlib-自訂因子表達式引擎"><a class="header" href="#4-qlib-自訂因子表達式引擎">4. Qlib 自訂因子（表達式引擎）</a></h2>
+<h3 id="41-常用運算子"><a class="header" href="#41-常用運算子">4.1 常用運算子</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>類別</th><th>運算子</th><th>範例</th><th>意思</th></tr></thead><tbody>
+<tr><td>欄位</td><td><code>$open $high $low $close $volume $vwap $factor</code></td><td><code>$close</code></td><td>收盤價</td></tr>
+<tr><td>時間位移</td><td><code>Ref(x, n)</code></td><td><code>Ref($close, 5)</code></td><td>5 天前收盤</td></tr>
+<tr><td>滾動統計</td><td><code>Mean Std Sum Max Min Med</code></td><td><code>Mean($close, 20)</code></td><td>20 日均線</td></tr>
+<tr><td>排名/位置</td><td><code>Rank IdxMax IdxMin Quantile</code></td><td><code>Rank($close, 20)</code></td><td>在過去 20 天的排名百分位</td></tr>
+<tr><td>關係</td><td><code>Corr Cov</code></td><td><code>Corr($close, $volume, 10)</code></td><td>價量 10 日相關</td></tr>
+<tr><td>回歸</td><td><code>Slope Rsquare Resi</code></td><td><code>Slope($close, 20)</code></td><td>20 日斜率</td></tr>
+<tr><td>平滑</td><td><code>EMA WMA</code></td><td><code>EMA($close, 12)</code></td><td>指數均線</td></tr>
+<tr><td>數學</td><td><code>Abs Log Sign Power</code></td><td><code>Log($volume+1)</code></td><td>—</td></tr>
+<tr><td>條件</td><td><code>If Gt Lt Greater Less</code></td><td><code>If($close&gt;$open, 1, 0)</code></td><td>收紅 = 1</td></tr>
+</tbody></table>
+</div>
+<h3 id="42-自訂-handler"><a class="header" href="#42-自訂-handler">4.2 自訂 Handler</a></h3>
+<pre><code class="language-python">from qlib.contrib.data.handler import Alpha158
+
+class MyAlpha(Alpha158):
+    def get_feature_config(self):
+        fields, names = super().get_feature_config()   # 保留 158 個內建因子
+        fields += [
+            "($close-Mean($close,20))/Std($close,20)",     # 20 日 z-score
+            "Corr($close/Ref($close,1), Log($volume+1), 10)",  # 價量相關
+            "($high-$low)/$open",                           # 日內振幅
+        ]
+        names += ["ZSCORE20", "PV_CORR10", "AMP"]
+        return fields, names
+
+    def get_label_config(self):
+        # 標籤：T+1 買、T+2 賣的報酬（避免偷看未來）
+        return ["Ref($close, -2)/Ref($close, -1) - 1"], ["LABEL0"]
+</code></pre>
+<blockquote>
+<p><code>Ref(x, -2)</code> 的負數 = 看未來，<strong>只能用在 label</strong>，特徵裡出現負數就是資料洩漏。</p>
+</blockquote>
+<hr />
+<h2 id="5-qlib-匯入自己的資料台股加密貨幣"><a class="header" href="#5-qlib-匯入自己的資料台股加密貨幣">5. Qlib 匯入自己的資料（台股／加密貨幣）</a></h2>
+<p>Qlib 內建只有中國、美國資料，其他市場要自己轉成 Qlib 的二進位格式。</p>
+<h3 id="51-準備-csv每檔一個檔"><a class="header" href="#51-準備-csv每檔一個檔">5.1 準備 CSV（每檔一個檔）</a></h3>
+<pre><code>my_csv/
+├── 2330.csv
+├── 2317.csv
+└── BTCUSDT.csv
+</code></pre>
+<p>CSV 欄位：</p>
+<pre><code class="language-csv">date,open,high,low,close,volume,factor
+2024-01-02,593,593,589,593,13252000,1.0
+</code></pre>
+<blockquote>
+<p><code>factor</code> 是還原權值因子，沒有除權息（如加密貨幣）就填 <code>1.0</code>。</p>
+</blockquote>
+<h3 id="52-轉檔"><a class="header" href="#52-轉檔">5.2 轉檔</a></h3>
+<pre><code class="language-bash"># dump_bin.py 在 qlib 原始碼 repo 的 scripts/ 目錄
+git clone https://github.com/microsoft/qlib.git
+python qlib/scripts/dump_bin.py dump_all \
+    --data_path ./my_csv \
+    --qlib_dir ~/.qlib/qlib_data/my_data \
+    --include_fields open,high,low,close,volume,factor \
+    --date_field_name date
+</code></pre>
+<h3 id="53-注意事項"><a class="header" href="#53-注意事項">5.3 注意事項</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>市場</th><th>要調的地方</th></tr></thead><tbody>
+<tr><td>台股</td><td>漲跌停 <code>limit_threshold: 0.1</code>；手續費約 0.1425%（買賣各）+ 證交稅 0.3%（賣）；<code>region</code> 可用 <code>REG_CN</code> 的設定再覆寫參數；最小交易單位 <code>trade_unit</code></td></tr>
+<tr><td>加密貨幣</td><td>24/7 交易，日曆要包含週末；沒有漲跌停 → <code>limit_threshold: None</code>；可小數交易 → <code>trade_unit: None</code>；benchmark 可用 BTC</td></tr>
+<tr><td>高頻（分鐘）</td><td><code>freq="1min"</code>，資料量大，需改用 <code>--freq 1min</code> 轉檔</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="6-deap演化演算法白話解說"><a class="header" href="#6-deap演化演算法白話解說">6. DEAP：演化演算法白話解說</a></h2>
+<h3 id="61-用養狗比喻"><a class="header" href="#61-用養狗比喻">6.1 用養狗比喻</a></h3>
+<ol>
+<li><strong>族群（Population）</strong>：先隨機生 100 隻狗（100 組解）。</li>
+<li><strong>適應度（Fitness）</strong>：讓每隻狗去比賽，打分數（例如因子的 IC）。</li>
+<li><strong>選擇（Selection）</strong>：分數高的比較有機會當爸媽（錦標賽選擇：隨機抽 3 隻挑最強）。</li>
+<li><strong>交配（Crossover）</strong>：兩隻爸媽混合基因生小孩。</li>
+<li><strong>突變（Mutation）</strong>：小孩隨機改一點基因，避免大家長太像。</li>
+<li><strong>重複 N 代</strong>：一代代變強，最後挑最強的。</li>
+</ol>
+<p><img src="qlib-deap-optuna-diagrams/deap-loop.png" alt="DEAP 演化迴圈" /></p>
+<blockquote>
+<p>中間的 <code>HallOfFame</code>（名人堂）會在每一代更新，保留歷代最好的個體；就算某一代的好個體在交配突變中被破壞，名人堂裡的紀錄也不會消失。</p>
+</blockquote>
+<h3 id="62-deap-的四個核心元件"><a class="header" href="#62-deap-的四個核心元件">6.2 DEAP 的四個核心元件</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>元件</th><th>用途</th><th>程式</th></tr></thead><tbody>
+<tr><td><code>creator</code></td><td>定義「分數」和「個體」長什麼樣</td><td><code>creator.create("FitnessMax", base.Fitness, weights=(1.0,))</code></td></tr>
+<tr><td><code>toolbox</code></td><td>註冊操作：怎麼生個體、怎麼交配、突變、選擇、評分</td><td><code>toolbox.register("mate", tools.cxTwoPoint)</code></td></tr>
+<tr><td><code>tools</code></td><td>現成運算子：交配、突變、選擇、統計、名人堂</td><td><code>tools.selTournament</code>, <code>tools.HallOfFame</code></td></tr>
+<tr><td><code>algorithms</code></td><td>現成演化迴圈</td><td><code>algorithms.eaSimple</code>, <code>eaMuPlusLambda</code></td></tr>
+</tbody></table>
+</div>
+<p><code>weights=(1.0,)</code> = 越大越好；<code>(-1.0,)</code> = 越小越好；<code>(1.0, -1.0)</code> = 多目標（報酬最大、回撤最小）。</p>
+<h3 id="63-範例一遺傳演算法ga找均線交叉參數"><a class="header" href="#63-範例一遺傳演算法ga找均線交叉參數">6.3 範例一：遺傳演算法（GA）找均線交叉參數</a></h3>
+<pre><code class="language-python">import random
+import numpy as np
+import pandas as pd
+from deap import base, creator, tools, algorithms
+
+# ---- 假資料：實務上換成你的收盤價 ----
+np.random.seed(0)
+close = pd.Series(100 * np.exp(np.cumsum(np.random.randn(2000) * 0.01)))
+
+def backtest_ma(fast, slow, close):
+    """簡易均線策略：快線 &gt; 慢線就持有，回傳 Sharpe"""
+    if fast &gt;= slow:
+        return -10.0                      # 不合理參數直接給低分
+    ma_f = close.rolling(fast).mean()
+    ma_s = close.rolling(slow).mean()
+    pos = (ma_f &gt; ma_s).astype(int).shift(1).fillna(0)   # shift(1) 避免偷看未來
+    ret = close.pct_change().fillna(0) * pos
+    ret -= pos.diff().abs().fillna(0) * 0.001             # 手續費
+    if ret.std() == 0:
+        return -10.0
+    return ret.mean() / ret.std() * np.sqrt(252)
+
+# ---- 1. 定義 ----
+creator.create("FitnessMax", base.Fitness, weights=(1.0,))
+creator.create("Individual", list, fitness=creator.FitnessMax)
+
+toolbox = base.Toolbox()
+toolbox.register("fast", random.randint, 2, 50)
+toolbox.register("slow", random.randint, 10, 200)
+toolbox.register("individual", tools.initCycle, creator.Individual,
+                 (toolbox.fast, toolbox.slow), n=1)
+toolbox.register("population", tools.initRepeat, list, toolbox.individual)
+
+# ---- 2. 評分（注意回傳 tuple）----
+def evaluate(ind):
+    return (backtest_ma(ind[0], ind[1], close),)
+
+toolbox.register("evaluate", evaluate)
+toolbox.register("mate", tools.cxUniform, indpb=0.5)
+toolbox.register("mutate", tools.mutUniformInt, low=[2, 10], up=[50, 200], indpb=0.3)
+toolbox.register("select", tools.selTournament, tournsize=3)
+
+# ---- 3. 演化 ----
+pop = toolbox.population(n=60)
+hof = tools.HallOfFame(5)                       # 保留歷代最好的 5 個
+stats = tools.Statistics(lambda ind: ind.fitness.values[0])
+stats.register("avg", np.mean)
+stats.register("max", np.max)
+
+pop, log = algorithms.eaSimple(
+    pop, toolbox,
+    cxpb=0.6,     # 交配機率
+    mutpb=0.3,    # 突變機率
+    ngen=30,      # 代數
+    stats=stats, halloffame=hof, verbose=True,
+)
+print("最佳參數:", hof[0], "Sharpe:", hof[0].fitness.values[0])
+</code></pre>
+<h3 id="64-常用參數怎麼調"><a class="header" href="#64-常用參數怎麼調">6.4 常用參數怎麼調</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>參數</th><th>白話</th><th>建議起點</th></tr></thead><tbody>
+<tr><td><code>n</code>（族群大小）</td><td>一代有幾個候選</td><td>50~300</td></tr>
+<tr><td><code>ngen</code></td><td>演化幾代</td><td>20~100</td></tr>
+<tr><td><code>cxpb</code></td><td>交配機率</td><td>0.5~0.8</td></tr>
+<tr><td><code>mutpb</code></td><td>突變機率</td><td>0.1~0.3</td></tr>
+<tr><td><code>tournsize</code></td><td>錦標賽每次抽幾個</td><td>3（太大 → 太快收斂、多樣性不足）</td></tr>
+</tbody></table>
+</div>
+<h3 id="65-平行加速"><a class="header" href="#65-平行加速">6.5 平行加速</a></h3>
+<pre><code class="language-python">from multiprocessing import Pool
+pool = Pool()
+toolbox.register("map", pool.map)   # DEAP 會自動用 toolbox.map 平行評分
+</code></pre>
+<hr />
+<h2 id="7-deap-實戰遺傳規劃gp自動挖因子"><a class="header" href="#7-deap-實戰遺傳規劃gp自動挖因子">7. DEAP 實戰：遺傳規劃（GP）自動挖因子</a></h2>
+<p><strong>GP 跟 GA 的差別</strong>：GA 演化的是「一串數字」，GP 演化的是「一棵公式樹」。</p>
+<pre><code>        div
+       /   \
+    sub     std_10
+   /   \       |
+close  ma_5  volume
+=&gt; (close - ma_5(close)) / std_10(volume)
+</code></pre>
+<h3 id="71-完整範例挖出-ic-最高的公式"><a class="header" href="#71-完整範例挖出-ic-最高的公式">7.1 完整範例：挖出 IC 最高的公式</a></h3>
+<pre><code class="language-python">import operator, random
+import numpy as np
+import pandas as pd
+from deap import base, creator, tools, gp, algorithms
+
+# ---- 資料：面板資料 (日期 x 股票)，實務上從 Qlib D.features 取 ----
+# 這裡用 Qlib 取資料示範
+import qlib
+from qlib.constant import REG_CN
+from qlib.data import D
+qlib.init(provider_uri="~/.qlib/qlib_data/cn_data", region=REG_CN)
+
+raw = D.features(D.instruments("csi300"),
+                 ["$open", "$high", "$low", "$close", "$volume",
+                  "Ref($close,-2)/Ref($close,-1)-1"],          # 未來報酬當 label
+                 start_time="2015-01-01", end_time="2018-12-31")
+raw.columns = ["open", "high", "low", "close", "volume", "label"]
+panel = {c: raw[c].unstack(level=0) for c in raw.columns}   # 每個欄位變成 日期 x 股票
+
+# ---- 1. 定義運算子（全部吃 DataFrame、吐 DataFrame）----
+def protected_div(a, b):
+    return a / b.replace(0, np.nan)
+
+def ts_mean(x, n):  return x.rolling(n, min_periods=n).mean()
+def ts_std(x, n):   return x.rolling(n, min_periods=n).std()
+def ts_delta(x, n): return x - x.shift(n)
+def ts_rank(x, n):  return x.rolling(n, min_periods=n).rank(pct=True)
+def cs_rank(x):     return x.rank(axis=1, pct=True)   # 橫截面排名
+
+pset = gp.PrimitiveSetTyped("MAIN",
+                            [pd.DataFrame] * 5, pd.DataFrame)
+pset.renameArguments(ARG0="open", ARG1="high", ARG2="low", ARG3="close", ARG4="volume")
+
+pset.addPrimitive(operator.add, [pd.DataFrame, pd.DataFrame], pd.DataFrame)
+pset.addPrimitive(operator.sub, [pd.DataFrame, pd.DataFrame], pd.DataFrame)
+pset.addPrimitive(operator.mul, [pd.DataFrame, pd.DataFrame], pd.DataFrame)
+pset.addPrimitive(protected_div, [pd.DataFrame, pd.DataFrame], pd.DataFrame)
+pset.addPrimitive(cs_rank, [pd.DataFrame], pd.DataFrame)
+for fn in (ts_mean, ts_std, ts_delta, ts_rank):
+    pset.addPrimitive(fn, [pd.DataFrame, int], pd.DataFrame)
+
+# 視窗長度當「常數」，限定幾個合理值
+for w in (3, 5, 10, 20):
+    pset.addTerminal(w, int)
+
+# 強型別 GP 必備：int 型別也要有一個運算子，否則生成樹時會報
+# IndexError: The gp.generate function tried to add a primitive of type '&lt;class 'int'&gt;'
+def id_int(n): return n
+pset.addPrimitive(id_int, [int], int)
+
+# ---- 2. 評分：平均 Rank IC，再懲罰太長的公式 ----
+def rank_ic(factor, label):
+    f = factor.rank(axis=1)
+    l = label.rank(axis=1)
+    return f.corrwith(l, axis=1).mean()
+
+creator.create("FitnessMax", base.Fitness, weights=(1.0,))
+creator.create("Individual", gp.PrimitiveTree, fitness=creator.FitnessMax)
+
+toolbox = base.Toolbox()
+toolbox.register("expr", gp.genHalfAndHalf, pset=pset, min_=1, max_=3)
+toolbox.register("individual", tools.initIterate, creator.Individual, toolbox.expr)
+toolbox.register("population", tools.initRepeat, list, toolbox.individual)
+toolbox.register("compile", gp.compile, pset=pset)
+
+def evaluate(ind):
+    try:
+        func = toolbox.compile(expr=ind)
+        fac = func(panel["open"], panel["high"], panel["low"],
+                   panel["close"], panel["volume"])
+        fac = fac.replace([np.inf, -np.inf], np.nan)
+        ic = rank_ic(fac, panel["label"])
+        if np.isnan(ic):
+            return (-1.0,)
+        return (abs(ic) - 0.001 * len(ind),)    # 長度懲罰：防止公式越長越過擬合
+    except Exception:
+        return (-1.0,)
+
+toolbox.register("evaluate", evaluate)
+toolbox.register("select", tools.selTournament, tournsize=3)
+toolbox.register("mate", gp.cxOnePoint)
+toolbox.register("expr_mut", gp.genFull, min_=0, max_=2)
+toolbox.register("mutate", gp.mutUniform, expr=toolbox.expr_mut, pset=pset)
+
+# 限制樹高，避免公式爆炸（bloat）
+toolbox.decorate("mate",   gp.staticLimit(key=operator.attrgetter("height"), max_value=6))
+toolbox.decorate("mutate", gp.staticLimit(key=operator.attrgetter("height"), max_value=6))
+
+# ---- 3. 演化 ----
+pop = toolbox.population(n=200)
+hof = tools.HallOfFame(20)
+algorithms.eaSimple(pop, toolbox, cxpb=0.5, mutpb=0.2, ngen=20,
+                    halloffame=hof, verbose=True)
+
+for ind in hof[:10]:
+    print(round(ind.fitness.values[0], 4), str(ind))
+</code></pre>
+<h3 id="72-把-deap-挖到的公式丟回-qlib"><a class="header" href="#72-把-deap-挖到的公式丟回-qlib">7.2 把 DEAP 挖到的公式丟回 Qlib</a></h3>
+<p>DEAP 印出的是 <code>ts_mean(sub(close, open), 5)</code> 這類字串，需要轉成 Qlib 表達式：</p>
+<div class="table-wrapper"><table><thead><tr><th>DEAP</th><th>Qlib</th></tr></thead><tbody>
+<tr><td><code>add(a,b)</code> / <code>sub</code> / <code>mul</code> / <code>protected_div</code></td><td><code>(a+b)</code> / <code>(a-b)</code> / <code>(a*b)</code> / <code>(a/b)</code></td></tr>
+<tr><td><code>ts_mean(x,n)</code></td><td><code>Mean(x,n)</code></td></tr>
+<tr><td><code>ts_std(x,n)</code></td><td><code>Std(x,n)</code></td></tr>
+<tr><td><code>ts_delta(x,n)</code></td><td><code>(x-Ref(x,n))</code></td></tr>
+<tr><td><code>ts_rank(x,n)</code></td><td><code>Rank(x,n)</code></td></tr>
+<tr><td><code>cs_rank(x)</code></td><td>Qlib 表達式無橫截面運算 → 交給 processor <code>CSRankNorm</code> 處理</td></tr>
+<tr><td><code>close</code></td><td><code>$close</code></td></tr>
+</tbody></table>
+</div>
+<p>用字串取代會漏掉 <code>add/sub/mul</code>，正確做法是<strong>遞迴走訪公式樹</strong>（已實測，轉出的字串都能直接丟進 <code>D.features</code> 計算）：</p>
+<pre><code class="language-python">from deap import gp
+
+BIN = {"add": "+", "sub": "-", "mul": "*", "protected_div": "/"}
+TS  = {"ts_mean": "Mean", "ts_std": "Std", "ts_rank": "Rank"}
+
+def to_qlib(tree):
+    """DEAP PrimitiveTree → Qlib 表達式；含 cs_rank 的回傳 None（交給 processor 處理）"""
+    def walk(i):
+        node = tree[i]
+        if isinstance(node, gp.Terminal):
+            v = node.value
+            return (f"${v}" if isinstance(v, str) else str(v)), i + 1
+        args, j = [], i + 1
+        for _ in range(node.arity):
+            a, j = walk(j)
+            args.append(a)
+        n = node.name
+        if n in BIN:        return f"({args[0]}{BIN[n]}{args[1]})", j
+        if n in TS:         return f"{TS[n]}({args[0]},{args[1]})", j
+        if n == "ts_delta": return f"({args[0]}-Ref({args[0]},{args[1]}))", j
+        if n == "id_int":   return args[0], j
+        raise ValueError(n)          # cs_rank 或未知運算子
+    try:
+        return walk(0)[0]
+    except ValueError:
+        return None
+
+for ind in hof:
+    print(str(ind), "-&gt;", to_qlib(ind))
+# ts_std(volume, 10) -&gt; Std($volume,10)
+# cs_rank(low)       -&gt; None
+</code></pre>
+<p>然後放進第 4 節的 <code>MyAlpha.get_feature_config()</code>，用 Qlib 的模型和回測驗證。</p>
+<h3 id="73-挖因子實務守則"><a class="header" href="#73-挖因子實務守則">7.3 挖因子實務守則</a></h3>
+<ul>
+<li><strong>只用 train 期間評分</strong>，valid 期間挑選，test 期間只看一次。</li>
+<li><strong>去相關</strong>：新因子跟 Alpha158 / 已選因子的相關係數 &gt; 0.7 就丟掉。</li>
+<li><strong>加長度懲罰 + 限樹高</strong>，否則會長出 30 層、看不懂又過擬合的公式。</li>
+<li><strong>多跑幾個亂數種子</strong>，穩定出現的公式才可信。</li>
+</ul>
+<hr />
+<h2 id="8-optuna智慧調參白話解說"><a class="header" href="#8-optuna智慧調參白話解說">8. Optuna：智慧調參白話解說</a></h2>
+<h3 id="81-比喻"><a class="header" href="#81-比喻">8.1 比喻</a></h3>
+<ul>
+<li><strong>網格搜尋</strong>：把所有組合都試一次 → 參數一多就爆炸。</li>
+<li><strong>隨機搜尋</strong>：亂丟飛鏢 → 比網格好，但不會學習。</li>
+<li><strong>Optuna（TPE）</strong>：每試一次就記住「哪一區分數高」，下次往好區域多試 → 像有經驗的師傅。</li>
+</ul>
+<h3 id="82-三個核心概念"><a class="header" href="#82-三個核心概念">8.2 三個核心概念</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>概念</th><th>白話</th><th>程式</th></tr></thead><tbody>
+<tr><td><strong>Study</strong></td><td>一整場調參任務</td><td><code>optuna.create_study(direction="maximize")</code></td></tr>
+<tr><td><strong>Trial</strong></td><td>試一次參數</td><td><code>def objective(trial): ...</code></td></tr>
+<tr><td><strong>suggest</strong></td><td>讓 Optuna 出參數</td><td><code>trial.suggest_float / suggest_int / suggest_categorical</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="83-最小範例用-63-的均線策略"><a class="header" href="#83-最小範例用-63-的均線策略">8.3 最小範例（用 6.3 的均線策略）</a></h3>
+<pre><code class="language-python">import optuna
+
+def objective(trial):
+    fast = trial.suggest_int("fast", 2, 50)
+    slow = trial.suggest_int("slow", 10, 200)
+    if fast &gt;= slow:
+        raise optuna.TrialPruned()        # 不合理組合直接跳過
+    return backtest_ma(fast, slow, close)
+
+study = optuna.create_study(direction="maximize",
+                            sampler=optuna.samplers.TPESampler(seed=42))
+study.optimize(objective, n_trials=200, n_jobs=1)
+
+print(study.best_params, study.best_value)
+</code></pre>
+<h3 id="84-suggest-用法對照"><a class="header" href="#84-suggest-用法對照">8.4 suggest 用法對照</a></h3>
+<pre><code class="language-python">trial.suggest_int("num_leaves", 16, 256)                 # 整數
+trial.suggest_int("topk", 10, 100, step=10)              # 整數，間隔 10
+trial.suggest_float("lr", 1e-3, 0.3, log=True)           # 跨數量級 → log=True
+trial.suggest_float("stop_loss", 0.01, 0.1)              # 一般浮點
+trial.suggest_categorical("loss", ["mse", "huber"])      # 類別
+</code></pre>
+<h3 id="85-進階功能"><a class="header" href="#85-進階功能">8.5 進階功能</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>功能</th><th>用途</th><th>寫法</th></tr></thead><tbody>
+<tr><td><strong>剪枝 Pruning</strong></td><td>訓練到一半發現很爛就提早停</td><td><code>trial.report(val, step)</code> + <code>if trial.should_prune(): raise optuna.TrialPruned()</code></td></tr>
+<tr><td><strong>持久化</strong></td><td>中斷可續跑、多機一起跑</td><td><code>create_study(storage="sqlite:///tests/optuna.db", study_name="lgb", load_if_exists=True)</code></td></tr>
+<tr><td><strong>多目標</strong></td><td>同時要高報酬、低回撤</td><td><code>create_study(directions=["maximize","minimize"])</code> → 看 <code>study.best_trials</code>（Pareto 前緣）</td></tr>
+<tr><td><strong>視覺化</strong></td><td>看哪個參數最重要</td><td><code>optuna.visualization.plot_param_importances(study)</code></td></tr>
+<tr><td><strong>Dashboard</strong></td><td>網頁看即時進度</td><td><code>pip install optuna-dashboard &amp;&amp; optuna-dashboard sqlite:///tests/optuna.db</code></td></tr>
+<tr><td><strong>固定起點</strong></td><td>先試已知好參數</td><td><code>study.enqueue_trial({"fast": 10, "slow": 60})</code></td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="9-optuna-實戰"><a class="header" href="#9-optuna-實戰">9. Optuna 實戰</a></h2>
+<h3 id="91-調-qlib-的-lightgbm-超參數目標valid-期-ic"><a class="header" href="#91-調-qlib-的-lightgbm-超參數目標valid-期-ic">9.1 調 Qlib 的 LightGBM 超參數（目標：valid 期 IC）</a></h3>
+<pre><code class="language-python">import optuna
+import pandas as pd
+import qlib
+from qlib.constant import REG_CN
+from qlib.utils import init_instance_by_config
+from qlib.contrib.model.gbdt import LGBModel
+from qlib.data.dataset.handler import DataHandlerLP
+
+qlib.init(provider_uri="~/.qlib/qlib_data/cn_data", region=REG_CN,
+          exp_manager=EXP_MANAGER)   # 必加：LGBModel.fit 內部會寫 MLflow，見 2.1.1
+
+# 資料只建一次（很花時間），不要放進 objective 裡
+dataset = init_instance_by_config(task["dataset"])   # 沿用 3.2 的 task
+valid_label = dataset.prepare("valid", col_set="label",
+                              data_key=DataHandlerLP.DK_L)["LABEL0"]
+
+def daily_ic(pred, label):
+    df = pd.DataFrame({"pred": pred, "label": label}).dropna()
+    return df.groupby(level="datetime").apply(
+        lambda x: x["pred"].corr(x["label"], method="spearman")).mean()
+
+def objective(trial):
+    params = dict(
+        loss="mse",
+        learning_rate=trial.suggest_float("learning_rate", 0.01, 0.2, log=True),
+        num_leaves=trial.suggest_int("num_leaves", 16, 256),
+        max_depth=trial.suggest_int("max_depth", 4, 10),
+        colsample_bytree=trial.suggest_float("colsample_bytree", 0.5, 1.0),
+        subsample=trial.suggest_float("subsample", 0.5, 1.0),
+        lambda_l1=trial.suggest_float("lambda_l1", 1e-3, 1000, log=True),
+        lambda_l2=trial.suggest_float("lambda_l2", 1e-3, 1000, log=True),
+        num_threads=8,
+    )
+    model = LGBModel(**params)
+    model.fit(dataset)                         # 內部用 valid 做 early stopping
+    pred = model.predict(dataset, segment="valid")
+    return daily_ic(pred, valid_label)
+
+study = optuna.create_study(
+    direction="maximize",
+    study_name="qlib_lgb",
+    storage="sqlite:///tests/optuna_qlib.db",
+    load_if_exists=True,
+    sampler=optuna.samplers.TPESampler(seed=42),
+)
+study.optimize(objective, n_trials=100)
+print(study.best_params)
+</code></pre>
+<blockquote>
+<p>重點：<strong>目標用 valid，不用 test</strong>。test 留到最後只跑一次，否則等於拿考卷答案調參。</p>
+</blockquote>
+<h3 id="92-調策略參數多目標報酬-vs-回撤"><a class="header" href="#92-調策略參數多目標報酬-vs-回撤">9.2 調策略參數（多目標：報酬 vs 回撤）</a></h3>
+<pre><code class="language-python">from qlib.backtest import backtest
+from qlib.contrib.strategy import TopkDropoutStrategy
+from qlib.contrib.evaluate import risk_analysis
+
+pred_valid = model.predict(dataset, segment="valid")   # 用最佳模型的預測
+
+def objective(trial):
+    topk   = trial.suggest_int("topk", 10, 100, step=10)
+    n_drop = trial.suggest_int("n_drop", 1, max(1, topk // 5))
+
+    strategy = TopkDropoutStrategy(signal=pred_valid, topk=topk, n_drop=n_drop)
+    portfolio_metric, _ = backtest(
+        start_time="2015-01-01", end_time="2016-12-31",
+        strategy=strategy,
+        executor={"class": "SimulatorExecutor",
+                  "module_path": "qlib.backtest.executor",
+                  "kwargs": {"time_per_step": "day", "generate_portfolio_metrics": True}},
+        benchmark="SH000300", account=1e8,
+        exchange_kwargs={"limit_threshold": 0.095, "deal_price": "close",
+                         "open_cost": 0.0005, "close_cost": 0.0015, "min_cost": 5},
+    )
+    report, _ = portfolio_metric["1day"]
+    excess = report["return"] - report["bench"] - report["cost"]
+    r = risk_analysis(excess)["risk"]
+    return r["annualized_return"], abs(r["max_drawdown"])
+
+study = optuna.create_study(directions=["maximize", "minimize"],
+                            sampler=optuna.samplers.NSGAIISampler(seed=42))
+study.optimize(objective, n_trials=60)
+
+for t in study.best_trials:        # Pareto 前緣：沒有誰全面贏誰
+    print(t.params, t.values)
+</code></pre>
+<h3 id="93-剪枝範例walk-forward-每一段都報告"><a class="header" href="#93-剪枝範例walk-forward-每一段都報告">9.3 剪枝範例：Walk-forward 每一段都報告</a></h3>
+<pre><code class="language-python">def objective(trial):
+    params = {...}
+    scores = []
+    for step, (train_rng, valid_rng) in enumerate(walk_forward_windows):
+        score = train_and_eval(params, train_rng, valid_rng)
+        scores.append(score)
+        trial.report(np.mean(scores), step)     # 每段回報一次
+        if trial.should_prune():                # 比過去 trial 的中位數差 → 砍
+            raise optuna.TrialPruned()
+    return np.mean(scores)
+
+study = optuna.create_study(direction="maximize",
+                            pruner=optuna.pruners.MedianPruner(n_warmup_steps=2))
+</code></pre>
+<hr />
+<h2 id="10-三者串接的完整流程"><a class="header" href="#10-三者串接的完整流程">10. 三者串接的完整流程</a></h2>
+<pre><code>Step 1  Qlib 匯入資料，切 train / valid / test（test 封存不碰）
+Step 2  DEAP GP 在 train 期挖因子（目標：Rank IC − 長度懲罰）
+Step 3  在 valid 期檢查 IC、去掉與現有因子高相關者 → 留 10~30 個
+Step 4  寫進 Qlib 自訂 Handler（Alpha158 + 新因子）
+Step 5  Optuna 在 valid 期調 LightGBM 超參數（目標：valid Rank IC）
+Step 6  Optuna 多目標調 topk / n_drop（目標：報酬↑、回撤↓）
+Step 7  用最終設定在 test 期跑「一次」Qlib 回測 → 這才是真實成績
+Step 8  滾動重訓（Qlib 的 RollingGen / 自己寫 walk-forward）模擬實盤
+</code></pre>
+<p>建議的專案結構：</p>
+<pre><code>quant-factor-research/
+├── configs/            # Qlib YAML
+├── src/
+│   ├── data_loader.py  # Qlib 初始化、資料準備
+│   ├── gp_miner.py     # DEAP 挖因子
+│   ├── handler.py      # 自訂 Handler
+│   ├── tune_model.py   # Optuna 調模型
+│   └── tune_strategy.py
+├── tests/              # 測試與 optuna.db 等產物
+└── Makefile
+</code></pre>
+<hr />
+<h2 id="11-防過擬合最容易踩的坑"><a class="header" href="#11-防過擬合最容易踩的坑">11. 防過擬合：最容易踩的坑</a></h2>
+<p><img src="qlib-deap-optuna-diagrams/data-split.png" alt="資料切分：哪段時間做哪件事" /></p>
+<div class="table-wrapper"><table><thead><tr><th>坑</th><th>症狀</th><th>解法</th></tr></thead><tbody>
+<tr><td><strong>偷看未來</strong></td><td>回測年化 200%</td><td>特徵不能有 <code>Ref(x, 負數)</code>；訊號要 <code>shift(1)</code>；財報用公布日不用期末日</td></tr>
+<tr><td><strong>用 test 調參</strong></td><td>回測漂亮、上線就爛</td><td>train 挖、valid 調、test 只跑一次</td></tr>
+<tr><td><strong>試太多次</strong></td><td>跑 10000 次總有一個運氣好</td><td>記錄試驗次數；用 Deflated Sharpe Ratio 打折；多段 walk-forward 都要好</td></tr>
+<tr><td><strong>GP 公式過長</strong></td><td>公式 20 層、IC 很高但 valid 歸零</td><td>長度懲罰、限樹高、只留簡單可解釋的</td></tr>
+<tr><td><strong>忽略成本</strong></td><td>高換手策略看起來很賺</td><td>回測一定要放手續費、滑價、稅</td></tr>
+<tr><td><strong>倖存者偏差</strong></td><td>股票池只有現在還活著的</td><td>用當時的成分股（Qlib 的 <code>instruments</code> 有時間區間）</td></tr>
+<tr><td><strong>參數在懸崖上</strong></td><td>最佳參數 ±1 績效就崩</td><td>看 Optuna <code>plot_contour</code>，挑「高原」不挑「尖峰」</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="12-deap-vs-optuna-怎麼選"><a class="header" href="#12-deap-vs-optuna-怎麼選">12. DEAP vs Optuna 怎麼選</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>情境</th><th>選</th><th>理由</th></tr></thead><tbody>
+<tr><td>找因子公式（樹狀結構）</td><td><strong>DEAP GP</strong></td><td>Optuna 不能表達公式樹</td></tr>
+<tr><td>調 ML 超參數（學習率、樹深）</td><td><strong>Optuna</strong></td><td>樣本效率高，有剪枝</td></tr>
+<tr><td>調策略數值參數（持股數、停損）</td><td><strong>Optuna</strong></td><td>同上，評估少次就收斂</td></tr>
+<tr><td>規則組合（選 5 個條件做 AND/OR）</td><td><strong>DEAP GA</strong></td><td>離散組合，適合演化</td></tr>
+<tr><td>多目標（報酬 vs 回撤）</td><td>都可以</td><td>Optuna <code>NSGAIISampler</code>；DEAP <code>selNSGA2</code></td></tr>
+<tr><td>評估一次很貴（一次回測 10 分鐘）</td><td><strong>Optuna</strong></td><td>DEAP 一代就要評估幾百次</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="13-deap-進階"><a class="header" href="#13-deap-進階">13. DEAP 進階</a></h2>
+<h3 id="131-三種內建演化迴圈"><a class="header" href="#131-三種內建演化迴圈">13.1 三種內建演化迴圈</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>函式</th><th>白話</th><th>適合</th></tr></thead><tbody>
+<tr><td><code>eaSimple</code></td><td>每代全部換成小孩</td><td>入門、問題簡單</td></tr>
+<tr><td><code>eaMuPlusLambda(mu, lambda_)</code></td><td>爸媽 μ 個 + 小孩 λ 個<strong>一起比</strong>，挑最好 μ 個留下</td><td>最常用，好的解不會被淘汰（菁英保留）</td></tr>
+<tr><td><code>eaMuCommaLambda(mu, lambda_)</code></td><td>只從小孩裡挑，爸媽全退休</td><td>想保持多樣性、避免卡在局部最佳</td></tr>
+</tbody></table>
+</div>
+<pre><code class="language-python">pop, log = algorithms.eaMuPlusLambda(
+    pop, toolbox,
+    mu=100,        # 每代保留幾個
+    lambda_=200,   # 每代生幾個小孩
+    cxpb=0.6, mutpb=0.3, ngen=40,
+    stats=stats, halloffame=hof, verbose=True,
+)
+</code></pre>
+<blockquote>
+<p>注意：<code>eaMuPlusLambda</code> 要求 <code>cxpb + mutpb &lt;= 1</code>。</p>
+</blockquote>
+<h3 id="132-常用運算子速查"><a class="header" href="#132-常用運算子速查">13.2 常用運算子速查</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>類型</th><th>運算子</th><th>用在</th></tr></thead><tbody>
+<tr><td>交配</td><td><code>cxOnePoint</code> / <code>cxTwoPoint</code></td><td>一串數字，切一刀/兩刀交換</td></tr>
+<tr><td>交配</td><td><code>cxUniform(indpb)</code></td><td>每個基因丟硬幣決定來自誰</td></tr>
+<tr><td>交配</td><td><code>cxBlend(alpha)</code> / <code>cxSimulatedBinaryBounded</code></td><td>浮點數參數</td></tr>
+<tr><td>突變</td><td><code>mutGaussian(mu, sigma, indpb)</code></td><td>浮點數加高斯雜訊</td></tr>
+<tr><td>突變</td><td><code>mutUniformInt(low, up, indpb)</code></td><td>整數隨機換值</td></tr>
+<tr><td>突變</td><td><code>mutFlipBit(indpb)</code></td><td>0/1 開關（選哪些因子）</td></tr>
+<tr><td>突變</td><td><code>mutPolynomialBounded</code></td><td>浮點數、有上下界（NSGA-II 常用）</td></tr>
+<tr><td>選擇</td><td><code>selTournament(tournsize)</code></td><td>單目標最常用</td></tr>
+<tr><td>選擇</td><td><code>selNSGA2</code> / <code>selNSGA3</code></td><td>多目標</td></tr>
+<tr><td>選擇</td><td><code>selBest</code> / <code>selRoulette</code></td><td>直接挑前幾名 / 依分數比例抽</td></tr>
+<tr><td>GP 交配</td><td><code>gp.cxOnePoint</code></td><td>交換兩棵樹的子樹</td></tr>
+<tr><td>GP 突變</td><td><code>gp.mutUniform</code> / <code>gp.mutNodeReplacement</code> / <code>gp.mutShrink</code></td><td>換子樹 / 換節點 / 砍短</td></tr>
+<tr><td>GP 防膨脹</td><td><code>gp.staticLimit</code> / <code>tools.selDoubleTournament</code></td><td>限樹高 / 選擇時偏好短的</td></tr>
+</tbody></table>
+</div>
+<h3 id="133-多目標用-nsga-ii-同時要sharpe-高回撤小"><a class="header" href="#133-多目標用-nsga-ii-同時要sharpe-高回撤小">13.3 多目標：用 NSGA-II 同時要「Sharpe 高、回撤小」</a></h3>
+<pre><code class="language-python">creator.create("FitnessMulti", base.Fitness, weights=(1.0, -1.0))  # Sharpe↑、MDD↓
+creator.create("IndMulti", list, fitness=creator.FitnessMulti)
+
+toolbox.register("individual", tools.initCycle, creator.IndMulti,
+                 (toolbox.fast, toolbox.slow), n=1)
+toolbox.register("evaluate", lambda ind: (sharpe(ind), max_dd(ind)))
+toolbox.register("select", tools.selNSGA2)
+
+pop = toolbox.population(n=100)
+pareto = tools.ParetoFront()            # 自動收集「沒有被別人全面打敗」的解
+algorithms.eaMuPlusLambda(pop, toolbox, mu=100, lambda_=100,
+                          cxpb=0.6, mutpb=0.3, ngen=50, halloffame=pareto)
+for ind in pareto:
+    print(ind, ind.fitness.values)
+</code></pre>
+<p>白話「Pareto 前緣」：A 報酬 20% 回撤 15%，B 報酬 15% 回撤 8%，兩個都不比對方全面好 → 都留下來，讓人自己挑。</p>
+<h3 id="134-ga-做因子篩選01-開關"><a class="header" href="#134-ga-做因子篩選01-開關">13.4 GA 做因子篩選（0/1 開關）</a></h3>
+<pre><code class="language-python">N_FACTORS = 158                                       # Alpha158
+toolbox.register("bit", random.randint, 0, 1)
+toolbox.register("individual", tools.initRepeat, creator.Individual, toolbox.bit, N_FACTORS)
+toolbox.register("mutate", tools.mutFlipBit, indpb=0.02)
+
+def evaluate(ind):
+    cols = [c for c, on in zip(all_factor_names, ind) if on]
+    if len(cols) &lt; 5:
+        return (-1.0,)
+    ic = train_lgb_and_get_valid_ic(cols)              # 用選中的因子訓練
+    return (ic - 0.0005 * len(cols),)                  # 因子越多扣越多分
+</code></pre>
+<h3 id="135-checkpoint跑到一半斷掉可續跑"><a class="header" href="#135-checkpoint跑到一半斷掉可續跑">13.5 Checkpoint：跑到一半斷掉可續跑</a></h3>
+<p>DEAP 內建迴圈不支援存檔，自己寫迴圈用 <code>pickle</code>：</p>
+<pre><code class="language-python">import pickle
+for gen in range(start_gen, NGEN):
+    offspring = algorithms.varAnd(pop, toolbox, cxpb=0.5, mutpb=0.2)
+    invalid = [ind for ind in offspring if not ind.fitness.valid]
+    for ind, fit in zip(invalid, toolbox.map(toolbox.evaluate, invalid)):
+        ind.fitness.values = fit
+    pop = toolbox.select(offspring + pop, k=len(pop))
+    hof.update(pop)
+    if gen % 5 == 0:
+        with open("tests/ckpt.pkl", "wb") as f:
+            pickle.dump(dict(pop=pop, gen=gen, hof=hof, rnd=random.getstate()), f)
+</code></pre>
+<blockquote>
+<p><code>pickle</code> 只載入自己產生的檔案，不要載入來路不明的 pkl（可執行任意程式碼）。</p>
+</blockquote>
+<h3 id="136-deap-常見問題"><a class="header" href="#136-deap-常見問題">13.6 DEAP 常見問題</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>問題</th><th>原因</th><th>解法</th></tr></thead><tbody>
+<tr><td><code>RuntimeWarning: A class named 'FitnessMax' has already been created</code></td><td>Jupyter 重跑 cell</td><td>先 <code>if not hasattr(creator, "FitnessMax")</code> 判斷</td></tr>
+<tr><td>evaluate 報錯</td><td>回傳不是 tuple</td><td>一定要 <code>return (score,)</code>，逗號不能少</td></tr>
+<tr><td>很快全部長一樣</td><td>多樣性不足</td><td>加大突變率、降 <code>tournsize</code>、改 <code>eaMuCommaLambda</code></td></tr>
+<tr><td>多進程卡住</td><td>lambda / 區域函式不能 pickle</td><td>evaluate 寫成模組層級函式</td></tr>
+<tr><td>GP 跑超慢</td><td>每次都重算 DataFrame</td><td>快取相同公式字串的結果（<code>dict[str(ind)]</code>）</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="14-optuna-進階"><a class="header" href="#14-optuna-進階">14. Optuna 進階</a></h2>
+<h3 id="141-sampler出題方式怎麼選"><a class="header" href="#141-sampler出題方式怎麼選">14.1 Sampler（出題方式）怎麼選</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Sampler</th><th>白話</th><th>適合</th></tr></thead><tbody>
+<tr><td><code>TPESampler</code>（預設）</td><td>把試過的分成「好組/壞組」，往好組像的地方試</td><td>大多數情況，首選</td></tr>
+<tr><td><code>TPESampler(multivariate=True)</code></td><td>同上，但考慮參數彼此關係</td><td>參數有交互作用（學習率 vs 樹數）</td></tr>
+<tr><td><code>RandomSampler</code></td><td>純亂試</td><td>當對照組、前期探索</td></tr>
+<tr><td><code>GridSampler(search_space)</code></td><td>窮舉</td><td>參數很少、想全部看</td></tr>
+<tr><td><code>CmaEsSampler</code></td><td>演化策略，連續參數很強</td><td>全是連續浮點數、trial 數多（&gt;100）；需另裝 <code>pip install cmaes</code></td></tr>
+<tr><td><code>NSGAIISampler</code> / <code>NSGAIIISampler</code></td><td>遺傳演算法多目標</td><td>報酬 vs 回撤</td></tr>
+<tr><td><code>QMCSampler</code></td><td>均勻撒點</td><td>前期探索比隨機更均勻</td></tr>
+<tr><td><code>GPSampler</code></td><td>高斯過程貝氏優化</td><td>trial 很少（每次回測很貴）；需另裝 <code>torch</code>、<code>scipy</code>（前幾個 trial 是隨機抽樣，到第 11 個左右才會用到 torch，沒裝時那時才報錯）</td></tr>
+</tbody></table>
+</div>
+<h3 id="142-pruner提早停損怎麼選"><a class="header" href="#142-pruner提早停損怎麼選">14.2 Pruner（提早停損）怎麼選</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Pruner</th><th>白話</th></tr></thead><tbody>
+<tr><td><code>MedianPruner</code></td><td>中途成績低於歷史中位數就砍（最常用）</td></tr>
+<tr><td><code>PercentilePruner(25.0)</code></td><td>低於前 25% 才砍，比較嚴格</td></tr>
+<tr><td><code>SuccessiveHalvingPruner</code> / <code>HyperbandPruner</code></td><td>先給大家少量資源，只讓前段班繼續跑</td></tr>
+<tr><td><code>NopPruner</code></td><td>不砍</td></tr>
+</tbody></table>
+</div>
+<h3 id="143-與-lightgbm-整合自動剪枝"><a class="header" href="#143-與-lightgbm-整合自動剪枝">14.3 與 LightGBM 整合（自動剪枝）</a></h3>
+<pre><code class="language-python">import lightgbm as lgb
+from optuna.integration import LightGBMPruningCallback   # 需 pip install optuna-integration
+
+def objective(trial):
+    params = {
+        "objective": "regression", "metric": "l2", "verbosity": -1,
+        "learning_rate": trial.suggest_float("lr", 0.01, 0.2, log=True),
+        "num_leaves": trial.suggest_int("num_leaves", 16, 256),
+    }
+    dtrain = lgb.Dataset(X_train, y_train)
+    dvalid = lgb.Dataset(X_valid, y_valid)
+    model = lgb.train(params, dtrain, valid_sets=[dvalid],
+                      callbacks=[LightGBMPruningCallback(trial, "l2"),
+                                 lgb.early_stopping(50)])
+    return model.best_score["valid_0"]["l2"]
+
+study = optuna.create_study(direction="minimize")
+</code></pre>
+<blockquote>
+<p>另有 <code>optuna.integration.lightgbm.LightGBMTunerCV</code>：一行自動依序調 LightGBM 重要參數，懶人包。</p>
+</blockquote>
+<h3 id="144-條件參數不同模型不同參數"><a class="header" href="#144-條件參數不同模型不同參數">14.4 條件參數（不同模型不同參數）</a></h3>
+<pre><code class="language-python">def objective(trial):
+    model_type = trial.suggest_categorical("model", ["lgb", "xgb", "ridge"])
+    if model_type == "lgb":
+        nl = trial.suggest_int("lgb_num_leaves", 16, 256)
+        ...
+    elif model_type == "xgb":
+        md = trial.suggest_int("xgb_max_depth", 3, 10)
+        ...
+    else:
+        alpha = trial.suggest_float("ridge_alpha", 1e-3, 100, log=True)
+</code></pre>
+<h3 id="145-多機多進程平行"><a class="header" href="#145-多機多進程平行">14.5 多機／多進程平行</a></h3>
+<pre><code class="language-bash"># 1. 建一個共用資料庫（正式多機用 PostgreSQL/MySQL；連線字串放環境變數）
+export OPTUNA_STORAGE="sqlite:///tests/optuna.db"
+
+# 2. 開 4 個終端機各跑同一支程式，會自動分工
+python tune_model.py &amp;
+python tune_model.py &amp;
+python tune_model.py &amp;
+python tune_model.py &amp;
+</code></pre>
+<pre><code class="language-python">import os
+study = optuna.create_study(study_name="qlib_lgb",
+                            storage=os.environ["OPTUNA_STORAGE"],
+                            load_if_exists=True, direction="maximize")
+</code></pre>
+<blockquote>
+<p>資料庫密碼不要寫進程式或指令，用環境變數。SQLite 不適合太多進程同時寫，超過 4~8 個改用 PostgreSQL。</p>
+</blockquote>
+<h3 id="146-視覺化全套"><a class="header" href="#146-視覺化全套">14.6 視覺化全套</a></h3>
+<pre><code class="language-python">from optuna.visualization import (plot_optimization_history, plot_param_importances,
+                                  plot_contour, plot_slice, plot_parallel_coordinate,
+                                  plot_pareto_front)
+plot_optimization_history(study).show()      # 分數隨 trial 進步曲線
+plot_param_importances(study).show()         # 哪個參數最重要
+plot_contour(study, params=["topk", "n_drop"]).show()   # 看是「高原」還是「尖峰」
+plot_slice(study).show()                     # 每個參數 vs 分數
+plot_pareto_front(study).show()              # 多目標專用
+</code></pre>
+<h3 id="147-拿結果"><a class="header" href="#147-拿結果">14.7 拿結果</a></h3>
+<pre><code class="language-python">df = study.trials_dataframe()      # 所有 trial 變成 DataFrame，好分析
+df.to_csv("tests/trials.csv")
+best = study.best_trial
+print(best.number, best.value, best.params, best.user_attrs)
+
+# 在 objective 裡可以多記東西
+trial.set_user_attr("valid_mdd", mdd)
+trial.set_user_attr("n_trades", n)
+</code></pre>
+<hr />
+<h2 id="15-其他相關工具"><a class="header" href="#15-其他相關工具">15. 其他相關工具</a></h2>
+<blockquote>
+<p>安裝前確認是官方 PyPI 套件、維護狀態正常；下表「維護狀態」為撰寫時概況，使用前請自行到 GitHub 確認。</p>
+</blockquote>
+<h3 id="151-超參數--策略參數優化optuna-的替代或互補"><a class="header" href="#151-超參數--策略參數優化optuna-的替代或互補">15.1 超參數 / 策略參數優化（Optuna 的替代或互補）</a></h3>
+<h4 id="hyperopt--老牌-tpe"><a class="header" href="#hyperopt--老牌-tpe">Hyperopt — 老牌 TPE</a></h4>
+<p>白話：Optuna 的前輩，同樣用 TPE，但寫法是「先定義搜尋空間字典」。</p>
+<pre><code class="language-python">from hyperopt import fmin, tpe, hp, Trials, STATUS_OK
+
+space = {
+    "fast": hp.quniform("fast", 2, 50, 1),
+    "slow": hp.quniform("slow", 10, 200, 1),
+}
+def objective(p):
+    s = backtest_ma(int(p["fast"]), int(p["slow"]), close)
+    return {"loss": -s, "status": STATUS_OK}      # hyperopt 只會「最小化」
+
+trials = Trials()
+best = fmin(objective, space, algo=tpe.suggest, max_evals=200, trials=trials)
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>對比 Optuna</th><th>Hyperopt</th></tr></thead><tbody>
+<tr><td>搜尋空間</td><td>事先定義（不能 if/else 動態）</td></tr>
+<tr><td>剪枝、Dashboard</td><td>沒有</td></tr>
+<tr><td>維護</td><td>更新較少</td></tr>
+<tr><td>結論</td><td>新專案用 Optuna；舊專案已用 Hyperopt 不必硬換</td></tr>
+</tbody></table>
+</div>
+<h4 id="scikit-optimize-skopt--高斯過程貝氏優化"><a class="header" href="#scikit-optimize-skopt--高斯過程貝氏優化">scikit-optimize (skopt) — 高斯過程貝氏優化</a></h4>
+<p>白話：用一條「平滑曲線」猜分數長相，適合<strong>每次評估很貴、只能試 30~50 次</strong>。</p>
+<pre><code class="language-python">from skopt import gp_minimize
+from skopt.space import Integer
+
+res = gp_minimize(lambda x: -backtest_ma(x[0], x[1], close),
+                  [Integer(2, 50), Integer(10, 200)],
+                  n_calls=50, random_state=0)
+print(res.x, -res.fun)
+</code></pre>
+<blockquote>
+<p>近年維護不活躍，新版 numpy 可能相容性有問題；Optuna 的 <code>GPSampler</code> 可替代。</p>
+</blockquote>
+<h4 id="ray-tune--大規模分散式調參"><a class="header" href="#ray-tune--大規模分散式調參">Ray Tune — 大規模分散式調參</a></h4>
+<p>白話：一堆機器/GPU 一起調參的「調度中心」，底層可以掛 Optuna、HyperOpt 當出題者。</p>
+<pre><code class="language-python">from ray import tune
+from ray.tune.search.optuna import OptunaSearch
+
+def trainable(config):
+    s = backtest_ma(config["fast"], config["slow"], close)
+    tune.report({"sharpe": s})
+
+tuner = tune.Tuner(
+    trainable,
+    param_space={"fast": tune.randint(2, 50), "slow": tune.randint(10, 200)},
+    tune_config=tune.TuneConfig(search_alg=OptunaSearch(), metric="sharpe",
+                                mode="max", num_samples=200),
+)
+results = tuner.fit()
+print(results.get_best_result().config)
+</code></pre>
+<p>適合：深度學習模型（Qlib 的 GRU/Transformer）多 GPU 調參；單機調 LightGBM 用 Optuna 就夠。</p>
+<h4 id="nevergradmeta-無梯度優化大全"><a class="header" href="#nevergradmeta-無梯度優化大全">Nevergrad（Meta）— 無梯度優化大全</a></h4>
+<p>白話：裡面有幾十種「不用微分」的優化法（CMA-ES、差分演化、PSO…），還有 <code>NGOpt</code> 會自動幫你挑演算法。</p>
+<pre><code class="language-python">import nevergrad as ng
+
+param = ng.p.Instrumentation(fast=ng.p.Scalar(lower=2, upper=50).set_integer_casting(),
+                             slow=ng.p.Scalar(lower=10, upper=200).set_integer_casting())
+opt = ng.optimizers.NGOpt(parametrization=param, budget=200)
+rec = opt.minimize(lambda fast, slow: -backtest_ma(fast, slow, close))
+print(rec.kwargs)
+</code></pre>
+<h4 id="flamlmicrosoft-省錢的-automl"><a class="header" href="#flamlmicrosoft-省錢的-automl">FLAML（Microsoft）— 省錢的 AutoML</a></h4>
+<p>白話：給它時間預算（例如 60 秒），它自己挑模型+調參，偏好先試便宜的組合。</p>
+<pre><code class="language-python">from flaml import AutoML
+automl = AutoML()
+automl.fit(X_train, y_train, task="regression", time_budget=120,
+           estimator_list=["lgbm", "xgboost"])
+print(automl.best_config)
+</code></pre>
+<h3 id="152-演化計算deap-的替代或互補"><a class="header" href="#152-演化計算deap-的替代或互補">15.2 演化計算（DEAP 的替代或互補）</a></h3>
+<h4 id="pymoo--多目標優化專門"><a class="header" href="#pymoo--多目標優化專門">pymoo — 多目標優化專門</a></h4>
+<p>白話：專攻「同時要好幾個目標」，NSGA-II/III、MOEA/D 都有，寫法比 DEAP 結構化，內建畫 Pareto 圖。</p>
+<pre><code class="language-python">import numpy as np
+from pymoo.core.problem import ElementwiseProblem
+from pymoo.algorithms.moo.nsga2 import NSGA2
+from pymoo.optimize import minimize
+
+class MAProblem(ElementwiseProblem):
+    def __init__(self):
+        super().__init__(n_var=2, n_obj=2, xl=[2, 10], xu=[50, 200])
+    def _evaluate(self, x, out, *args, **kwargs):
+        f, s = int(x[0]), int(x[1])
+        out["F"] = [-sharpe(f, s), max_dd(f, s)]   # pymoo 全部「最小化」
+
+res = minimize(MAProblem(), NSGA2(pop_size=60), ("n_gen", 40), seed=1, verbose=True)
+print(res.X, res.F)           # Pareto 解與對應目標值
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th></th><th>DEAP</th><th>pymoo</th></tr></thead><tbody>
+<tr><td>彈性</td><td>極高（積木自己拼）</td><td>中（框架固定）</td></tr>
+<tr><td>多目標</td><td>有</td><td>更完整、更多指標（HV、IGD）</td></tr>
+<tr><td>GP 公式</td><td>有</td><td>沒有</td></tr>
+<tr><td>上手</td><td>較難</td><td>較易</td></tr>
+</tbody></table>
+</div>
+<h4 id="pygad--最簡單的遺傳演算法"><a class="header" href="#pygad--最簡單的遺傳演算法">PyGAD — 最簡單的遺傳演算法</a></h4>
+<p>白話：GA 的「傻瓜相機」，幾行設定就跑，適合快速試。</p>
+<pre><code class="language-python">import pygad
+
+def fitness(ga, solution, idx):
+    return backtest_ma(int(solution[0]), int(solution[1]), close)
+
+ga = pygad.GA(num_generations=30, num_parents_mating=10, sol_per_pop=50,
+              num_genes=2, fitness_func=fitness, gene_type=int,
+              gene_space=[range(2, 51), range(10, 201)])
+ga.run()
+print(ga.best_solution())
+</code></pre>
+<h4 id="evotorch--evosax--gpu-加速演化"><a class="header" href="#evotorch--evosax--gpu-加速演化">EvoTorch / evosax — GPU 加速演化</a></h4>
+<p>白話：族群評估放 GPU，大量平行；適合神經網路權重演化或超大族群。量化日常研究通常用不到。</p>
+<h3 id="153-自動挖因子deap-gp-的替代或互補"><a class="header" href="#153-自動挖因子deap-gp-的替代或互補">15.3 自動挖因子（DEAP GP 的替代或互補）</a></h3>
+<h4 id="gplearn--sklearn-風格的符號回歸"><a class="header" href="#gplearn--sklearn-風格的符號回歸">gplearn — sklearn 風格的符號回歸</a></h4>
+<p>白話：DEAP GP 的「懶人版」，<code>fit</code> 一下就吐公式；可自訂 fitness 改成 IC。</p>
+<pre><code class="language-python">from gplearn.genetic import SymbolicTransformer
+
+st = SymbolicTransformer(
+    generations=20, population_size=1000, hall_of_fame=100, n_components=10,
+    function_set=["add", "sub", "mul", "div", "sqrt", "log", "abs", "neg"],
+    metric="spearman",          # 直接用 Rank 相關當目標
+    parsimony_coefficient=0.0005,  # 長度懲罰
+    random_state=0,
+)
+st.fit(X_train, y_train)        # X: 每列一個 (日期,股票)，欄是基礎特徵
+for prog in st._best_programs:
+    print(prog)
+</code></pre>
+<blockquote>
+<p>限制：內建函數都是「同一列」運算，沒有時間序列（rolling、Ref），要時序運算需自己先把特徵算好放進 X，或用 <code>make_function</code> 自訂；這也是很多人改用 DEAP 的原因。維護較不活躍。</p>
+</blockquote>
+<h4 id="pysr--高效能符號回歸"><a class="header" href="#pysr--高效能符號回歸">PySR — 高效能符號回歸</a></h4>
+<p>白話：後端用 Julia，速度快、找到的公式通常較簡潔，會給「複雜度 vs 誤差」的一整排公式讓你挑。</p>
+<pre><code class="language-python">from pysr import PySRRegressor
+m = PySRRegressor(niterations=40, binary_operators=["+", "-", "*", "/"],
+                  unary_operators=["log", "abs"], maxsize=20)
+m.fit(X_train, y_train)
+print(m.equations_)              # 各複雜度的最佳公式
+</code></pre>
+<blockquote>
+<p>第一次執行會自動下載安裝 Julia 執行環境，公司環境請先確認允許。</p>
+</blockquote>
+<h4 id="qlib-rd-agentmicrosoft-用-llm-自動提因子"><a class="header" href="#qlib-rd-agentmicrosoft-用-llm-自動提因子">Qlib RD-Agent（Microsoft）— 用 LLM 自動提因子</a></h4>
+<p>白話：讓大型語言模型讀論文/想點子 → 自動寫因子程式 → 丟 Qlib 回測 → 根據結果再改，循環迭代。和 GP 的「隨機拼公式」不同，產出的因子較有經濟意義。需要 LLM API key（用環境變數設定）且會把資料描述送到 LLM 服務，公司內使用前要確認資料外送政策。</p>
+<h3 id="154-因子分析與回測"><a class="header" href="#154-因子分析與回測">15.4 因子分析與回測</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>工具</th><th>白話</th><th>什麼時候用</th></tr></thead><tbody>
+<tr><td><strong>Alphalens</strong>（建議用社群維護的 <code>alphalens-reloaded</code>）</td><td>單因子體檢報告：IC、分層報酬、換手率</td><td>DEAP 挖到因子後，快速看是不是真的有用</td></tr>
+<tr><td><strong>vectorbt</strong></td><td>向量化回測，幾萬組參數一次算完</td><td>簡單策略參數掃描；可當 Optuna/DEAP 的評分函式（極快）</td></tr>
+<tr><td><strong>Backtrader</strong></td><td>事件驅動回測，逐 bar 模擬</td><td>複雜下單邏輯、停損停利；速度慢</td></tr>
+<tr><td><strong>Qlib backtest</strong></td><td>組合層級回測（多股票、TopK 輪動）</td><td>截面選股模型</td></tr>
+<tr><td><strong>QuantStats</strong></td><td>把報酬序列變成漂亮績效報告（HTML）</td><td>回測完產報告給別人看</td></tr>
+<tr><td><strong>MLflow</strong></td><td>實驗紀錄（Qlib 內建就是它）</td><td>管理成百上千次實驗</td></tr>
+</tbody></table>
+</div>
+<p>Alphalens 範例：</p>
+<pre><code class="language-python">import alphalens as al   # pip install alphalens-reloaded
+
+factor_data = al.utils.get_clean_factor_and_forward_returns(
+    factor=my_factor_series,     # MultiIndex (date, asset)
+    prices=price_df,             # index=date, columns=asset
+    quantiles=5, periods=(1, 5, 10),
+)
+al.tears.create_full_tear_sheet(factor_data)
+</code></pre>
+<p>vectorbt 範例（一次掃完所有均線組合）：</p>
+<pre><code class="language-python">import numpy as np
+import vectorbt as vbt
+fast_ma, slow_ma = vbt.MA.run_combs(close, window=np.arange(2, 101), r=2,   # 要 ndarray，不能傳 range
+                                    short_names=["fast", "slow"])
+entries = fast_ma.ma_crossed_above(slow_ma)
+exits   = fast_ma.ma_crossed_below(slow_ma)
+pf = vbt.Portfolio.from_signals(close, entries, exits, fees=0.001,
+                                freq="1D")   # index 是營業日(B)或沒 freq 時必加，否則算 Sharpe 報錯
+print(pf.sharpe_ratio().sort_values(ascending=False).head(10))
+</code></pre>
+<blockquote>
+<p>實測：4,851 組均線組合 × 2,000 天，約 11 秒跑完。</p>
+</blockquote>
+<p>QuantStats 範例：</p>
+<pre><code class="language-python">import quantstats as qs
+qs.reports.html(strategy_returns, benchmark=bench_returns, output="tests/report.html")
+# Linux 沒裝 Arial 會一直印 "findfont: Font family 'Arial' not found"，不影響報告產出
+</code></pre>
+<hr />
+<h2 id="16-工具總表"><a class="header" href="#16-工具總表">16. 工具總表</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>你想做的事</th><th>首選</th><th>備選</th></tr></thead><tbody>
+<tr><td>資料管理 + 因子 + ML 模型 + 選股回測一條龍</td><td><strong>Qlib</strong></td><td>—</td></tr>
+<tr><td>調 ML 超參數</td><td><strong>Optuna</strong></td><td>FLAML、Hyperopt</td></tr>
+<tr><td>調策略參數（評估便宜）</td><td><strong>Optuna</strong> / vectorbt 暴力掃</td><td>Nevergrad</td></tr>
+<tr><td>調參數（評估很貴，只能試幾十次）</td><td>Optuna <code>GPSampler</code></td><td>scikit-optimize</td></tr>
+<tr><td>多 GPU / 多機大規模調參</td><td><strong>Ray Tune</strong> + Optuna</td><td>Optuna + PostgreSQL</td></tr>
+<tr><td>多目標（報酬 vs 回撤）</td><td><strong>Optuna NSGA-II</strong> / <strong>pymoo</strong></td><td>DEAP <code>selNSGA2</code></td></tr>
+<tr><td>挖因子公式（要時序運算子）</td><td><strong>DEAP GP</strong></td><td>PySR、自訂 gplearn</td></tr>
+<tr><td>挖因子（快速試、截面特徵）</td><td>gplearn</td><td>PySR</td></tr>
+<tr><td>LLM 輔助產生因子</td><td>RD-Agent</td><td>—</td></tr>
+<tr><td>因子篩選（從 158 個挑子集）</td><td><strong>DEAP GA</strong>（0/1 開關）</td><td>Optuna <code>suggest_categorical</code> 逐一開關</td></tr>
+<tr><td>單因子有效性檢查</td><td><strong>Alphalens</strong></td><td>Qlib <code>SigAnaRecord</code></td></tr>
+<tr><td>複雜下單邏輯回測</td><td>Backtrader</td><td>Qlib 自訂 Strategy</td></tr>
+<tr><td>產績效報告</td><td>QuantStats</td><td>Qlib <code>report_graph</code></td></tr>
+<tr><td>實驗紀錄</td><td>MLflow（Qlib 內建）</td><td>Optuna Dashboard</td></tr>
+</tbody></table>
+</div>
+<h3 id="最推薦的入門組合"><a class="header" href="#最推薦的入門組合">最推薦的入門組合</a></h3>
+<pre><code>Qlib（主框架）
+ ├─ DEAP GP        → 挖因子
+ ├─ Alphalens      → 檢查因子
+ ├─ Optuna         → 調模型 &amp; 策略參數
+ └─ QuantStats     → 出報告
+</code></pre>
+<hr />
+<h2 id="參考資源"><a class="header" href="#參考資源">參考資源</a></h2>
+<ul>
+<li>Qlib：https://github.com/microsoft/qlib ／ 文件 https://qlib.readthedocs.io</li>
+<li>DEAP：https://github.com/DEAP/deap ／ 文件 https://deap.readthedocs.io</li>
+<li>Optuna：https://github.com/optuna/optuna ／ 文件 https://optuna.readthedocs.io</li>
+<li>Qlib 內建模型 benchmark YAML：<code>qlib/examples/benchmarks/</code></li>
+<li>RD-Agent：https://github.com/microsoft/RD-Agent</li>
+<li>pymoo：https://pymoo.org ／ PyGAD：https://pygad.readthedocs.io</li>
+<li>gplearn：https://gplearn.readthedocs.io ／ PySR：https://github.com/MilesCranmer/PySR</li>
+<li>Ray Tune：https://docs.ray.io/en/latest/tune ／ Nevergrad：https://github.com/facebookresearch/nevergrad</li>
+<li>Alphalens-reloaded：https://github.com/stefan-jansen/alphalens-reloaded</li>
+<li>vectorbt：https://github.com/polakowski/vectorbt ／ QuantStats：https://github.com/ranaroussi/quantstats</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../ml/基於DEAP庫的Python進化演算法從入門到入土.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../ml/qlib-deap-optuna-test-report.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../ml/基於DEAP庫的Python進化演算法從入門到入土.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../ml/qlib-deap-optuna-test-report.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

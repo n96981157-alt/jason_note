@@ -1,0 +1,545 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Claude Code Skills：常見誤解與補充整理 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="claude-code-skills常見誤解與補充整理"><a class="header" href="#claude-code-skills常見誤解與補充整理">Claude Code Skills：常見誤解與補充整理</a></h1>
+<blockquote>
+<p>本文件整理 <strong>Claude Code 的 skill（技能）機制</strong>中，最常被誤解、混淆或不知道的重點，並補充正確的工程觀點。</p>
+</blockquote>
+<hr />
+<h2 id="一最常見的誤解misconceptions"><a class="header" href="#一最常見的誤解misconceptions">一、最常見的誤解（Misconceptions）</a></h2>
+<h3 id="誤解-1skill--plugin--外掛"><a class="header" href="#誤解-1skill--plugin--外掛">誤解 1：skill = plugin / 外掛</a></h3>
+<p>❌ <strong>錯誤理解</strong>：</p>
+<blockquote>
+<p>skill 就是某種要安裝的插件</p>
+</blockquote>
+<p>✅ <strong>正確觀念</strong>：</p>
+<ul>
+<li>skill 是 <strong>Claude Code 內建能力</strong></li>
+<li>plugin 是 <strong>第三方擴充</strong></li>
+</ul>
+<p>skill 是「本體能力」，plugin 只是加分。</p>
+<hr />
+<h3 id="誤解-2要手動指定-skill-才會用"><a class="header" href="#誤解-2要手動指定-skill-才會用">誤解 2：要手動指定 skill 才會用</a></h3>
+<p>❌ 錯誤：</p>
+<pre><code class="language-text">請使用 file skill 幫我改檔
+</code></pre>
+<p>✅ 正確：</p>
+<ul>
+<li><strong>skill 不需要、也不能手動指定</strong></li>
+<li>Claude 會根據你的指令自動選擇</li>
+</ul>
+<p>你只要描述「想完成什麼事」，不是「怎麼做」。</p>
+<hr />
+<h3 id="誤解-3claude-code-只是在幫我寫文字版-diff"><a class="header" href="#誤解-3claude-code-只是在幫我寫文字版-diff">誤解 3：Claude Code 只是在幫我寫文字版 diff</a></h3>
+<p>❌ 錯誤：</p>
+<blockquote>
+<p>Claude 只是產生 patch，實際還是我來改</p>
+</blockquote>
+<p>✅ 正確：</p>
+<ul>
+<li>Claude Code 會 <strong>直接修改實體檔案</strong></li>
+<li>會新增、刪除、同步修改多個檔案</li>
+<li>行為等級接近真人工程師在操作 repo</li>
+</ul>
+<hr />
+<h3 id="誤解-4skill-很危險會亂刪檔--亂跑指令"><a class="header" href="#誤解-4skill-很危險會亂刪檔--亂跑指令">誤解 4：skill 很危險，會亂刪檔 / 亂跑指令</a></h3>
+<p>❌ 想像：</p>
+<blockquote>
+<p>AI 會不會 <code>rm -rf /</code>？</p>
+</blockquote>
+<p>✅ 實際：</p>
+<ul>
+<li>所有 shell / file 行為都有 <strong>安全 guardrail</strong></li>
+<li>需要你給權限</li>
+<li>destructive command 會被阻擋或要求確認</li>
+</ul>
+<p>Claude Code 預設是 <strong>保守型 agent</strong>。</p>
+<hr />
+<h3 id="誤解-5skill--tool-callingfunction-calling"><a class="header" href="#誤解-5skill--tool-callingfunction-calling">誤解 5：skill = tool calling（function calling）</a></h3>
+<p>❌ 錯誤：</p>
+<blockquote>
+<p>skill 只是換個名字的 function call</p>
+</blockquote>
+<p>✅ 正確：</p>
+<ul>
+<li>tool calling：一次性、原子操作</li>
+<li>skill：<strong>多步驟、狀態感知、可回饋的 agent 行為</strong></li>
+</ul>
+<p>skill 是「流程能力」，不是單一 API。</p>
+<hr />
+<h2 id="二常被忽略但很重要的事實"><a class="header" href="#二常被忽略但很重要的事實">二、常被忽略但很重要的事實</a></h2>
+<h3 id="事實-1skill-是可組合的"><a class="header" href="#事實-1skill-是可組合的">事實 1：skill 是「可組合的」</a></h3>
+<p>一個指令可能同時用到：</p>
+<ul>
+<li>repo analysis</li>
+<li>file edit</li>
+<li>shell execution</li>
+<li>error reasoning</li>
+</ul>
+<p>你只看到輸入輸出，中間是 agent pipeline。</p>
+<hr />
+<h3 id="事實-2claude-會根據專案自動調整-skill-行為"><a class="header" href="#事實-2claude-會根據專案自動調整-skill-行為">事實 2：Claude 會根據專案自動調整 skill 行為</a></h3>
+<p>例如：</p>
+<ul>
+<li>偵測是 C / C++ 專案 → 找 Makefile / CMake</li>
+<li>Python 專案 → 看 pyproject / setup.cfg</li>
+<li>Node.js → 找 package.json</li>
+</ul>
+<p>skill 行為 <strong>context-aware</strong>。</p>
+<hr />
+<h3 id="事實-3skill-並不是全能-root-權限"><a class="header" href="#事實-3skill-並不是全能-root-權限">事實 3：skill 並不是「全能 root 權限」</a></h3>
+<p>限制包含：</p>
+<ul>
+<li>sandbox</li>
+<li>working directory scope</li>
+<li>無法任意裝 system package（除非允許）</li>
+</ul>
+<p>這是刻意設計的安全邊界。</p>
+<hr />
+<h3 id="事實-4skill-是-claude-code-與一般-chat-ui-最大差異"><a class="header" href="#事實-4skill-是-claude-code-與一般-chat-ui-最大差異">事實 4：skill 是 Claude Code 與一般 Chat UI 最大差異</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>項目</th><th>Chat UI</th><th>Claude Code</th></tr></thead><tbody>
+<tr><td>改檔</td><td>❌</td><td>✅</td></tr>
+<tr><td>跑指令</td><td>❌</td><td>✅</td></tr>
+<tr><td>看 repo</td><td>❌</td><td>✅</td></tr>
+<tr><td>Agent loop</td><td>❌</td><td>✅</td></tr>
+</tbody></table>
+</div>
+<p>Claude Code = <strong>AI 工程助理</strong>，不是聊天機器人。</p>
+<hr />
+<h2 id="三skill-vs-plugin-vs-mcp心智模型"><a class="header" href="#三skill-vs-plugin-vs-mcp心智模型">三、skill vs plugin vs MCP（心智模型）</a></h2>
+<pre><code class="language-text">Claude Code
+ ├─ Reasoning（想）
+ ├─ Skills（動手，內建）
+ │   ├─ File system
+ │   ├─ Shell
+ │   ├─ Repo analysis
+ │   └─ Code editing
+ └─ Plugins / MCP（外援）
+</code></pre>
+<ul>
+<li><strong>skill</strong>：日常工程操作</li>
+<li><strong>plugin</strong>：特定領域能力（ex: finance, DB）</li>
+<li><strong>MCP</strong>：對外服務整合</li>
+</ul>
+<hr />
+<h2 id="四工程師常踩的使用誤區"><a class="header" href="#四工程師常踩的使用誤區">四、工程師常踩的使用誤區</a></h2>
+<h3 id="-指令太細"><a class="header" href="#-指令太細">❌ 指令太細</a></h3>
+<blockquote>
+<p>幫我打開 A 檔 → 找 B → 改第 32 行</p>
+</blockquote>
+<p>✅ 建議：</p>
+<blockquote>
+<p>build 失敗，幫我修</p>
+</blockquote>
+<p>讓 agent 自己規劃流程。</p>
+<hr />
+<h3 id="-不敢讓-claude-跑-command"><a class="header" href="#-不敢讓-claude-跑-command">❌ 不敢讓 Claude 跑 command</a></h3>
+<p>實務上：</p>
+<ul>
+<li>build / test / lint 反而是 skill 最大價值</li>
+<li>人工複製錯誤訊息效率更低</li>
+</ul>
+<hr />
+<h3 id="-把-claude-當-copilot"><a class="header" href="#-把-claude-當-copilot">❌ 把 Claude 當 Copilot</a></h3>
+<p>Copilot：</p>
+<ul>
+<li>補程式碼</li>
+</ul>
+<p>Claude Code：</p>
+<ul>
+<li><strong>完成任務</strong></li>
+</ul>
+<hr />
+<h2 id="五正確使用心法總結"><a class="header" href="#五正確使用心法總結">五、正確使用心法（總結）</a></h2>
+<ul>
+<li>描述「目標」，不是「操作步驟」</li>
+<li>把它當成 junior → mid engineer</li>
+<li>skill 是預設能力，不是 feature toggle</li>
+<li>plugin 是補充，不是核心</li>
+</ul>
+<hr />
+<h2 id="六適合用-claude-code-skill-的情境"><a class="header" href="#六適合用-claude-code-skill-的情境">六、適合用 Claude Code skill 的情境</a></h2>
+<ul>
+<li>refactor</li>
+<li>build failure debug</li>
+<li>cross-file 修改</li>
+<li>legacy 專案理解</li>
+<li>test 修復</li>
+</ul>
+<hr />
+<h2 id="七claude-code-skill-實戰範例c--linux-專案重構-skill"><a class="header" href="#七claude-code-skill-實戰範例c--linux-專案重構-skill">七、Claude Code skill 實戰範例（C / Linux 專案：重構 skill）</a></h2>
+<p>本章用一個 <strong>典型 Linux / C 專案</strong>，說明 Claude Code 在「重構（refactor）」時，<strong>skill 實際是怎麼運作的</strong>。</p>
+<h3 id="範例背景"><a class="header" href="#範例背景">範例背景</a></h3>
+<p>假設你有一個舊專案：</p>
+<ul>
+<li>C 語言</li>
+<li>多個 <code>.c / .h</code></li>
+<li>使用 <code>qsort</code></li>
+<li>有效能瓶頸與可讀性問題</li>
+</ul>
+<p>目標：</p>
+<blockquote>
+<p>將排序邏輯重構為 <code>std::sort</code>（或自寫排序模組），並保持行為一致</p>
+</blockquote>
+<hr />
+<h3 id="你給-claude-的指令關鍵示範"><a class="header" href="#你給-claude-的指令關鍵示範">你給 Claude 的指令（關鍵示範）</a></h3>
+<pre><code class="language-text">這個專案排序效能不好，請幫我重構排序相關程式碼，保持行為不變，並跑測試確認
+</code></pre>
+<p>👉 <strong>你沒有指定檔名、行號、步驟</strong></p>
+<hr />
+<h3 id="claude-code-背後實際發生的-skill-行為"><a class="header" href="#claude-code-背後實際發生的-skill-行為">Claude Code 背後實際發生的 skill 行為</a></h3>
+<h4 id="step-1repo-analysis-skill"><a class="header" href="#step-1repo-analysis-skill">Step 1：Repo Analysis Skill</a></h4>
+<p>Claude 會先：</p>
+<ul>
+<li>掃描目錄結構</li>
+<li>找出與排序相關的 <code>.c / .h</code></li>
+<li>分析 <code>qsort</code> 的使用位置</li>
+</ul>
+<blockquote>
+<p>這一步等同於工程師的「快速 code reading」</p>
+</blockquote>
+<hr />
+<h4 id="step-2refactor--code-editing-skill"><a class="header" href="#step-2refactor--code-editing-skill">Step 2：Refactor / Code Editing Skill</a></h4>
+<p>Claude 會：</p>
+<ul>
+<li>建立新的排序 helper（或模組）</li>
+<li>調整 function signature</li>
+<li>同步修改 header 與 implementation</li>
+<li>修正 include / forward declaration</li>
+</ul>
+<p><strong>重點：</strong></p>
+<ul>
+<li>不是單點替換</li>
+<li>是跨檔一致性修改</li>
+</ul>
+<hr />
+<h4 id="step-3build--shell-skill"><a class="header" href="#step-3build--shell-skill">Step 3：Build / Shell Skill</a></h4>
+<p>Claude 會主動：</p>
+<pre><code class="language-bash">make
+make test
+</code></pre>
+<ul>
+<li>讀取 compiler error / warning</li>
+<li>回頭修正型別、include、link 問題</li>
+</ul>
+<p>這是一個 <strong>agent loop</strong>，不是一次性產生 patch。</p>
+<hr />
+<h4 id="step-4行為驗證reasoning--skill"><a class="header" href="#step-4行為驗證reasoning--skill">Step 4：行為驗證（Reasoning + Skill）</a></h4>
+<p>Claude 會：</p>
+<ul>
+<li>比對重構前後邏輯</li>
+<li>確認排序結果一致</li>
+<li>必要時補測試案例</li>
+</ul>
+<p>這一步是「工程判斷」，不是純文字生成。</p>
+<hr />
+<h3 id="為什麼這叫重構-skill"><a class="header" href="#為什麼這叫重構-skill">為什麼這叫「重構 skill」？</a></h3>
+<p>因為它同時具備：</p>
+<ul>
+<li><strong>結構理解</strong>（不是 regex 取代）</li>
+<li><strong>跨檔修改能力</strong></li>
+<li><strong>build 驗證能力</strong></li>
+<li><strong>失敗回饋再修正</strong></li>
+</ul>
+<p>本質上：</p>
+<blockquote>
+<p>Claude Code 正在做「工程師在 terminal 裡會做的事」</p>
+</blockquote>
+<hr />
+<h3 id="與一般-chat--copilot-的本質差異"><a class="header" href="#與一般-chat--copilot-的本質差異">與一般 Chat / Copilot 的本質差異</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>能力</th><th>一般 Chat</th><th>Copilot</th><th>Claude Code</th></tr></thead><tbody>
+<tr><td>理解專案</td><td>❌</td><td>部分</td><td>✅</td></tr>
+<tr><td>跨檔重構</td><td>❌</td><td>⚠️</td><td>✅</td></tr>
+<tr><td>跑 build</td><td>❌</td><td>❌</td><td>✅</td></tr>
+<tr><td>自動修錯</td><td>❌</td><td>❌</td><td>✅</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h3 id="重構-skill-的使用心法很重要"><a class="header" href="#重構-skill-的使用心法很重要">重構 skill 的使用心法（很重要）</a></h3>
+<p>✅ <strong>好的指令方式</strong></p>
+<ul>
+<li>描述「目標與限制」</li>
+<li>讓 Claude 自己決定步驟</li>
+</ul>
+<p>❌ <strong>不好的方式</strong></p>
+<ul>
+<li>指定每一行怎麼改</li>
+<li>把它當成 text editor</li>
+</ul>
+<hr />
+<h3 id="什麼時候不適合用重構-skill"><a class="header" href="#什麼時候不適合用重構-skill">什麼時候不適合用重構 skill？</a></h3>
+<ul>
+<li>架構完全未知、需求未定</li>
+<li>極度 performance-critical（需人工 micro-opt）</li>
+<li>安全 / cryptography 核心邏輯</li>
+</ul>
+<hr />
+<h2 id="八claude-與-token-使用最佳實務"><a class="header" href="#八claude-與-token-使用最佳實務">八、.CLAUDE 與 Token 使用最佳實務</a></h2>
+<ul>
+<li><code>.CLAUDE</code> 是專案層級 system / instruction context</li>
+<li><strong>內容越多,且越常被注入到任務 context,token 消耗越多</strong></li>
+<li>沒有被使用的部分不會消耗 token</li>
+<li>建議使用短而結構化的規範,避免長篇 prose</li>
+<li>避免把 README、公司規範整篇貼入 <code>.CLAUDE</code>,只保留必要設定和限制</li>
+</ul>
+<blockquote>
+<p>心法：<code>.CLAUDE</code> = 精準小而準,skill = 多功能 agent loop；token 消耗主要來自實際執行和上下文大小,而非 skill 數量本身。</p>
+</blockquote>
+<hr />
+<h3 id="本章總結"><a class="header" href="#本章總結">本章總結</a></h3>
+<ul>
+<li>重構 skill = 多個 skill 的組合行為</li>
+<li><code>.CLAUDE</code> 太大會增加 token,但只計入實際被用到的部分</li>
+<li>強項在 <strong>中大型、可 build 的 C / Linux 專案</strong></li>
+<li>最適合用在：
+<ul>
+<li>legacy code 清理</li>
+<li>重複性重構</li>
+<li>refactor + build 驗證</li>
+</ul>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p>這一章可以直接拿去當「工程師 Claude Code 實戰教學」。</p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../tools/claude-code-performance-testing-guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../tools/claude-code-skills.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../tools/claude-code-performance-testing-guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../tools/claude-code-skills.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

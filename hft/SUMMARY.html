@@ -1,0 +1,381 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>HFT 文檔總覽 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="高頻交易-hft-技術文檔"><a class="header" href="#高頻交易-hft-技術文檔">高頻交易 (HFT) 技術文檔</a></h1>
+<h2 id="概述"><a class="header" href="#概述">概述</a></h2>
+<ul>
+<li><a href="06-resources/hft-index.html">HFT 系統總覽</a></li>
+<li><a href="06-resources/hft-introduction.html">高性能運算與低延遲交易技術概覽</a></li>
+</ul>
+<hr />
+<h2 id="01-語言與技術選型"><a class="header" href="#01-語言與技術選型">01. 語言與技術選型</a></h2>
+<h3 id="語言比較與選擇"><a class="header" href="#語言比較與選擇">語言比較與選擇</a></h3>
+<ul>
+<li><a href="01-language/language-layers.html">語言分層架構</a> - C/C++/Rust/Go 在 HFT 系統中的分層應用</li>
+<li><a href="01-language/concurrency-comparison.html">並發編程模型比較</a> - Python/C++/Rust 並發模型深度對比</li>
+<li><a href="01-language/api-performance-guide.html">API 交易性能指南</a> - 各語言在 API 交易中的性能排名</li>
+</ul>
+<h3 id="特定語言指南"><a class="header" href="#特定語言指南">特定語言指南</a></h3>
+<ul>
+<li><a href="01-language/cpp-guide.html">C++ 開發指南</a> - C++ HFT 核心編程技術</li>
+<li><a href="01-language/rust-guide.html">Rust 開發指南</a> - Rust 在 HFT 中的應用與優勢</li>
+<li><a href="01-language/why-avoid-go.html">為什麼 HFT 避開 Go</a> - Go 語言的 GC 問題與適用場景</li>
+<li><a href="01-language/rust-cpp-integration.html">Rust/C++ 互操作</a> - 整合臺灣券商 C++ API</li>
+</ul>
+<hr />
+<h2 id="02-系統優化"><a class="header" href="#02-系統優化">02. 系統優化</a></h2>
+<h3 id="低延遲系統設計"><a class="header" href="#低延遲系統設計">低延遲系統設計</a></h3>
+<ul>
+<li><a href="02-system/low_latency_trading_system_design.html">低延遲交易系統設計</a> - 系統級優化、記憶體層級、並發架構、指令級優化</li>
+</ul>
+<h3 id="作業系統選擇與調優"><a class="header" href="#作業系統選擇與調優">作業系統選擇與調優</a></h3>
+<ul>
+<li><a href="02-system/os-selection.html">OS 選擇指南</a> - 為何選擇 Linux、核心繞過、FPGA 協同</li>
+<li><a href="02-system/os-tuning-guide.html">OS 調優完整指南</a> - 核心隔離、NUMA、開源項目、臺灣市場實踐</li>
+<li><a href="02-system/os-tuning-practice.html">OS 調優實踐手冊</a> - 詳細的調優步驟與白話解釋</li>
+<li><a href="02-system/%E9%AB%98%E9%A0%BB%E4%BD%8E%E5%BB%B6%E9%81%B2Linux%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.html">高頻低延遲 Linux 完整配置指南</a> - 硬體 + 系統 + 程式碼極致優化，涵蓋 BIOS、GRUB、DPDK 與 C++ 實踐</li>
+<li><a href="02-system/system-optimization.html">系統效能優化</a> - NUMA、CPU 隔離、中斷優化、快取優化</li>
+</ul>
+<h3 id="專項優化技術"><a class="header" href="#專項優化技術">專項優化技術</a></h3>
+<ul>
+<li><a href="02-system/c-optimization-complete.html">C 語言終極優化</a> - 位元運算、查表法、SIMD、Lock-free、FPGA</li>
+<li><a href="02-system/hugepages-threading.html">大頁面與執行緒模型</a> - HugePages、TLB 優化、執行緒設計</li>
+<li><a href="02-system/TSE_Receiver_Optimization_Guide.html">TSE Receiver 優化指南</a> - I/O 模式對比、Blocking/Busy Polling、HFT 級優化方案</li>
+<li><a href="02-system/TSE_RECEIVER_OPTIMIZATION_ANALYSIS.html">TSE Receiver 優化詳解與程式碼對照分析</a> - 從參考實作到低延遲版本的程式碼級分析</li>
+</ul>
+<hr />
+<h2 id="03-網路與-io-優化"><a class="header" href="#03-網路與-io-優化">03. 網路與 I/O 優化</a></h2>
+<h3 id="核心技術"><a class="header" href="#核心技術">核心技術</a></h3>
+<ul>
+<li><a href="03-network/network-optimization.html">網路優化完整指南</a> - 零拷貝、TCP/UDP 調優、多播、Co-location</li>
+<li><a href="03-network/kernel-bypass.html">Kernel Bypass 技術</a> - DPDK、XDP、Solarflare OpenOnload</li>
+<li><a href="03-network/network-fpga-guide.html">網路 I/O 與 FPGA 整合</a> - 零拷貝、RDMA、硬體時間戳、FPGA 加速</li>
+</ul>
+<h3 id="dpdk-專題"><a class="header" href="#dpdk-專題">DPDK 專題</a></h3>
+<ul>
+<li><a href="03-network/dpdk-introduction.html">DPDK 完整介紹</a> - 什麼是 DPDK、核心概念、為何需要</li>
+<li><a href="03-network/dpdk-guide.html">DPDK 網卡完整指南</a> - DPDK 網卡特點、部署方式、Huge Pages、NUMA、常見誤解</li>
+<li><a href="03-network/dpdk-port-testing.html">DPDK 雙埠測試</a> - DPDK 20 環境配置、安裝、測試步驟</li>
+<li><a href="03-network/dpdk-qemu-gdb.html">DPDK + QEMU + GDB 調試</a> - 虛擬化環境下的 DPDK 調試</li>
+</ul>
+<hr />
+<h2 id="04-測試與性能監控"><a class="header" href="#04-測試與性能監控">04. 測試與性能監控</a></h2>
+<ul>
+<li><a href="04-testing/latency-testing.html">延遲測試指南</a> - Micro-benchmark、P99/P99.9 測量、測試工具</li>
+<li><a href="04-testing/async-vs-hft.html">異步編程 vs HFT</a> - 異步模式在 HFT 的適用性分析</li>
+</ul>
+<hr />
+<h2 id="05-實踐案例"><a class="header" href="#05-實踐案例">05. 實踐案例</a></h2>
+<ul>
+<li><a href="05-practice/thread-pool-optimization.html">執行緒池優化案例</a> - 50+ 連線下降低 P99 延遲 97%</li>
+</ul>
+<hr />
+<h2 id="06-資源與參考"><a class="header" href="#06-資源與參考">06. 資源與參考</a></h2>
+<ul>
+<li><a href="06-resources/hft-dev-complete-guide.html">HFT 開發完整指南</a> - 開發環境、編譯策略、效能測量、系統調優、部署實踐</li>
+<li><a href="06-resources/%E4%BD%8E%E5%BB%B6%E9%81%B2%E6%8A%80%E8%A1%93%E6%9C%80%E4%BD%B3%E5%AF%A6%E8%B8%90%E6%8C%87%E5%8D%97.html">低延遲技術最佳實踐指南</a> - 延遲測量、資料結構、記憶體管理、執行緒管理、網路優化、硬體調優完整指南</li>
+<li><a href="06-resources/github-projects.html">GitHub 開源項目分析</a> - exchange-core、SubZero、FPGA 項目</li>
+<li><a href="06-resources/hft-index.html">HFT 系統索引</a> - 架構、關鍵技術、策略、開發建議</li>
+</ul>
+<hr />
+<h2 id="附錄程式碼實例與工具"><a class="header" href="#附錄程式碼實例與工具">附錄：程式碼實例與工具</a></h2>
+<h3 id="優化工具套件"><a class="header" href="#優化工具套件">優化工具套件</a></h3>
+<ul>
+<li><a href="hft_optimization_suite/">HFT 優化工具集</a> - 實用優化工具與腳本</li>
+<li><a href="kernel_bypass_suite/">Kernel Bypass 套件</a> - 核心旁路技術實現</li>
+</ul>
+<h3 id="實踐項目"><a class="header" href="#實踐項目">實踐項目</a></h3>
+<ul>
+<li><a href="src/Building-Low-Latency-Applications-with-CPP/">低延遲應用開發</a> - C++ 低延遲應用實例</li>
+<li><a href="src/latency_testing/">延遲測試工具</a> - 專業延遲測試框架</li>
+<li><a href="src/imperial_hft/">Imperial HFT 設計模式</a> - 分支減少等設計模式</li>
+<li><a href="src/test_api_server/">API 測試服務器</a> - HFT 優化的 API 測試環境</li>
+</ul>
+<hr />
+<h2 id="快速導航"><a class="header" href="#快速導航">快速導航</a></h2>
+<h3 id="新手入門"><a class="header" href="#新手入門">新手入門</a></h3>
+<ol>
+<li><a href="06-resources/hft-introduction.html">高性能運算概覽</a> ← <strong>從這裡開始</strong></li>
+<li><a href="06-resources/hft-dev-complete-guide.html">HFT 開發完整指南</a> ← <strong>實務開發必讀</strong></li>
+<li><a href="01-language/language-layers.html">語言分層架構</a></li>
+<li><a href="02-system/os-selection.html">OS 選擇指南</a></li>
+</ol>
+<h3 id="系統優化路徑"><a class="header" href="#系統優化路徑">系統優化路徑</a></h3>
+<ol>
+<li><a href="02-system/os-tuning-guide.html">OS 調優完整指南</a></li>
+<li><a href="03-network/network-optimization.html">網路優化指南</a></li>
+<li><a href="04-testing/latency-testing.html">延遲測試</a></li>
+</ol>
+<h3 id="深入學習"><a class="header" href="#深入學習">深入學習</a></h3>
+<ol>
+<li><a href="02-system/c-optimization-complete.html">C 語言終極優化</a></li>
+<li><a href="03-network/kernel-bypass.html">Kernel Bypass</a></li>
+<li><a href="03-network/dpdk-introduction.html">DPDK 深度學習</a></li>
+</ol>
+<hr />
+<h2 id="文檔說明"><a class="header" href="#文檔說明">文檔說明</a></h2>
+<h3 id="檔案組織原則"><a class="header" href="#檔案組織原則">檔案組織原則</a></h3>
+<ul>
+<li><strong>01-language/</strong>: 語言選型與比較（7 個檔案）</li>
+<li><strong>02-system/</strong>: 系統層優化（10 個檔案）</li>
+<li><strong>03-network/</strong>: 網路與 I/O 優化（7 個檔案）</li>
+<li><strong>04-testing/</strong>: 測試與監控（2 個檔案）</li>
+<li><strong>05-practice/</strong>: 實踐案例（1 個檔案）</li>
+<li><strong>06-resources/</strong>: 資源與參考（5 個檔案）</li>
+</ul>
+<h3 id="重點推薦檔案"><a class="header" href="#重點推薦檔案">重點推薦檔案</a></h3>
+<ul>
+<li>🔥 <a href="06-resources/hft-dev-complete-guide.html">HFT 開發完整指南</a> - 從開發環境到生產部署的完整實務指南</li>
+<li>🔥 <a href="02-system/os-tuning-guide.html">OS 調優完整指南</a> - 最全面的調優文檔</li>
+<li>🔥 <a href="02-system/c-optimization-complete.html">C 語言終極優化</a> - 涵蓋所有優化層面</li>
+<li>🔥 <a href="03-network/network-fpga-guide.html">網路 I/O 與 FPGA 整合</a> - 硬體加速深度指南</li>
+</ul>
+<h3 id="相似主題說明"><a class="header" href="#相似主題說明">相似主題說明</a></h3>
+<p>部分檔案內容有重疊但角度不同，已保留以提供多元視角：</p>
+<ul>
+<li><code>os-tuning-guide.md</code> vs <code>os-tuning-practice.md</code> - 前者含臺灣市場實踐，後者有詳細白話解釋</li>
+<li><code>system-optimization.md</code> vs <code>os-tuning-practice.md</code> - 前者技術導向，後者實踐導向</li>
+</ul>
+<hr />
+<p><strong>最後更新</strong>: 2026-01-19
+<strong>總檔案數</strong>: 30 個核心文檔 + 多個實踐項目</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../cryptotrade/Pionex-grid-guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../hft/01-language/language-layers.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../cryptotrade/Pionex-grid-guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../hft/01-language/language-layers.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

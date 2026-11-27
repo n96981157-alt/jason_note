@@ -1,0 +1,330 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>成交量口訣：縮量心法六式 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="成交量口訣縮量上漲與縮量下跌的六大心法"><a class="header" href="#成交量口訣縮量上漲與縮量下跌的六大心法">成交量口訣：縮量上漲與縮量下跌的六大心法</a></h1>
+<h2 id="前言"><a class="header" href="#前言">前言</a></h2>
+<p>成交量您一直都看錯了，您是否還認為放量一定比縮量好，或者縮量一定比放量好？</p>
+<p>如果您還有這種認識，那說明您根本就不懂成交量。成交量本身千變萬化很難分析，尤其是對於新手，但是真正的股市高手都特別看重縮量這個信號！因為只有縮量才是真正唯一不會騙人的指標！</p>
+<p>今天我就從成交量的本質教您如何看懂縮量上漲和縮量下跌。一共有 6 個口訣，全網幾乎沒有人講過，內容都是乾貨，建議點讚收藏多看幾遍。一旦領悟了這些口訣的奧妙，快速翻倍不是夢！</p>
+<hr />
+<h2 id="六大成交量口訣"><a class="header" href="#六大成交量口訣">六大成交量口訣</a></h2>
+<h3 id="1-長期下跌後縮量上漲是反彈最好觀望不要買"><a class="header" href="#1-長期下跌後縮量上漲是反彈最好觀望不要買">1. 長期下跌後縮量上漲是反彈，最好觀望不要買</a></h3>
+<p><strong>含義</strong>：股價經過長時間下跌後，出現縮量上漲，這通常是技術性反彈，而非趨勢反轉。</p>
+<p><strong>操作建議</strong>：</p>
+<ul>
+<li>觀望為主，不急於進場</li>
+<li>等待成交量放大確認趨勢</li>
+<li>觀察是否有實質性利好消息</li>
+</ul>
+<p><strong>風險提示</strong>：反彈行情往往短暫，容易追高被套。</p>
+<hr />
+<h3 id="2-底部反轉後縮量上漲是機會大膽進場別害怕"><a class="header" href="#2-底部反轉後縮量上漲是機會大膽進場別害怕">2. 底部反轉後縮量上漲是機會，大膽進場別害怕</a></h3>
+<p><strong>含義</strong>：股價在底部區域完成反轉形態後，縮量上漲代表籌碼鎖定良好，持股者惜售。</p>
+<p><strong>操作建議</strong>：</p>
+<ul>
+<li>可以大膽進場</li>
+<li>分批買入，控制倉位</li>
+<li>設定止損位，控制風險</li>
+</ul>
+<p><strong>關鍵判斷</strong>：確認底部反轉形態（如 W 底、頭肩底等）已完成。</p>
+<hr />
+<h3 id="3-持續大漲後縮量上漲是風險小心風險防回調"><a class="header" href="#3-持續大漲後縮量上漲是風險小心風險防回調">3. 持續大漲後縮量上漲是風險，小心風險防回調</a></h3>
+<p><strong>含義</strong>：股價經過大幅上漲後，縮量上漲代表買盤力量減弱，上漲動能不足。</p>
+<p><strong>操作建議</strong>：</p>
+<ul>
+<li>減倉或獲利了結</li>
+<li>提高警惕，設置移動止盈</li>
+<li>觀察是否有主力出貨跡象</li>
+</ul>
+<p><strong>警示信號</strong>：若後續放量下跌，應果斷離場。</p>
+<hr />
+<h3 id="4-上漲高位縮量大跌是預警再次沖高易見頂"><a class="header" href="#4-上漲高位縮量大跌是預警再次沖高易見頂">4. 上漲高位縮量大跌是預警，再次沖高易見頂</a></h3>
+<p><strong>含義</strong>：股價在高位區域出現縮量大跌，雖然跌幅不大，但可能是主力試盤或出貨前兆。</p>
+<p><strong>操作建議</strong>：</p>
+<ul>
+<li>高度警惕，做好離場準備</li>
+<li>若再次沖高無力突破，應及時減倉</li>
+<li>觀察成交量和股價的配合情況</li>
+</ul>
+<p><strong>風險意識</strong>：高位縮量下跌往往是見頂信號之一。</p>
+<hr />
+<h3 id="5-上升調整後縮量下跌是惜售短期反彈要來到"><a class="header" href="#5-上升調整後縮量下跌是惜售短期反彈要來到">5. 上升調整後縮量下跌是惜售，短期反彈要來到</a></h3>
+<p><strong>含義</strong>：股價在上升趨勢中的調整階段，縮量下跌代表持股者看好後市，不願意賣出。</p>
+<p><strong>操作建議</strong>：</p>
+<ul>
+<li>可以考慮加倉</li>
+<li>關注支撐位是否有效</li>
+<li>等待企穩後的反彈機會</li>
+</ul>
+<p><strong>前提條件</strong>：確認股價仍處於上升趨勢中。</p>
+<hr />
+<h3 id="6-長期下跌後縮量下跌是誘空最好不要亂割肉"><a class="header" href="#6-長期下跌後縮量下跌是誘空最好不要亂割肉">6. 長期下跌後縮量下跌是誘空，最好不要亂割肉</a></h3>
+<p><strong>含義</strong>：股價經過長時間下跌後，繼續縮量下跌，可能是主力最後的誘空行為。</p>
+<p><strong>操作建議</strong>：</p>
+<ul>
+<li>不建議在此位置割肉</li>
+<li>觀察是否有止跌跡象</li>
+<li>等待成交量放大後的反轉信號</li>
+</ul>
+<p><strong>心態調整</strong>：底部區域殺跌往往賣在最低點，需要耐心等待。</p>
+<hr />
+<h2 id="總結"><a class="header" href="#總結">總結</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>情境</th><th>口訣</th><th>操作建議</th></tr></thead><tbody>
+<tr><td>長期下跌後縮量上漲</td><td>是反彈</td><td>觀望不買</td></tr>
+<tr><td>底部反轉後縮量上漲</td><td>是機會</td><td>大膽進場</td></tr>
+<tr><td>持續大漲後縮量上漲</td><td>是風險</td><td>小心回調</td></tr>
+<tr><td>上漲高位縮量大跌</td><td>是預警</td><td>謹慎見頂</td></tr>
+<tr><td>上升調整後縮量下跌</td><td>是惜售</td><td>等待反彈</td></tr>
+<tr><td>長期下跌後縮量下跌</td><td>是誘空</td><td>不要割肉</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="注意事項"><a class="header" href="#注意事項">注意事項</a></h2>
+<ol>
+<li><strong>成交量分析需結合股價位置</strong>：同樣的縮量，在不同位置含義完全不同</li>
+<li><strong>需要綜合判斷</strong>：不能單靠一個指標做決策，需結合技術面、基本面</li>
+<li><strong>控制風險</strong>：任何投資都有風險，請謹慎決策，做好資金管理</li>
+<li><strong>持續學習</strong>：市場在變化，策略也需與時俱進</li>
+</ol>
+<hr />
+<p><strong>聲明</strong>：本文僅供學習交流使用，不構成任何投資建議。投資有風險，入市需謹慎。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../strategy/stock-trading-notes.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../strategy/joeman_giant_jay_interview.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../strategy/stock-trading-notes.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../strategy/joeman_giant_jay_interview.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

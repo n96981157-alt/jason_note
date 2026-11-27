@@ -1,0 +1,500 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Go 程式設計完整指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="go-程式設計完整指南"><a class="header" href="#go-程式設計完整指南">Go 程式設計完整指南</a></h1>
+<blockquote>
+<p>Golang 從基礎到高性能開發的完整學習資源。</p>
+</blockquote>
+<h2 id="-文檔統計"><a class="header" href="#-文檔統計">📊 文檔統計</a></h2>
+<ul>
+<li><strong>核心文檔</strong>: 28 個</li>
+<li><strong>主題分類</strong>: 5 個領域</li>
+<li><strong>適用對象</strong>: Go 開發者、後端工程師</li>
+</ul>
+<hr />
+<h2 id="-主題分類"><a class="header" href="#-主題分類">🗂️ 主題分類</a></h2>
+<h3 id="-基礎入門"><a class="header" href="#-基礎入門">📗 基礎入門</a></h3>
+<h4 id="01-go-基礎與模組管理"><a class="header" href="#01-go-基礎與模組管理"><a href="01_Go%E5%9F%BA%E7%A4%8E%E8%88%87%E6%A8%A1%E7%B5%84%E7%AE%A1%E7%90%86.html">01. Go 基礎與模組管理</a></a></h4>
+<p><strong>語法基礎、Go Modules</strong> | 難度: ⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Go 編程實戰派基礎入門</li>
+<li>Golang Note 學習筆記</li>
+<li>Go Modules 完整指南</li>
+<li>從一知半解到略懂 Go modules</li>
+<li>基礎語法與範例</li>
+</ul>
+<p><strong>適合</strong>: Go 新手、需要系統學習基礎</p>
+<hr />
+<h3 id="-並發與性能"><a class="header" href="#-並發與性能">📘 並發與性能</a></h3>
+<h4 id="02-並發編程與-gmp-模型"><a class="header" href="#02-並發編程與-gmp-模型"><a href="02_%E4%B8%A6%E7%99%BC%E7%B7%A8%E7%A8%8B%E8%88%87GMP%E6%A8%A1%E5%9E%8B.html">02. 並發編程與 GMP 模型</a></a></h4>
+<p><strong>Goroutine、Channel、GMP</strong> | 難度: ⭐⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Goroutine 與 GMP 原理全面分析</li>
+<li>Go 語言 CPU、GMP 模型與多程式執行</li>
+<li>Goroutine vs C++/Rust 協程對比</li>
+<li>Go 併發機制完整指南</li>
+<li>行程、執行緒、協程詳解</li>
+<li>sync.Mutex 和 sync.RWMutex</li>
+</ul>
+<p><strong>適合</strong>: 中高級開發者、性能優化工程師</p>
+<hr />
+<h3 id="-runtime-與記憶體管理"><a class="header" href="#-runtime-與記憶體管理">📙 Runtime 與記憶體管理</a></h3>
+<h4 id="03-runtime-與記憶體管理"><a class="header" href="#03-runtime-與記憶體管理"><a href="03_Runtime%E8%88%87%E8%A8%98%E6%86%B6%E9%AB%94%E7%AE%A1%E7%90%86.html">03. Runtime 與記憶體管理</a></a></h4>
+<p><strong>GC、Runtime、Memory</strong> | 難度: ⭐⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Go Runtime 完整指南</li>
+<li>GC 全面解析</li>
+<li>Golang 記憶體管理</li>
+<li>Returning Pointer from Function</li>
+</ul>
+<p><strong>適合</strong>: 需要深入理解 Go 內部機制</p>
+<hr />
+<h3 id="-web-開發與實戰"><a class="header" href="#-web-開發與實戰">📙 Web 開發與實戰</a></h3>
+<h4 id="04-web-開發與實戰應用"><a class="header" href="#04-web-開發與實戰應用"><a href="04_Web%E9%96%8B%E7%99%BC%E8%88%87%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">04. Web 開發與實戰應用</a></a></h4>
+<p><strong>Web 框架、WebSocket、實戰</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Go 編程實戰派 Web 開發基礎</li>
+<li>WebSocket 開發</li>
+<li>LiveKit 實時通訊</li>
+<li>pytago Python+Go 整合</li>
+<li>Interface 應用</li>
+</ul>
+<p><strong>適合</strong>: Web 後端開發者</p>
+<hr />
+<h3 id="-性能分析與除錯"><a class="header" href="#-性能分析與除錯">📙 性能分析與除錯</a></h3>
+<h4 id="05-性能分析與除錯"><a class="header" href="#05-性能分析與除錯"><a href="05_%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E8%88%87%E9%99%A4%E9%8C%AF.html">05. 性能分析與除錯</a></a></h4>
+<p><strong>Profiling、Trace、Debug</strong> | 難度: ⭐⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Go 效能分析與最佳化指南</li>
+<li>Golang 大殺器之跟蹤剖析 trace</li>
+<li>Golang Debugger</li>
+<li>Go + MySQL 死鎖問題調查</li>
+<li>Golang 高效能開發完整指南</li>
+</ul>
+<p><strong>適合</strong>: 性能優化、問題排查</p>
+<hr />
+<h2 id="-學習路徑建議"><a class="header" href="#-學習路徑建議">🎯 學習路徑建議</a></h2>
+<h3 id="新手路徑2-4週"><a class="header" href="#新手路徑2-4週">新手路徑（2-4週）</a></h3>
+<p><strong>第一階段：基礎語法</strong></p>
+<ol>
+<li><a href="01_Go%E5%9F%BA%E7%A4%8E%E8%88%87%E6%A8%A1%E7%B5%84%E7%AE%A1%E7%90%86.html">Go 基礎與模組管理</a>
+<ul>
+<li>學習基礎語法</li>
+<li>理解 Go Modules</li>
+<li>實作簡單程式</li>
+</ul>
+</li>
+</ol>
+<p><strong>第二階段：並發入門</strong></p>
+<ol>
+<li>學習 Goroutine 基礎</li>
+<li>理解 Channel 通訊</li>
+<li>實作並發程式</li>
+</ol>
+<hr />
+<h3 id="進階路徑1-3個月"><a class="header" href="#進階路徑1-3個月">進階路徑（1-3個月）</a></h3>
+<p><strong>深入並發</strong></p>
+<ol>
+<li><a href="02_%E4%B8%A6%E7%99%BC%E7%B7%A8%E7%A8%8B%E8%88%87GMP%E6%A8%A1%E5%9E%8B.html">並發編程與 GMP 模型</a>
+<ul>
+<li>GMP 調度模型</li>
+<li>鎖機制深入</li>
+<li>並發模式</li>
+</ul>
+</li>
+</ol>
+<p><strong>Runtime 理解</strong></p>
+<ol>
+<li><a href="03_Runtime%E8%88%87%E8%A8%98%E6%86%B6%E9%AB%94%E7%AE%A1%E7%90%86.html">Runtime 與記憶體管理</a>
+<ul>
+<li>GC 原理</li>
+<li>記憶體分配</li>
+<li>Runtime 機制</li>
+</ul>
+</li>
+</ol>
+<p><strong>Web 開發</strong></p>
+<ol>
+<li><a href="04_Web%E9%96%8B%E7%99%BC%E8%88%87%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">Web 開發與實戰應用</a>
+<ul>
+<li>Web 框架</li>
+<li>WebSocket</li>
+<li>實戰項目</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="專家路徑持續學習"><a class="header" href="#專家路徑持續學習">專家路徑（持續學習）</a></h3>
+<p><strong>性能優化</strong></p>
+<ol>
+<li><a href="05_%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E8%88%87%E9%99%A4%E9%8C%AF.html">性能分析與除錯</a>
+<ul>
+<li>pprof 分析</li>
+<li>trace 追蹤</li>
+<li>性能調優</li>
+</ul>
+</li>
+</ol>
+<p><strong>系統級開發</strong></p>
+<ol>
+<li>微服務架構</li>
+<li>分散式系統</li>
+<li>雲原生應用</li>
+</ol>
+<hr />
+<h2 id="-使用說明"><a class="header" href="#-使用說明">💡 使用說明</a></h2>
+<h3 id="學習-go-基礎"><a class="header" href="#學習-go-基礎">學習 Go 基礎</a></h3>
+<p>→ <a href="01_Go%E5%9F%BA%E7%A4%8E%E8%88%87%E6%A8%A1%E7%B5%84%E7%AE%A1%E7%90%86.html">Go 基礎與模組管理</a></p>
+<h3 id="理解並發機制"><a class="header" href="#理解並發機制">理解並發機制</a></h3>
+<p>→ <a href="02_%E4%B8%A6%E7%99%BC%E7%B7%A8%E7%A8%8B%E8%88%87GMP%E6%A8%A1%E5%9E%8B.html">並發編程與 GMP 模型</a></p>
+<h3 id="深入-runtime"><a class="header" href="#深入-runtime">深入 Runtime</a></h3>
+<p>→ <a href="03_Runtime%E8%88%87%E8%A8%98%E6%86%B6%E9%AB%94%E7%AE%A1%E7%90%86.html">Runtime 與記憶體管理</a></p>
+<h3 id="web-開發"><a class="header" href="#web-開發">Web 開發</a></h3>
+<p>→ <a href="04_Web%E9%96%8B%E7%99%BC%E8%88%87%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">Web 開發與實戰應用</a></p>
+<h3 id="性能優化"><a class="header" href="#性能優化">性能優化</a></h3>
+<p>→ <a href="05_%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E8%88%87%E9%99%A4%E9%8C%AF.html">性能分析與除錯</a></p>
+<hr />
+<h2 id="-相關資源"><a class="header" href="#-相關資源">🔗 相關資源</a></h2>
+<h3 id="其他章節"><a class="header" href="#其他章節">其他章節</a></h3>
+<ul>
+<li><a href="../python/">Python 程式設計</a> - Python vs Go 對比</li>
+<li><a href="../c++/">C++ 程式設計</a> - C++ vs Go 性能對比</li>
+<li><a href="../rust/">Rust 程式設計</a> - Rust vs Go 協程對比</li>
+</ul>
+<h3 id="外部資源"><a class="header" href="#外部資源">外部資源</a></h3>
+<ul>
+<li><a href="https://go.dev/doc/">Go 官方文檔</a></li>
+<li><a href="https://go.dev/doc/effective_go">Effective Go</a></li>
+<li><a href="https://gobyexample.com/">Go by Example</a></li>
+<li><a href="https://go.dev/blog/">The Go Blog</a></li>
+</ul>
+<hr />
+<h2 id="-快速開始"><a class="header" href="#-快速開始">🚀 快速開始</a></h2>
+<h3 id="hello-world"><a class="header" href="#hello-world">Hello World</a></h3>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Hello, World!")
+}
+```go
+
+### Goroutine 基礎
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func say(s string) {
+    for i := 0; i &lt; 3; i++ {
+        time.Sleep(100 * time.Millisecond)
+        fmt.Println(s)
+    }
+}
+
+func main() {
+    go say("world")
+    say("hello")
+}
+```go
+
+### Channel 通訊
+
+```go
+package main
+
+import "fmt"
+
+func sum(s []int, c chan int) {
+    sum := 0
+    for _, v := range s {
+        sum += v
+    }
+    c &lt;- sum // 發送到 channel
+}
+
+func main() {
+    s := []int{7, 2, 8, -9, 4, 0}
+    c := make(chan int)
+
+    go sum(s[:len(s)/2], c)
+    go sum(s[len(s)/2:], c)
+
+    x, y := &lt;-c, &lt;-c // 從 channel 接收
+    fmt.Println(x, y, x+y)
+}
+```go
+
+### Web Server
+
+```go
+package main
+
+import (
+    "fmt"
+    "net/http"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprintf(w, "Hello, %s!", r.URL.Path[1:])
+}
+
+func main() {
+    http.HandleFunc("/", handler)
+    http.ListenAndServe(":8080", nil)
+}
+</code></pre>
+<hr />
+<p><strong>最後更新</strong>: 2025-12-01
+<strong>維護狀態</strong>: ✅ 活躍更新
+<strong>貢獻</strong>: 歡迎補充與修正</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../rust/rust-an-introduction-in-oop.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../go/go_modules_complete_guide.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../rust/rust-an-introduction-in-oop.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../go/go_modules_complete_guide.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

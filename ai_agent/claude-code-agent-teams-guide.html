@@ -1,0 +1,422 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Claude Code Agent Teams 高效協作指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="claude-code-agent-teams並行-ai-開發完全指南2026"><a class="header" href="#claude-code-agent-teams並行-ai-開發完全指南2026">Claude Code Agent Teams：並行 AI 開發完全指南（2026）</a></h1>
+<h2 id="什麼是-claude-code-agent-teams"><a class="header" href="#什麼是-claude-code-agent-teams">什麼是 Claude Code Agent Teams？</a></h2>
+<p><strong>2026 年 2 月 6 日</strong> — Claude Opus 4.6 引入了 <strong>Agent Teams</strong>，這是 AI 輔助開發的範式轉變。您現在可以編排多個自主協調、相互質疑發現並平行處理複雜程式碼庫的 Claude 實例，而不是讓單一 AI 助手按順序處理任務。</p>
+<p>本指南涵蓋您需要了解的一切：什麼是 Agent Teams、它們與 subagent 的區別、何時使用它們，以及逐步設定說明。</p>
+<hr />
+<h2 id="agent-teams-讓您可以啟動多個-claude-實例"><a class="header" href="#agent-teams-讓您可以啟動多個-claude-實例">Agent Teams 讓您可以啟動多個 Claude 實例：</a></h2>
+<ul>
+<li><strong>平行工作</strong>處理獨立子任務</li>
+<li><strong>直接相互發送訊息</strong>（不僅僅是向領導回報）</li>
+<li><strong>透過共享任務清單協調</strong>，具有自動依賴管理</li>
+<li><strong>質疑發現</strong>並驗證彼此的工作</li>
+</ul>
+<p>這與傳統的 AI 編程助手有本質區別，後者是一個模型按順序處理所有事情。</p>
+<h3 id="三個組件"><a class="header" href="#三個組件">三個組件</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>組件</th><th>角色</th></tr></thead><tbody>
+<tr><td><strong>團隊領導</strong></td><td>您的主 Claude Code 會話。建立團隊、生成隊友、分配任務並綜合結果</td></tr>
+<tr><td><strong>隊友</strong></td><td>擁有自己上下文視窗的獨立 Claude 實例。獨立工作並可與其他隊友通訊</td></tr>
+<tr><td><strong>共享任務清單</strong></td><td>中心協調機制，具有待處理/進行中/已完成狀態和自動依賴解除阻塞</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="agent-teams-與-subagent關鍵區別"><a class="header" href="#agent-teams-與-subagent關鍵區別">Agent Teams 與 Subagent：關鍵區別</a></h2>
+<p>在選擇方法之前，理解這一點至關重要：</p>
+<div class="table-wrapper"><table><thead><tr><th>特性</th><th>Subagent</th><th>Agent Teams</th></tr></thead><tbody>
+<tr><td><strong>通訊</strong></td><td>僅向主代理回報</td><td>直接相互發送訊息</td></tr>
+<tr><td><strong>上下文</strong></td><td>共享會話</td><td>每個代理獨立會話</td></tr>
+<tr><td><strong>協調</strong></td><td>主代理編排</td><td>自協調</td></tr>
+<tr><td><strong>最適合</strong></td><td>快速聚焦任務</td><td>複雜平行工作</td></tr>
+<tr><td><strong>Token 使用</strong></td><td>較低</td><td>顯著較高</td></tr>
+</tbody></table>
+</div>
+<h3 id="何時使用哪種"><a class="header" href="#何時使用哪種">何時使用哪種</a></h3>
+<p><strong>使用 Subagent 當：</strong></p>
+<ul>
+<li>您需要快速、聚焦的工作者回報結果</li>
+<li>任務是順序的或有簡單的依賴關係</li>
+<li>「去研究 X 並告訴我你發現了什麼」</li>
+</ul>
+<p><strong>使用 Agent Teams 當：</strong></p>
+<ul>
+<li>工作者需要分享發現並相互質疑</li>
+<li>任務可以拆分為獨立的、讀取密集型工作</li>
+<li>您正在進行程式碼庫審查、多模組功能開發或競爭假設除錯</li>
+</ul>
+<hr />
+<h2 id="真實案例建構-c-編譯器"><a class="header" href="#真實案例建構-c-編譯器">真實案例：建構 C 編譯器</a></h2>
+<p>為了展示 Agent Teams 的規模化能力，一位開發者讓 <strong>16 個 Claude 代理</strong>從頭開始建構一個基於 Rust 的 C 編譯器——一個能夠編譯 Linux 核心的編譯器。</p>
+<h3 id="結果"><a class="header" href="#結果">結果</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>指標</th><th>值</th></tr></thead><tbody>
+<tr><td><strong>代理數</strong></td><td>16 個平行工作</td></tr>
+<tr><td><strong>會話數</strong></td><td>~2,000 個 Claude Code 會話</td></tr>
+<tr><td><strong>成本</strong></td><td>~$20,000 API 費用</td></tr>
+<tr><td><strong>產出</strong></td><td>100,000+ 行 Rust 程式碼</td></tr>
+<tr><td><strong>能力</strong></td><td>在 x86、ARM 和 RISC-V 上編譯 Linux 6.9</td></tr>
+</tbody></table>
+</div>
+<p>這個專案如果由人類團隊完成需要數月時間。使用 Agent Teams，代理自主協調——一個處理解析，另一個處理程式碼生成，另一個處理最佳化遍歷——全部相互通訊並驗證彼此的工作。</p>
+<hr />
+<h2 id="如何設定-agent-teams"><a class="header" href="#如何設定-agent-teams">如何設定 Agent Teams</a></h2>
+<h3 id="前提條件"><a class="header" href="#前提條件">前提條件</a></h3>
+<ol>
+<li>已安裝和設定 Claude Code</li>
+<li>Opus 4.6 模型存取權限（Agent Teams 是 Opus 4.6 功能）</li>
+<li>在設定中啟用研究預覽旗標</li>
+</ol>
+<h3 id="第一步啟用-agent-teams"><a class="header" href="#第一步啟用-agent-teams">第一步：啟用 Agent Teams</a></h3>
+<p>Agent Teams 目前是研究預覽版。在 Claude Code 設定中啟用它：</p>
+<pre><code class="language-json">{
+  "experimental": {
+    "agentTeams": true
+  }
+}
+</code></pre>
+<h3 id="第二步理解-teammatetool"><a class="header" href="#第二步理解-teammatetool">第二步：理解 TeammateTool</a></h3>
+<p><code>TeammateTool</code> 生成新隊友。每個隊友：</p>
+<ul>
+<li>獲得自己的上下文視窗</li>
+<li>載入專案上下文（CLAUDE.md、MCP 伺服器、技能）</li>
+<li>獨立工作但可以向其他隊友發送訊息</li>
+</ul>
+<h3 id="第三步設計任務分解"><a class="header" href="#第三步設計任務分解">第三步：設計任務分解</a></h3>
+<p>在生成團隊之前，規劃如何拆分工作：</p>
+<pre><code>好的分解：
+├── 代理 1：分析認證模組
+├── 代理 2：分析資料庫層
+├── 代理 3：分析 API 端點
+└── 代理 4：交叉引用發現並識別安全漏洞
+
+差的分解：
+├── 代理 1：修復所有 bug（太寬泛）
+└── 代理 2：等待代理 1（不必要的依賴）
+</code></pre>
+<h3 id="第四步生成團隊"><a class="header" href="#第四步生成團隊">第四步：生成團隊</a></h3>
+<p>在 Claude Code 中描述團隊結構：</p>
+<pre><code>建立一個代理團隊來審查此程式碼庫的安全漏洞。
+生成 4 個隊友：
+1. 認證審查員 - 專注於認證流程和會話處理
+2. 輸入驗證審查員 - 檢查所有使用者輸入
+3. 資料庫安全審查員 - 分析查詢和資料存取
+4. 整合審查員 - 查看 API 邊界和外部呼叫
+
+讓他們分享發現並質疑彼此的結論。
+</code></pre>
+<h3 id="第五步監控和協調"><a class="header" href="#第五步監控和協調">第五步：監控和協調</a></h3>
+<p>使用 <code>Shift+Up/Down</code> 或 tmux 整合在代理之間切換並監控進度。共享任務清單會在代理完成工作時自動更新。</p>
+<hr />
+<h2 id="agent-teams-最佳實踐"><a class="header" href="#agent-teams-最佳實踐">Agent Teams 最佳實踐</a></h2>
+<h3 id="1-從清晰的任務邊界開始"><a class="header" href="#1-從清晰的任務邊界開始">1. 從清晰的任務邊界開始</a></h3>
+<p>每個代理應該有明確定義的範圍。重疊會導致混亂和浪費 token。</p>
+<h3 id="2-使用共享任務清單"><a class="header" href="#2-使用共享任務清單">2. 使用共享任務清單</a></h3>
+<p>不要微觀管理。讓代理從共享清單中領取任務並自行協調。</p>
+<h3 id="3-啟用交叉驗證"><a class="header" href="#3-啟用交叉驗證">3. 啟用交叉驗證</a></h3>
+<p>Agent Teams 的強大之處在於代理相互質疑。鼓勵這一點：</p>
+<pre><code>在初步分析後，讓代理審查彼此的發現並標記任何分歧或其他問題。
+</code></pre>
+<h3 id="4-預算-token-使用"><a class="header" href="#4-預算-token-使用">4. 預算 Token 使用</a></h3>
+<p>Agent Teams 消耗的 token 顯著多於單會話。對於 C 編譯器專案，成本達到了 $20,000。相應規劃：</p>
+<ul>
+<li>初始測試從較小的團隊開始（2-4 個代理）</li>
+<li>了解 token 消耗模式後再擴大規模</li>
+<li>對於平行加速能帶來價值的高價值任務使用 Agent Teams</li>
+</ul>
+<h3 id="5-利用持久化記憶體"><a class="header" href="#5-利用持久化記憶體">5. 利用持久化記憶體</a></h3>
+<p>設定代理使用持久化記憶體範圍，以便跨會話建構知識：</p>
+<pre><code class="language-yaml">---
+name: security-reviewer
+memory: project
+---
+</code></pre>
+<hr />
+<h2 id="agent-teams-使用案例"><a class="header" href="#agent-teams-使用案例">Agent Teams 使用案例</a></h2>
+<h3 id="1-全面程式碼審查"><a class="header" href="#1-全面程式碼審查">1. 全面程式碼審查</a></h3>
+<p>將大型程式碼庫分配給多個審查員，每個專門負責不同方面（安全性、效能、可維護性）。讓他們交叉引用發現。</p>
+<h3 id="2-除錯複雜問題"><a class="header" href="#2-除錯複雜問題">2. 除錯複雜問題</a></h3>
+<p>生成具有競爭假設的代理。一個調查資料庫層，另一個調查 API，另一個調查前端。他們分享發現並比順序除錯更快地收斂到根本原因。</p>
+<h3 id="3-多模組功能實現"><a class="header" href="#3-多模組功能實現">3. 多模組功能實現</a></h3>
+<p>對於跨多個模組的功能，每個模組分配一個代理。他們透過共享任務清單協調並確保介面對齊。</p>
+<h3 id="4-大規模重構"><a class="header" href="#4-大規模重構">4. 大規模重構</a></h3>
+<p>將重構拆分為獨立的區塊。代理平行工作並驗證更改不會引入迴歸。</p>
+<h3 id="5-文件生成"><a class="header" href="#5-文件生成">5. 文件生成</a></h3>
+<p>多個代理分析程式碼庫的不同部分並生成文件，然後交叉引用以保持一致性。</p>
+<hr />
+<h2 id="限制和注意事項"><a class="header" href="#限制和注意事項">限制和注意事項</a></h2>
+<h3 id="目前限制"><a class="header" href="#目前限制">目前限制</a></h3>
+<ul>
+<li><strong>研究預覽版</strong>：Agent Teams 是實驗性的。預期會有粗糙的邊緣。</li>
+<li><strong>Token 成本</strong>：顯著高於單代理工作流程。</li>
+<li><strong>協調開銷</strong>：複雜的團隊動態有時會減慢進度。</li>
+</ul>
+<h3 id="何時不使用-agent-teams"><a class="header" href="#何時不使用-agent-teams">何時不使用 Agent Teams</a></h3>
+<ul>
+<li>簡單的順序任務</li>
+<li>快速的一次性問題</li>
+<li>上下文共享比平行執行更重要的任務</li>
+<li>預算受限的專案</li>
+</ul>
+<hr />
+<h2 id="ai-開發的未來"><a class="header" href="#ai-開發的未來">AI 開發的未來</a></h2>
+<p>Agent Teams 代表了我們對 AI 輔助開發思考方式的根本轉變。您現在可以存取一個協調的 AI 專家團隊，而不是單一助手。</p>
+<p>C 編譯器的例子證明這不僅僅是理論——16 個代理自主生產 100,000 行生產品質程式碼展示了其潛力。隨著技術成熟和成本降低，Agent Teams 可能會成為複雜軟體專案的預設選擇。</p>
+<p>對於希望在大型程式碼庫上最大化生產力的開發者，Agent Teams 提供了對這一未來的一瞥。</p>
+<hr />
+<h2 id="相關資源"><a class="header" href="#相關資源">相關資源</a></h2>
+<ul>
+<li><a href="https://www.nxcode.io/resources/news/claude-1m-token-context-codebase-analysis-guide-2026">如何使用 Claude 的 1M Token 上下文分析大型程式碼庫</a> — 用於在拆分任務之前處理整個程式碼庫</li>
+<li><a href="https://www.nxcode.io/resources/news/opencode-vs-claude-code-vs-cursor-2026">OpenCode vs Claude Code vs Cursor：完整比較</a> — 比較 AI 編程工具</li>
+<li><a href="https://www.nxcode.io/tools/ai-token-calculator">AI Token 計算器</a> — 估算您的 Agent Teams 成本</li>
+</ul>
+<hr />
+<h2 id="來源"><a class="header" href="#來源">來源</a></h2>
+<ul>
+<li><a href="https://www.anthropic.com/news/claude-opus-4-6">Anthropic: Introducing Claude Opus 4.6</a></li>
+<li><a href="https://techcrunch.com/2026/02/05/anthropic-releases-opus-4-6-with-new-agent-teams/">TechCrunch: Anthropic releases Opus 4.6 with new 'agent teams'</a></li>
+<li><a href="https://www.anthropic.com/engineering/building-c-compiler">Anthropic Engineering: Building a C compiler with a team of parallel Claudes</a></li>
+<li><a href="https://code.claude.com/docs/en/sub-agents">Claude Code Documentation: Create custom subagents</a></li>
+<li><a href="https://venturebeat.com/technology/anthropics-claude-opus-4-6-brings-1m-token-context-and-agent-teams-to-take">VentureBeat: Claude Opus 4.6 brings 1M token context and 'agent teams'</a></li>
+</ul>
+<hr />
+<p><em>由 NxCode 團隊撰寫。</em></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../ai_agent/雙Claude並行協作架構建議.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../ai_agent/claude-4-6-agent-teams-guide.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../ai_agent/雙Claude並行協作架構建議.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../ai_agent/claude-4-6-agent-teams-guide.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

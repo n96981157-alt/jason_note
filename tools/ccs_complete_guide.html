@@ -1,0 +1,509 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>CCS (Claude Code Switch) 完整指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <p>📖 CCS (Claude Code Switch) 完整指南</p>
+<p>🎯 核心功能（三大支柱）</p>
+<div class="table-wrapper"><table><thead><tr><th>功能類型</th><th>說明</th><th>管理方式</th></tr></thead><tbody>
+<tr><td>多個 Claude 帳號</td><td>同時運行工作/個人 Claude 訂閱帳號</td><td>Dashboard</td></tr>
+<tr><td>OAuth 供應商</td><td>Gemini、Codex、Copilot 等，免 API key</td><td>Dashboard</td></tr>
+<tr><td>API Profiles</td><td>GLM、Kimi 或任何相容 Anthropic API 的服務</td><td>Dashboard</td></tr>
+</tbody></table>
+</div>
+<hr />
+<p>🚀 快速開始</p>
+<ol>
+<li>安裝</li>
+</ol>
+<p>npm install -g @kaitranntt/ccs</p>
+<h1 id="其他套件管理器"><a class="header" href="#其他套件管理器">其他套件管理器</a></h1>
+<p>yarn global add @kaitranntt/ccs
+pnpm add -g @kaitranntt/ccs
+bun add -g @kaitranntt/ccs</p>
+<ol start="2">
+<li>開啟 Dashboard</li>
+</ol>
+<p>ccs config</p>
+<h1 id="開啟-httplocalhost3000"><a class="header" href="#開啟-httplocalhost3000">開啟 http://localhost:3000</a></h1>
+<ol start="3">
+<li>設定帳號</li>
+</ol>
+<ul>
+<li>Claude 帳號: 建立隔離實例</li>
+<li>OAuth 認證: Gemini、Codex、Copilot</li>
+<li>API Keys: GLM、Kimi、DeepSeek</li>
+<li>健康監控: 即時狀態檢查</li>
+</ul>
+<hr />
+<p>💻 基本使用</p>
+<p>內建供應商指令</p>
+<div class="table-wrapper"><table><thead><tr><th>供應商</th><th>指令</th><th>認證方式</th><th>適用場景</th></tr></thead><tbody>
+<tr><td>Claude</td><td>ccs</td><td>訂閱</td><td>預設、策略規劃</td></tr>
+<tr><td>Gemini</td><td>ccs gemini</td><td>OAuth</td><td>零配置、快速迭代</td></tr>
+<tr><td>Codex</td><td>ccs codex</td><td>OAuth</td><td>程式碼生成</td></tr>
+<tr><td>Copilot</td><td>ccs ghcp 或 ccs copilot</td><td>OAuth</td><td>GitHub Copilot 模型</td></tr>
+<tr><td>Kiro</td><td>ccs kiro</td><td>OAuth</td><td>AWS CodeWhisperer</td></tr>
+<tr><td>Antigravity</td><td>ccs agy</td><td>OAuth</td><td>替代路由</td></tr>
+<tr><td>OpenRouter</td><td>ccs openrouter</td><td>API Key</td><td>300+ 模型統一 API</td></tr>
+<tr><td>GLM</td><td>ccs glm</td><td>API Key</td><td>成本優化</td></tr>
+<tr><td>Kimi</td><td>ccs kimi</td><td>API Key</td><td>長上下文、思考模式</td></tr>
+<tr><td>Azure Foundry</td><td>ccs foundry</td><td>API Key</td><td>Claude via Azure</td></tr>
+<tr><td>Minimax</td><td>ccs minimax</td><td>API Key</td><td>M2 系列、1M 上下文</td></tr>
+<tr><td>DeepSeek</td><td>ccs deepseek</td><td>API Key</td><td>V3.2 和 R1 推理</td></tr>
+<tr><td>Qwen</td><td>ccs qwen</td><td>API Key</td><td>阿里雲、qwen3-coder</td></tr>
+</tbody></table>
+</div>
+<hr />
+<p>🔧 多帳號 Claude 管理</p>
+<p>建立獨立 Claude 實例</p>
+<h1 id="建立工作帳號"><a class="header" href="#建立工作帳號">建立工作帳號</a></h1>
+<p>ccs auth create work</p>
+<h1 id="建立個人帳號"><a class="header" href="#建立個人帳號">建立個人帳號</a></h1>
+<p>ccs auth create personal</p>
+<h1 id="建立客戶專案帳號"><a class="header" href="#建立客戶專案帳號">建立客戶專案帳號</a></h1>
+<p>ccs auth create client-projectX</p>
+<p>並行使用</p>
+<h1 id="終端機-1---工作帳號"><a class="header" href="#終端機-1---工作帳號">終端機 1 - 工作帳號</a></h1>
+<p>ccs work "實作新功能"</p>
+<h1 id="終端機-2---個人帳號"><a class="header" href="#終端機-2---個人帳號">終端機 2 - 個人帳號</a></h1>
+<p>ccs personal "審查程式碼"</p>
+<h1 id="終端機-3---預設帳號"><a class="header" href="#終端機-3---預設帳號">終端機 3 - 預設帳號</a></h1>
+<p>ccs "寫技術文件"</p>
+<hr />
+<p>🌊 平行工作流程範例</p>
+<p>場景：開發新功能</p>
+<h1 id="終端機-1-規劃架構-claude-pro---高品質思考"><a class="header" href="#終端機-1-規劃架構-claude-pro---高品質思考">終端機 1: 規劃架構 (Claude Pro - 高品質思考)</a></h1>
+<p>ccs work "設計使用者認證系統的架構，包含 OAuth2.0 和 JWT"</p>
+<h1 id="終端機-2-快速原型-gemini---免費且快速"><a class="header" href="#終端機-2-快速原型-gemini---免費且快速">終端機 2: 快速原型 (Gemini - 免費且快速)</a></h1>
+<p>ccs gemini "根據規劃實作基本的登入功能 prototype"</p>
+<h1 id="終端機-3-成本優化執行-glm---省成本"><a class="header" href="#終端機-3-成本優化執行-glm---省成本">終端機 3: 成本優化執行 (GLM - 省成本)</a></h1>
+<p>ccs glm "實作使用者資料庫 CRUD 操作"</p>
+<h1 id="終端機-4-安全審查-deepseek---推理能力強"><a class="header" href="#終端機-4-安全審查-deepseek---推理能力強">終端機 4: 安全審查 (DeepSeek - 推理能力強)</a></h1>
+<p>ccs deepseek "審查認證系統的安全性漏洞"</p>
+<p>場景：程式碼審查 + 測試</p>
+<h1 id="終端機-1-code-review"><a class="header" href="#終端機-1-code-review">終端機 1: Code Review</a></h1>
+<p>ccs gemini "審查這個 PR 的程式碼品質"</p>
+<h1 id="終端機-2-撰寫測試"><a class="header" href="#終端機-2-撰寫測試">終端機 2: 撰寫測試</a></h1>
+<p>ccs codex "為這個功能寫單元測試和整合測試"</p>
+<h1 id="終端機-3-文件撰寫"><a class="header" href="#終端機-3-文件撰寫">終端機 3: 文件撰寫</a></h1>
+<p>ccs "更新 API 文件和使用範例"</p>
+<hr />
+<p>⚙️ 管理指令</p>
+<p>帳號管理</p>
+<h1 id="建立新的-claude-帳號實例"><a class="header" href="#建立新的-claude-帳號實例">建立新的 Claude 帳號實例</a></h1>
+<p>ccs auth create <profile-name></p>
+<h1 id="列出所有帳號"><a class="header" href="#列出所有帳號">列出所有帳號</a></h1>
+<p>ccs auth list</p>
+<h1 id="刪除帳號"><a class="header" href="#刪除帳號">刪除帳號</a></h1>
+<p>ccs auth remove <profile-name></p>
+<p>API Profile 管理</p>
+<h1 id="建立-api-profile互動式"><a class="header" href="#建立-api-profile互動式">建立 API profile（互動式）</a></h1>
+<p>ccs api create</p>
+<h1 id="使用預設範本建立"><a class="header" href="#使用預設範本建立">使用預設範本建立</a></h1>
+<p>ccs api create --preset glm
+ccs api create --preset openrouter
+ccs api create --preset foundry</p>
+<h1 id="列出所有-api-profiles"><a class="header" href="#列出所有-api-profiles">列出所有 API profiles</a></h1>
+<p>ccs api list</p>
+<h1 id="刪除-api-profile"><a class="header" href="#刪除-api-profile">刪除 API profile</a></h1>
+<p>ccs api remove <profile-name></p>
+<p>系統維護</p>
+<h1 id="健康檢查"><a class="header" href="#健康檢查">健康檢查</a></h1>
+<p>ccs doctor</p>
+<h1 id="更新到最新版本"><a class="header" href="#更新到最新版本">更新到最新版本</a></h1>
+<p>ccs update
+ccs update --force      # 強制重新安裝
+ccs update --beta       # 安裝開發版本</p>
+<h1 id="同步共享項目commandsskillssettings"><a class="header" href="#同步共享項目commandsskillssettings">同步共享項目（commands、skills、settings）</a></h1>
+<p>ccs sync</p>
+<h1 id="顯示幫助"><a class="header" href="#顯示幫助">顯示幫助</a></h1>
+<p>ccs --help</p>
+<hr />
+<p>🌐 WebSearch 功能</p>
+<p>工作原理</p>
+<div class="table-wrapper"><table><thead><tr><th>Profile 類型</th><th>WebSearch 方法</th></tr></thead><tbody>
+<tr><td>Claude (原生)</td><td>Anthropic WebSearch API</td></tr>
+<tr><td>第三方 profiles</td><td>CLI 工具備援鏈</td></tr>
+</tbody></table>
+</div>
+<p>CLI 工具備援順序</p>
+<div class="table-wrapper"><table><thead><tr><th>優先順序</th><th>工具</th><th>認證</th><th>安裝指令</th></tr></thead><tbody>
+<tr><td>1st</td><td>Gemini CLI</td><td>OAuth (免費)</td><td>npm install -g @google/gemini-cli</td></tr>
+<tr><td>2nd</td><td>OpenCode</td><td>OAuth (免費)</td><td>curl -fsSL https://opencode.ai/install</td></tr>
+<tr><td>3rd</td><td>Grok CLI</td><td>API Key</td><td>npm install -g @vibe-kit/grok-cli</td></tr>
+</tbody></table>
+</div>
+<p>設定方式</p>
+<p>透過 Dashboard: Settings 頁面</p>
+<p>透過配置檔 (~/.ccs/config.yaml):
+websearch:
+enabled: true
+gemini:
+enabled: true
+model: gemini-2.5-flash
+opencode:
+enabled: true
+grok:
+enabled: false  # 需要 XAI_API_KEY</p>
+<hr />
+<p>🔌 遠端 CLIProxy</p>
+<p>使用場景</p>
+<ul>
+<li>團隊共享: 一個 CLIProxyAPI server 給多個開發者</li>
+<li>成本優化: 集中式 API key 管理</li>
+<li>網路隔離: API credentials 保存在安全伺服器</li>
+</ul>
+<p>CLI 使用</p>
+<h1 id="指定遠端-proxy"><a class="header" href="#指定遠端-proxy">指定遠端 proxy</a></h1>
+<p>ccs gemini --proxy-host 192.168.1.100 --proxy-port 8317</p>
+<h1 id="https-proxy"><a class="header" href="#https-proxy">HTTPS proxy</a></h1>
+<p>ccs codex --proxy-host proxy.example.com --proxy-protocol https</p>
+<h1 id="使用認證-token"><a class="header" href="#使用認證-token">使用認證 token</a></h1>
+<p>ccs gemini --proxy-host remote.example.com --proxy-auth-token "your-token"</p>
+<h1 id="強制本地模式"><a class="header" href="#強制本地模式">強制本地模式</a></h1>
+<p>ccs gemini --local-proxy</p>
+<h1 id="只使用遠端失敗時不備援"><a class="header" href="#只使用遠端失敗時不備援">只使用遠端（失敗時不備援）</a></h1>
+<p>ccs gemini --remote-only</p>
+<hr />
+<p>📁 重要路徑</p>
+<div class="table-wrapper"><table><thead><tr><th>項目</th><th>路徑</th></tr></thead><tbody>
+<tr><td>主配置檔</td><td>~/.ccs/config.yaml</td></tr>
+<tr><td>Claude 帳號資料</td><td>~/.ccs/<profile-name>/</td></tr>
+<tr><td>OAuth tokens</td><td>~/.ccs/cliproxy/auth/</td></tr>
+<tr><td>共享 commands</td><td>~/.ccs/shared/commands/</td></tr>
+<tr><td>共享 skills</td><td>~/.ccs/shared/skills/</td></tr>
+<tr><td>共享 agents</td><td>~/.ccs/shared/agents/</td></tr>
+</tbody></table>
+</div>
+<hr />
+<p>🎓 實用技巧</p>
+<ol>
+<li>成本優化策略</li>
+</ol>
+<h1 id="高成本任務用-claude"><a class="header" href="#高成本任務用-claude">高成本任務用 Claude</a></h1>
+<p>ccs work "複雜的系統設計和架構決策"</p>
+<h1 id="中等任務用-gemini-免費-oauth"><a class="header" href="#中等任務用-gemini-免費-oauth">中等任務用 Gemini (免費 OAuth)</a></h1>
+<p>ccs gemini "實作標準功能"</p>
+<h1 id="大量執行用-glm-便宜"><a class="header" href="#大量執行用-glm-便宜">大量執行用 GLM (便宜)</a></h1>
+<p>ccs glm "批次處理資料轉換"</p>
+<ol start="2">
+<li>專案隔離</li>
+</ol>
+<h1 id="為每個客戶建立獨立-profile"><a class="header" href="#為每個客戶建立獨立-profile">為每個客戶建立獨立 profile</a></h1>
+<p>ccs auth create client-acme
+ccs auth create client-globex</p>
+<h1 id="避免上下文混淆"><a class="header" href="#避免上下文混淆">避免上下文混淆</a></h1>
+<p>ccs client-acme "處理 ACME 專案需求"
+ccs client-globex "處理 Globex 專案需求"</p>
+<ol start="3">
+<li>快速切換</li>
+</ol>
+<h1 id="短別名最快"><a class="header" href="#短別名最快">短別名最快</a></h1>
+<p>ccs           # 預設
+ccs work      # 工作
+ccs gemini    # Gemini
+ccs glm       # GLM</p>
+<hr />
+<p>🐛 故障排除</p>
+<p>常見問題</p>
+<ol>
+<li>OAuth 認證失敗</li>
+</ol>
+<h1 id="刪除舊-token-重新認證"><a class="header" href="#刪除舊-token-重新認證">刪除舊 token 重新認證</a></h1>
+<p>rm -rf ~/.ccs/cliproxy/auth/
+ccs gemini  # 會重新開啟瀏覽器認證</p>
+<ol start="2">
+<li>
+<p>Profile 無法連線
+ccs doctor  # 執行診斷</p>
+</li>
+<li>
+<p>配置檔損壞</p>
+</li>
+</ol>
+<h1 id="備份並重置"><a class="header" href="#備份並重置">備份並重置</a></h1>
+<p>cp ~/.ccs/config.yaml ~/.ccs/config.yaml.backup
+ccs sync</p>
+<ol start="4">
+<li>Windows 符號連結問題</li>
+</ol>
+<ul>
+<li>啟用開發者模式 (Settings → For developers → Developer Mode)</li>
+<li>重新安裝: npm install -g @kaitranntt/ccs</li>
+</ul>
+<hr />
+<p>📚 更多資源</p>
+<div class="table-wrapper"><table><thead><tr><th>主題</th><th>連結</th></tr></thead><tbody>
+<tr><td>官方網站</td><td>https://ccs.kaitran.ca</td></tr>
+<tr><td>文件</td><td>https://docs.ccs.kaitran.ca</td></tr>
+<tr><td>安裝指南</td><td>https://docs.ccs.kaitran.ca/getting-started/installation</td></tr>
+<tr><td>API Profiles</td><td>https://docs.ccs.kaitran.ca/providers/api-profiles</td></tr>
+<tr><td>遠端 Proxy</td><td>https://docs.ccs.kaitran.ca/features/remote-proxy</td></tr>
+<tr><td>Issue 回報</td><td>https://github.com/kaitranntt/ccs/issues</td></tr>
+</tbody></table>
+</div>
+<hr />
+<p>⚡ 快速參考卡</p>
+<h1 id="安裝與設定"><a class="header" href="#安裝與設定">安裝與設定</a></h1>
+<p>npm install -g @kaitranntt/ccs
+ccs config                    # 開啟 Dashboard</p>
+<h1 id="基本使用"><a class="header" href="#基本使用">基本使用</a></h1>
+<p>ccs                          # Claude 預設
+ccs gemini                   # Gemini
+ccs glm                      # GLM
+ccs work                     # 自訂 profile</p>
+<h1 id="管理"><a class="header" href="#管理">管理</a></h1>
+<p>ccs auth create <name>       # 建立帳號
+ccs api create               # 建立 API profile
+ccs doctor                   # 健康檢查
+ccs update                   # 更新
+ccs sync                     # 同步共享項目</p>
+<h1 id="進階"><a class="header" href="#進階">進階</a></h1>
+<p>ccs gemini --proxy-host <ip> # 遠端 proxy
+ccs --help                   # 顯示幫助</p>
+<hr />
+<p>核心哲學:</p>
+<ul>
+<li>✅ YAGNI: 不做「以防萬一」的功能</li>
+<li>✅ KISS: 保持簡單</li>
+<li>✅ DRY: 單一資料來源 (config.yaml)</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../tools/agent-browser.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../tools/github-spec-kit-sdd.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../tools/agent-browser.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../tools/github-spec-kit-sdd.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

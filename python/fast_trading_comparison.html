@@ -1,0 +1,455 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Fast Trading 比較 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="python-快速下單方案比較指南"><a class="header" href="#python-快速下單方案比較指南">Python 快速下單方案比較指南</a></h1>
+<h2 id="-核心結論"><a class="header" href="#-核心結論">🎯 核心結論</a></h2>
+<p><strong>對於快速 API 下單，Async 是最佳選擇！</strong></p>
+<h2 id="-效能比較表"><a class="header" href="#-效能比較表">📊 效能比較表</a></h2>
+<h3 id="方案評比"><a class="header" href="#方案評比">方案評比</a></h3>
+<div class="table-wrapper"><table><thead><tr><th style="text-align: left">方案</th><th style="text-align: left">延遲</th><th style="text-align: left">併發</th><th style="text-align: left">記憶體</th><th style="text-align: left">CPU</th><th style="text-align: left">適用場景</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Async</strong></td><td style="text-align: left">⭐⭐⭐⭐⭐<br>最低</td><td style="text-align: left">⭐⭐⭐⭐⭐<br>數千個</td><td style="text-align: left">⭐⭐⭐⭐⭐<br>最少</td><td style="text-align: left">⭐⭐⭐⭐<br>低</td><td style="text-align: left"><strong>API 下單首選</strong></td></tr>
+<tr><td style="text-align: left">Threading</td><td style="text-align: left">⭐⭐⭐<br>中等</td><td style="text-align: left">⭐⭐⭐<br>數十個</td><td style="text-align: left">⭐⭐⭐<br>中等</td><td style="text-align: left">⭐⭐⭐<br>中等</td><td style="text-align: left">簡單並行下單</td></tr>
+<tr><td style="text-align: left">Multiprocessing</td><td style="text-align: left">⭐⭐<br>較高</td><td style="text-align: left">⭐⭐⭐⭐<br>較多</td><td style="text-align: left">⭐⭐<br>大</td><td style="text-align: left">⭐⭐⭐⭐⭐<br>高</td><td style="text-align: left">CPU 密集計算</td></tr>
+<tr><td style="text-align: left">順序執行</td><td style="text-align: left">⭐<br>最高</td><td style="text-align: left">⭐<br>單個</td><td style="text-align: left">⭐⭐⭐⭐<br>少</td><td style="text-align: left">⭐<br>最低</td><td style="text-align: left">測試/調試</td></tr>
+</tbody></table>
+</div>
+<h2 id="-實際效能數據"><a class="header" href="#-實際效能數據">🚀 實際效能數據</a></h2>
+<h3 id="100-筆訂單下單時間對比"><a class="header" href="#100-筆訂單下單時間對比">100 筆訂單下單時間對比</a></h3>
+<pre><code>順序執行:     ~10.0 秒  ❌ 太慢
+Threading:    ~2.0 秒   ⚠️  可接受
+Async:        ~0.5 秒   ✅ 最快
+</code></pre>
+<h3 id="1000-筆訂單下單時間對比"><a class="header" href="#1000-筆訂單下單時間對比">1000 筆訂單下單時間對比</a></h3>
+<pre><code>順序執行:     ~100 秒   ❌ 不可行
+Threading:    ~20 秒    ❌ 太慢  
+Async:        ~3 秒     ✅ 極速
+</code></pre>
+<h2 id="-為什麼選擇-async"><a class="header" href="#-為什麼選擇-async">💡 為什麼選擇 Async？</a></h2>
+<h3 id="-主要優勢"><a class="header" href="#-主要優勢">✅ 主要優勢</a></h3>
+<ol>
+<li>
+<p><strong>超低延遲</strong></p>
+<ul>
+<li>單執行緒內協程切換，無執行緒切換開銷</li>
+<li>毫秒級響應時間</li>
+</ul>
+</li>
+<li>
+<p><strong>高併發能力</strong></p>
+<ul>
+<li>可同時處理數千個 API 請求</li>
+<li>事件循環高效調度</li>
+</ul>
+</li>
+<li>
+<p><strong>資源效率</strong></p>
+<ul>
+<li>比 Threading 節省 80% 記憶體</li>
+<li>CPU 使用率更低</li>
+</ul>
+</li>
+<li>
+<p><strong>連接複用</strong></p>
+<ul>
+<li>aiohttp 支持連接池</li>
+<li>減少 TCP 握手開銷</li>
+</ul>
+</li>
+</ol>
+<h3 id="-threading-的限制"><a class="header" href="#-threading-的限制">❌ Threading 的限制</a></h3>
+<ol>
+<li><strong>GIL 限制</strong>：無法真正並行執行</li>
+<li><strong>執行緒開銷</strong>：創建/切換執行緒有成本</li>
+<li><strong>記憶體消耗</strong>：每個執行緒需要獨立堆疊</li>
+<li><strong>複雜性</strong>：需要處理執行緒安全問題</li>
+</ol>
+<h2 id="-實戰架構"><a class="header" href="#-實戰架構">🏗️ 實戰架構</a></h2>
+<h3 id="async-最佳實踐架構"><a class="header" href="#async-最佳實踐架構">Async 最佳實踐架構</a></h3>
+<pre><code class="language-python"># 核心組件
+async with FastTradingClient(url, api_key) as client:
+    # 批量下單 - 最快
+    results = await client.place_batch_orders(orders)
+    
+    # 限流下單 - 穩定
+    results = await client.place_orders_with_limit(orders, limit=20)
+</code></pre>
+<h3 id="關鍵技術要點"><a class="header" href="#關鍵技術要點">關鍵技術要點</a></h3>
+<ol>
+<li>
+<p><strong>連接池配置</strong></p>
+<pre><code class="language-python">connector = aiohttp.TCPConnector(
+    limit=100,          # 總連接數
+    limit_per_host=20,  # 每主機連接數
+    keepalive_timeout=30
+)
+</code></pre>
+</li>
+<li>
+<p><strong>併發控制</strong></p>
+<pre><code class="language-python">semaphore = asyncio.Semaphore(concurrent_limit)
+</code></pre>
+</li>
+<li>
+<p><strong>錯誤處理</strong></p>
+<pre><code class="language-python">try:
+    async with session.post(url, json=data) as response:
+        # 處理回應
+except asyncio.TimeoutError:
+    # 超時處理
+</code></pre>
+</li>
+</ol>
+<h2 id="-適用場景分析"><a class="header" href="#-適用場景分析">📈 適用場景分析</a></h2>
+<h3 id="-async-最適合"><a class="header" href="#-async-最適合">🎯 Async 最適合</a></h3>
+<ul>
+<li>✅ <strong>高頻交易</strong>：毫秒級下單需求</li>
+<li>✅ <strong>批量下單</strong>：同時處理大量訂單</li>
+<li>✅ <strong>套利交易</strong>：需要極速執行</li>
+<li>✅ <strong>WebSocket 即時</strong>：即時價格監控+下單</li>
+<li>✅ <strong>API 密集應用</strong>：大量網路請求</li>
+</ul>
+<h3 id="-threading-適合"><a class="header" href="#-threading-適合">⚠️ Threading 適合</a></h3>
+<ul>
+<li>🔶 <strong>簡單並行</strong>：少量訂單並行處理</li>
+<li>🔶 <strong>遺留系統</strong>：現有同步代碼改造</li>
+<li>🔶 <strong>混合 I/O</strong>：文件+網路混合操作</li>
+</ul>
+<h3 id="-multiprocessing-適合"><a class="header" href="#-multiprocessing-適合">🔧 Multiprocessing 適合</a></h3>
+<ul>
+<li>🔶 <strong>風險計算</strong>：複雜數學運算</li>
+<li>🔶 <strong>回測系統</strong>：歷史數據分析</li>
+<li>🔶 <strong>策略優化</strong>：參數搜索</li>
+</ul>
+<h2 id="-實作建議"><a class="header" href="#-實作建議">🛠️ 實作建議</a></h2>
+<h3 id="1-快速開始"><a class="header" href="#1-快速開始">1. 快速開始</a></h3>
+<pre><code class="language-python">import asyncio
+import aiohttp
+
+async def quick_order():
+    async with aiohttp.ClientSession() as session:
+        # 你的下單邏輯
+        pass
+
+# 執行
+asyncio.run(quick_order())
+</code></pre>
+<h3 id="2-生產環境配置"><a class="header" href="#2-生產環境配置">2. 生產環境配置</a></h3>
+<pre><code class="language-python"># 連接池 + 超時 + 錯誤處理
+connector = aiohttp.TCPConnector(limit=100)
+timeout = aiohttp.ClientTimeout(total=5)
+session = aiohttp.ClientSession(
+    connector=connector, 
+    timeout=timeout
+)
+</code></pre>
+<h3 id="3-效能調優要點"><a class="header" href="#3-效能調優要點">3. 效能調優要點</a></h3>
+<ul>
+<li><strong>連接池大小</strong>：根據 API 限制調整</li>
+<li><strong>併發數控制</strong>：避免觸發限流</li>
+<li><strong>超時設定</strong>：平衡速度和可靠性</li>
+<li><strong>重試機制</strong>：處理網路異常</li>
+</ul>
+<h2 id="-高頻交易範例"><a class="header" href="#-高頻交易範例">⚡ 高頻交易範例</a></h2>
+<h3 id="套利機器人"><a class="header" href="#套利機器人">套利機器人</a></h3>
+<pre><code class="language-python">async def arbitrage_bot():
+    async with FastTradingClient() as client:
+        # 同時在兩個交易所下單
+        buy_task = client.place_order(buy_order)
+        sell_task = client.place_order(sell_order)
+        
+        # 並行執行，速度最快
+        results = await asyncio.gather(buy_task, sell_task)
+</code></pre>
+<h3 id="剝頭皮策略"><a class="header" href="#剝頭皮策略">剝頭皮策略</a></h3>
+<pre><code class="language-python">async def scalping_strategy():
+    orders = [create_orders()]  # 大量小額訂單
+    
+    # 批量下單，一次性執行
+    results = await client.place_batch_orders(orders)
+</code></pre>
+<h2 id="-選擇決策樹"><a class="header" href="#-選擇決策樹">🎯 選擇決策樹</a></h2>
+<pre><code>需要快速下單？
+├─ 是 → 主要是 API 請求？
+│  ├─ 是 → 使用 Async ✅
+│  └─ 否 → 有 CPU 密集計算？
+│     ├─ 是 → 使用 Multiprocessing
+│     └─ 否 → 使用 Async
+└─ 否 → 簡單場景？
+   ├─ 是 → 順序執行或 Threading
+   └─ 否 → 根據具體需求選擇
+</code></pre>
+<h2 id="-檢查清單"><a class="header" href="#-檢查清單">📋 檢查清單</a></h2>
+<h3 id="async-實作檢查"><a class="header" href="#async-實作檢查">Async 實作檢查</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+使用 <code>aiohttp</code> 而非 <code>requests</code></li>
+<li><input disabled="" type="checkbox"/>
+配置連接池參數</li>
+<li><input disabled="" type="checkbox"/>
+設定合理超時時間</li>
+<li><input disabled="" type="checkbox"/>
+實作錯誤處理機制</li>
+<li><input disabled="" type="checkbox"/>
+控制併發數量避免限流</li>
+<li><input disabled="" type="checkbox"/>
+使用 <code>async with</code> 管理資源</li>
+<li><input disabled="" type="checkbox"/>
+測試實際效能數據</li>
+</ul>
+<h3 id="常見陷阱避免"><a class="header" href="#常見陷阱避免">常見陷阱避免</a></h3>
+<ul>
+<li>❌ 在 async 函數中使用同步 <code>requests</code></li>
+<li>❌ 忘記 <code>await</code> 關鍵字</li>
+<li>❌ 沒有限制併發數量</li>
+<li>❌ 沒有適當的錯誤處理</li>
+<li>❌ 連接洩漏（忘記關閉 session）</li>
+</ul>
+<h2 id="-總結"><a class="header" href="#-總結">🎉 總結</a></h2>
+<p>對於<strong>快速 API 下單</strong>場景：</p>
+<ol>
+<li><strong>首選 Async</strong>：延遲最低、併發最高、資源最省</li>
+<li><strong>避免 Threading</strong>：GIL 限制、開銷較大</li>
+<li><strong>重點優化</strong>：連接池、併發控制、錯誤處理</li>
+<li><strong>測試驗證</strong>：實際測量效能數據</li>
+</ol>
+<p><strong>記住：速度就是金錢，Async 讓你快人一步！</strong> 🚀</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../python/shioaji.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../python/06_實用工具庫.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../python/shioaji.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../python/06_實用工具庫.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

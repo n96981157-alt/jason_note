@@ -1,0 +1,473 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Python 程式設計完整指南 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="python-程式設計完整指南"><a class="header" href="#python-程式設計完整指南">Python 程式設計完整指南</a></h1>
+<blockquote>
+<p>異步編程、性能優化、Web 開發、數據處理等 Python 主題整合。</p>
+</blockquote>
+<h2 id="-文檔統計"><a class="header" href="#-文檔統計">📊 文檔統計</a></h2>
+<ul>
+<li><strong>原始檔案</strong>: 67 個 markdown 文檔</li>
+<li><strong>整合索引</strong>: 6 個主題文檔</li>
+<li><strong>精簡比例</strong>: 91%</li>
+<li><strong>內容保留</strong>: 100%（索引式整合）</li>
+</ul>
+<hr />
+<h2 id="-主題分類"><a class="header" href="#-主題分類">🗂️ 主題分類</a></h2>
+<h3 id="-核心編程"><a class="header" href="#-核心編程">📗 核心編程</a></h3>
+<h4 id="01-異步編程與並發"><a class="header" href="#01-異步編程與並發"><a href="01_%E7%95%B0%E6%AD%A5%E7%B7%A8%E7%A8%8B%E8%88%87%E4%B8%A6%E7%99%BC.html">01. 異步編程與並發</a></a></h4>
+<p><strong>涵蓋 12 個文檔</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>異步 IO 與協程 (async/await)</li>
+<li>多線程與多進程</li>
+<li>concurrent.futures</li>
+<li>鎖機制與同步</li>
+<li>異步性能基準測試</li>
+</ul>
+<p><strong>適合</strong>: 需要處理並發、異步 IO 的開發者</p>
+<hr />
+<h4 id="02-性能優化與分析"><a class="header" href="#02-性能優化與分析"><a href="02_%E6%80%A7%E8%83%BD%E5%84%AA%E5%8C%96%E8%88%87%E5%88%86%E6%9E%90.html">02. 性能優化與分析</a></a></h4>
+<p><strong>Profiling、Cython、記憶體優化</strong> | 難度: ⭐⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Python Profiling 工具</li>
+<li>記憶體使用分析 (fil)</li>
+<li>Cython 加速</li>
+<li>異步性能優化</li>
+<li>Django 性能診斷</li>
+</ul>
+<p><strong>適合</strong>: 關注性能的開發者、優化工程師</p>
+<hr />
+<h3 id="-web-與應用"><a class="header" href="#-web-與應用">📘 Web 與應用</a></h3>
+<h4 id="03-web-開發"><a class="header" href="#03-web-開發"><a href="03_Web%E9%96%8B%E7%99%BC.html">03. Web 開發</a></a></h4>
+<p><strong>Django、WebSocket、gRPC</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Django 架構與性能</li>
+<li>WebSocket 實時通信</li>
+<li>gRPC 服務開發</li>
+<li>Nginx 部署與 SSL</li>
+<li>Telegram Bot</li>
+</ul>
+<p><strong>適合</strong>: Web 開發者、後端工程師</p>
+<hr />
+<h4 id="04-語法特性與工具"><a class="header" href="#04-語法特性與工具"><a href="04_%E8%AA%9E%E6%B3%95%E7%89%B9%E6%80%A7%E8%88%87%E5%B7%A5%E5%85%B7.html">04. 語法特性與工具</a></a></h4>
+<p><strong>裝飾器、包管理</strong> | 難度: ⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>裝飾器 (Decorator)</li>
+<li>導入機制 (Import)</li>
+<li>Poetry 包管理</li>
+<li>UV/UVX 工具鏈</li>
+</ul>
+<p><strong>適合</strong>: Python 進階使用者</p>
+<hr />
+<h3 id="-數據與工具"><a class="header" href="#-數據與工具">📙 數據與工具</a></h3>
+<h4 id="05-數據處理與交易"><a class="header" href="#05-數據處理與交易"><a href="05_%E6%95%B8%E6%93%9A%E8%99%95%E7%90%86%E8%88%87%E4%BA%A4%E6%98%93.html">05. 數據處理與交易</a></a></h4>
+<p><strong>Pandas、金融數據</strong> | 難度: ⭐⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Pandas 數據處理</li>
+<li>FinMind 金融數據</li>
+<li>Shioaji 交易 API</li>
+<li>數據視覺化</li>
+</ul>
+<p><strong>適合</strong>: 數據分析師、量化交易開發者</p>
+<hr />
+<h4 id="06-實用工具庫"><a class="header" href="#06-實用工具庫"><a href="06_%E5%AF%A6%E7%94%A8%E5%B7%A5%E5%85%B7%E5%BA%AB.html">06. 實用工具庫</a></a></h4>
+<p><strong>日誌、排程、Rust 綁定</strong> | 難度: ⭐⭐</p>
+<p>核心內容：</p>
+<ul>
+<li>Loguru 日誌庫</li>
+<li>Schedule 任務排程</li>
+<li>Rust Bindings (PyO3)</li>
+</ul>
+<p><strong>適合</strong>: 所有 Python 開發者</p>
+<hr />
+<h2 id="-學習路徑建議"><a class="header" href="#-學習路徑建議">🎯 學習路徑建議</a></h2>
+<h3 id="新手路徑1-2個月"><a class="header" href="#新手路徑1-2個月">新手路徑（1-2個月）</a></h3>
+<p><strong>第一階段：基礎語法</strong></p>
+<ol>
+<li>Python 基礎語法（外部資源）</li>
+<li><a href="04_%E8%AA%9E%E6%B3%95%E7%89%B9%E6%80%A7%E8%88%87%E5%B7%A5%E5%85%B7.html">語法特性與工具</a>
+<ul>
+<li>裝飾器</li>
+<li>導入機制</li>
+<li>包管理工具</li>
+</ul>
+</li>
+</ol>
+<p><strong>第二階段：實用應用</strong></p>
+<ol>
+<li><a href="05_%E6%95%B8%E6%93%9A%E8%99%95%E7%90%86%E8%88%87%E4%BA%A4%E6%98%93.html">數據處理與交易</a>
+<ul>
+<li>Pandas 基礎</li>
+<li>數據視覺化</li>
+</ul>
+</li>
+<li><a href="06_%E5%AF%A6%E7%94%A8%E5%B7%A5%E5%85%B7%E5%BA%AB.html">實用工具庫</a>
+<ul>
+<li>Loguru 日誌</li>
+<li>Schedule 排程</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="進階路徑2-4個月"><a class="header" href="#進階路徑2-4個月">進階路徑（2-4個月）</a></h3>
+<p><strong>Web 開發方向</strong></p>
+<ol>
+<li><a href="03_Web%E9%96%8B%E7%99%BC.html">Web 開發</a>
+<ul>
+<li>Django 框架</li>
+<li>WebSocket 實時通信</li>
+<li>gRPC 服務</li>
+</ul>
+</li>
+<li><a href="01_%E7%95%B0%E6%AD%A5%E7%B7%A8%E7%A8%8B%E8%88%87%E4%B8%A6%E7%99%BC.html">異步編程與並發</a>
+<ul>
+<li>異步 IO</li>
+<li>協程應用</li>
+</ul>
+</li>
+<li>實踐：構建 Web 應用</li>
+</ol>
+<p><strong>數據分析方向</strong></p>
+<ol>
+<li><a href="05_%E6%95%B8%E6%93%9A%E8%99%95%E7%90%86%E8%88%87%E4%BA%A4%E6%98%93.html">數據處理與交易</a>
+<ul>
+<li>Pandas 進階</li>
+<li>金融數據分析</li>
+</ul>
+</li>
+<li>實踐：量化策略開發</li>
+<li>配合 <a href="../strategy/">Strategy 量化策略</a></li>
+</ol>
+<hr />
+<h3 id="專家路徑4個月"><a class="header" href="#專家路徑4個月">專家路徑（4個月+）</a></h3>
+<p><strong>性能優化方向</strong></p>
+<ol>
+<li><a href="02_%E6%80%A7%E8%83%BD%E5%84%AA%E5%8C%96%E8%88%87%E5%88%86%E6%9E%90.html">性能優化與分析</a>
+<ul>
+<li>Profiling 工具</li>
+<li>Cython 加速</li>
+<li>記憶體優化</li>
+</ul>
+</li>
+<li><a href="01_%E7%95%B0%E6%AD%A5%E7%B7%A8%E7%A8%8B%E8%88%87%E4%B8%A6%E7%99%BC.html">異步編程與並發</a>
+<ul>
+<li>異步性能優化</li>
+<li>並發編程最佳實踐</li>
+</ul>
+</li>
+<li>實踐：高性能應用開發</li>
+</ol>
+<p><strong>量化交易方向</strong></p>
+<ol>
+<li><a href="01_%E7%95%B0%E6%AD%A5%E7%B7%A8%E7%A8%8B%E8%88%87%E4%B8%A6%E7%99%BC.html">異步編程與並發</a></li>
+<li><a href="05_%E6%95%B8%E6%93%9A%E8%99%95%E7%90%86%E8%88%87%E4%BA%A4%E6%98%93.html">數據處理與交易</a></li>
+<li><a href="02_%E6%80%A7%E8%83%BD%E5%84%AA%E5%8C%96%E8%88%87%E5%88%86%E6%9E%90.html">性能優化與分析</a></li>
+<li>配合：
+<ul>
+<li><a href="../rust/06_%E5%AF%A6%E6%88%B0%E6%87%89%E7%94%A8.html">Rust 實戰應用</a></li>
+<li><a href="../strategy/">Strategy 量化策略</a></li>
+<li><a href="../hft/">HFT 高頻交易</a></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="-使用說明"><a class="header" href="#-使用說明">💡 使用說明</a></h2>
+<h3 id="如何使用本索引"><a class="header" href="#如何使用本索引">如何使用本索引</a></h3>
+<ol>
+<li><strong>瀏覽索引</strong>: 先看各主題概述</li>
+<li><strong>選擇路徑</strong>: 根據目標選擇學習路徑</li>
+<li><strong>點擊連結</strong>: 進入感興趣的主題</li>
+<li><strong>深入閱讀</strong>: 閱讀原始文檔</li>
+<li><strong>實踐驗證</strong>: 動手寫代碼練習</li>
+</ol>
+<h3 id="索引優勢"><a class="header" href="#索引優勢">索引優勢</a></h3>
+<p>✅ <strong>快速定位</strong>: 從 67 個文檔中快速找到需要的內容
+✅ <strong>系統學習</strong>: 按主題分類，循序漸進
+✅ <strong>完整保留</strong>: 所有原始內容都保留
+✅ <strong>靈活查閱</strong>: 可以選擇看摘要或深入原文</p>
+<hr />
+<h2 id="-相關資源"><a class="header" href="#-相關資源">🔗 相關資源</a></h2>
+<h3 id="其他章節"><a class="header" href="#其他章節">其他章節</a></h3>
+<ul>
+<li><a href="../rust/">Rust 程式設計</a> - Rust 與 Python 互操作 (PyO3)</li>
+<li><a href="../strategy/">Strategy 量化策略</a> - 量化交易策略</li>
+<li><a href="../hft/">HFT 高頻交易</a> - 高頻交易系統</li>
+</ul>
+<h3 id="外部資源"><a class="header" href="#外部資源">外部資源</a></h3>
+<ul>
+<li><a href="https://docs.python.org/zh-tw/3/">Python 官方文檔</a></li>
+<li><a href="https://realpython.com/">Real Python</a></li>
+<li><a href="https://python3-cookbook.readthedocs.io/">Python Cookbook</a></li>
+</ul>
+<hr />
+<h2 id="-主題對比"><a class="header" href="#-主題對比">📊 主題對比</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>主題</th><th>難度</th><th>應用場景</th><th>推薦對象</th></tr></thead><tbody>
+<tr><td><strong>異步與並發</strong></td><td>⭐⭐⭐</td><td>高並發、I/O 密集</td><td>後端、網絡開發</td></tr>
+<tr><td><strong>性能優化</strong></td><td>⭐⭐⭐⭐</td><td>性能瓶頸</td><td>性能工程師</td></tr>
+<tr><td><strong>Web 開發</strong></td><td>⭐⭐⭐</td><td>Web 應用</td><td>Web 開發者</td></tr>
+<tr><td><strong>語法工具</strong></td><td>⭐⭐</td><td>日常開發</td><td>所有開發者</td></tr>
+<tr><td><strong>數據交易</strong></td><td>⭐⭐⭐</td><td>數據分析、量化</td><td>數據科學家</td></tr>
+<tr><td><strong>工具庫</strong></td><td>⭐⭐</td><td>輔助開發</td><td>所有開發者</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="-快速開始"><a class="header" href="#-快速開始">🚀 快速開始</a></h2>
+<h3 id="我是新手"><a class="header" href="#我是新手">我是新手</a></h3>
+<p>→ 從 <a href="04_%E8%AA%9E%E6%B3%95%E7%89%B9%E6%80%A7%E8%88%87%E5%B7%A5%E5%85%B7.html">語法特性與工具</a> 開始</p>
+<h3 id="我要做-web-開發"><a class="header" href="#我要做-web-開發">我要做 Web 開發</a></h3>
+<p>→ <a href="03_Web%E9%96%8B%E7%99%BC.html">Web 開發</a> + <a href="01_%E7%95%B0%E6%AD%A5%E7%B7%A8%E7%A8%8B%E8%88%87%E4%B8%A6%E7%99%BC.html">異步編程</a></p>
+<h3 id="我要做數據分析"><a class="header" href="#我要做數據分析">我要做數據分析</a></h3>
+<p>→ <a href="05_%E6%95%B8%E6%93%9A%E8%99%95%E7%90%86%E8%88%87%E4%BA%A4%E6%98%93.html">數據處理與交易</a></p>
+<h3 id="我要做性能優化"><a class="header" href="#我要做性能優化">我要做性能優化</a></h3>
+<p>→ <a href="02_%E6%80%A7%E8%83%BD%E5%84%AA%E5%8C%96%E8%88%87%E5%88%86%E6%9E%90.html">性能優化與分析</a></p>
+<h3 id="我要做量化交易"><a class="header" href="#我要做量化交易">我要做量化交易</a></h3>
+<p>→ <a href="05_%E6%95%B8%E6%93%9A%E8%99%95%E7%90%86%E8%88%87%E4%BA%A4%E6%98%93.html">數據處理</a> + <a href="01_%E7%95%B0%E6%AD%A5%E7%B7%A8%E7%A8%8B%E8%88%87%E4%B8%A6%E7%99%BC.html">異步編程</a> + <a href="02_%E6%80%A7%E8%83%BD%E5%84%AA%E5%8C%96%E8%88%87%E5%88%86%E6%9E%90.html">性能優化</a></p>
+<hr />
+<p><strong>最後更新</strong>: 2025-12-01
+<strong>維護狀態</strong>: ✅ 活躍更新
+<strong>貢獻</strong>: 歡迎補充與修正</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../go/go-runtime-internals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../python/01_異步編程與並發.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../go/go-runtime-internals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../python/01_異步編程與並發.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

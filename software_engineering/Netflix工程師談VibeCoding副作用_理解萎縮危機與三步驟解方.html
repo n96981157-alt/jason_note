@@ -1,0 +1,298 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Netflix 工程師談 Vibe Coding 副作用 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="當心vibe-coding副作用netflix工程師曝理解萎縮危機靠3步驟戒掉無腦寫code"><a class="header" href="#當心vibe-coding副作用netflix工程師曝理解萎縮危機靠3步驟戒掉無腦寫code">當心Vibe Coding副作用！Netflix工程師曝「理解萎縮」危機，靠3步驟戒掉無腦寫Code</a></h1>
+<p>在矽谷技術圈的聚光燈下，一場關於軟體工程本質的動搖正在發生。Netflix 資深工程師 <a href="https://www.arthropod.software/about">Jake Nations</a> 在一次公開演講中，以一席「告解」揭開序幕：<strong>「我發布了我不懂的程式碼，而且我敢打賭，你們也一樣。」</strong></p>
+<p>這不僅是一個人的疏忽，而是當代開發者普遍面臨的技術反差。透過生成式 AI，開發者得以在數小時內清掉原本需耗時數天的 Backlog。然而，在這種空前的開發速度（Speed）背後，隱藏著 <strong>理解深度（Understanding）的急速萎縮。</strong></p>
+<p>換言之，當測試通過、代碼部署，開發者卻無法解釋系統運作的核心邏輯時，我們正步入一個「能跑但看不懂」的危險領域。這不再只是效率的提升，而是軟體工程史上第三次大規模危機的開端，一場隱形的技術債正在這場「無限生成」的狂歡中加速累積。</p>
+<h2 id="進步的幻覺從-dijkstra-到-ai-的無限規模危機"><a class="header" href="#進步的幻覺從-dijkstra-到-ai-的無限規模危機">進步的幻覺：從 Dijkstra 到 AI 的無限規模危機</a></h2>
+<p>歷史總是在「手段」與「目標」的失衡中重演。1960 年代末期，電腦科學家艾茲赫爾·戴克斯特拉（Edsger W. Dijkstra）曾精確指出： <strong>當硬體性能提升千倍，軟體開發的複雜度會呈比例膨脹，將人類的認知邊界逼至極限。</strong></p>
+<p>過去半世紀，每一代技術都試圖用「機械性的修補」來解決「認知層面的複雜度」，但最終都演變成了新的負擔：</p>
+<ul>
+<li><strong>1970s-1980s（C 語言與 PC）：</strong> 為了編寫更大系統而生的結構化語言，卻因開發門檻降低而引發了軟體數量的第一次爆炸。</li>
+<li><strong>1990s（Java/OOP）：</strong> 試圖透過封裝解決問題，卻製造了讓人窒息的「繼承地獄」。</li>
+<li><strong>2000s-2010s（Agile/Cloud）：</strong> 放棄瀑布流、擁抱雲端，試圖用更快的迭代節奏管理複雜度，卻導致系統分佈化後的依賴性呈指數級增長。</li>
+<li><strong>2020s（生成式 AI）：</strong> Copilot 與 Claude 讓我們能以描述的速度生成代碼。</li>
+</ul>
+<p>Nations指出，這是一場認知戰的全面潰敗。我們並非首次面對危機，但這是人類史上首個**「無限生成規模（Infinite Scale of Generation）」**的危機。當生成的數量與速度徹底甩開人類的理解力，我們不再是系統的建築師，而成了被 AI 餵養的代碼搬運工。</p>
+<h2 id="核心取捨為什麼易用正在殺死簡潔"><a class="header" href="#核心取捨為什麼易用正在殺死簡潔">核心取捨：為什麼「易用」正在殺死「簡潔」？</a></h2>
+<p>Nations認為，開發者之所以墜入陷阱，是因為混淆了兩個看似相近、實則對立的架構哲學。借用 Clojure 創始人 Rich Hickey 的框架，我們必須看清這場商業騙局：</p>
+<ul>
+<li><strong>簡潔 (Simple)：</strong> 意指「單一交織（one-fold）」。它關乎系統的<strong>結構</strong>——每個組件職責單一，沒有纏繞。這需要深邃的設計思考與刻意的捨棄。</li>
+<li><strong>易用 (Easy)：</strong> 意指「近在咫尺（adjacent）」。它關乎<strong>獲取難度</strong>——無需努力就能觸及，像是複製貼上、或是點擊 AI 按鈕。</li>
+</ul>
+<p>這個意思是，AI 是有史以來最強大的「易用按鈕」。它消除了開發的摩擦感，卻也主動摧毀了追求「簡潔」的動力。當架構決策被「現在的快速」取代，我們實際上是在吸食一種名為「無摩擦感」的毒品。</p>
+<p><strong>但關鍵是，「易用」不代表「簡潔」，它往往是複雜度的掩體。</strong> 每一次選擇讓 AI 瞬間生成代碼而不去理清依賴，我們都在預支未來的技術生命力。</p>
+<h2 id="案例深挖netflix-授權系統重構的失敗啟示"><a class="header" href="#案例深挖netflix-授權系統重構的失敗啟示">案例深挖：Netflix 授權系統重構的失敗啟示</a></h2>
+<p>Nations表示，Netflix 曾試圖利用 AI 代理重構一套使用了五年的舊授權系統（Authorization System）。這場實驗撕開了 AI 在處理軟體工程「真實世界」時的無能。</p>
+<p>Fred Brooks 將複雜度分為「本質」與「偶然」。在 Netflix 的案例中，AI 陷入了螺旋式崩潰，原因在於它無法處理代碼庫中的<strong>偶然複雜性 (Accidental Complexity)</strong>：</p>
+<ul>
+<li><strong>模式的盲目繼承：</strong> 在 AI 眼中，每一行舊代碼都是「必須保留的正確模式」。即便系統中存在「2019 年遺留的、把 gRPC 當成 GraphQL 來用的怪異代碼」，AI 也會忠實地在新架構中模擬這些錯誤。</li>
+<li><strong>無法辨識「接縫」：</strong> 舊系統的授權邏輯、權限假設與業務邏輯早已如亂麻般糾纏。AI 因為缺乏歷史上下文，無法辨識何處該切斷、何處該保留，最終只能在爛攤子上蓋違章建築。</li>
+</ul>
+<p>實驗的初步結論令人心驚：<strong>AI 並不會自動清理技術債，它只會讓債務以更快的速度繁衍。</strong> 真正的突破並非來自更好的提示詞，而是 Netflix 團隊意識到，在讓 AI 介入前，他們必須先**手動（by hand）**完成一次遷移。</p>
+<h2 id="規格制定者三階段工作流"><a class="header" href="#規格制定者三階段工作流">規格制定者三階段工作流</a></h2>
+<p>為了對抗認知萎縮，Nations 提出了一套將開發者從「打字員」轉向「規格制定者（Spec Writer）」的三階段工作流。</p>
+<h3 id="第一階段研究"><a class="header" href="#第一階段研究">第一階段：研究</a></h3>
+<p><strong>不要讓 AI 直接寫 code</strong>。針對 Netflix 高達 100 萬行 Java、約 500 萬個 Token 的龐大代碼庫，第一步是<strong>環境壓縮</strong>。</p>
+<ul>
+<li><strong>關鍵動作：</strong> 讓 AI 映射依賴，也就是請 AI 先幫你畫出系統裡所有模組之間的依賴關係，再由人類工程師用問題反覆質問AI、把這張圖修正到可用，作為後續寫規格書跟重構的基礎。</li>
+<li><strong>產出：</strong> 將 5M tokens 的混亂狀態，壓縮成 2000 字的精準規格書。這一步是整個專案槓桿最大的一刻，開發者必須在這裡把『系統做到哪、不做到哪』講明白。」</li>
+</ul>
+<h3 id="第二階段實施計畫"><a class="header" href="#第二階段實施計畫">第二階段：實施計畫</a></h3>
+<p>這份計畫必須詳細到「按圖索驥（Paint by Numbers）」的程度。</p>
+<ul>
+<li><strong>細節要求：</strong> 定義清楚的函數簽名與數據流。這份計畫應該詳細到讓一個初級工程師或 AI 代理只需「照著填色」即可，嚴禁 AI 在執行階段進行任何「建築式發明」。</li>
+</ul>
+<h3 id="第三階段執行"><a class="header" href="#第三階段執行">第三階段：執行</a></h3>
+<p>Nations最關鍵的洞察在於：<strong>你必須先賺取理解，才能享有自動化。</strong> Netflix 的重構之所以最終成功，是因為團隊先手動完成了一部分最難的遷移，親身體會了那些隱藏的約束條件。將這些**「帶血的經驗」**作為種子餵給 AI，AI 才能在既定的規格內精準執行。</p>
+<h2 id="結語在無限代碼時代守住人類的直覺"><a class="header" href="#結語在無限代碼時代守住人類的直覺">結語：在無限代碼時代守住人類的「直覺」</a></h2>
+<p>總結Nations的核心觀點，當代碼生成的邊際成本趨近於零，真正昂貴的資源成了「系統直覺」。因此，在萬事問AI的時代，我們必須警惕能力的「萎縮效應」， <strong>要認知到那種能在凌晨三點精確定位系統崩潰的本領，來自於你曾親手處理過架構的脆弱與混亂。</strong></p>
+<p><strong>簡單來說，如果你習慣跳過思考、直接生成，你的技術本能將會枯竭。因為模型不會從失敗中汲取教訓，它只會生成你要求的東西。</strong></p>
+<p>未來的核心競爭力，不再是寫出代碼的人，而是能在無數代碼中看出「接縫（Seams）」、理解系統運作本質的人。軟體工程終究是人類的事業，工具無法替代「決定要寫什麼」的智慧。</p>
+<p>值得各位Vibe Coding 鍵盤專家深思的是： <strong>當 AI 撰寫了我們大部分的程式碼時，我們是否還能理解自己的系統？</strong></p>
+<blockquote>
+<p>延伸閱讀：<a href="https://www.bnext.com.tw/article/89876/clawdbot">AI龍蝦遭Anthropic施壓更名為「Moltbot」！Clawdbot是什麼？跟ChatGPT、Gemini有何不同？要收費嗎？</a></p>
+</blockquote>
+<p>資料來源：<a href="https://www.youtube.com/watch?v=eIoohUmYpGI">AI Engineer</a></p>
+<p>本文初稿為AI編撰，整理．編輯/ 李先泰</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../software_engineering/frama-c-mcp-formal-verification-guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../software_engineering/Anthropic研究_AI輔助編程對初級工程師學習能力的影響.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../software_engineering/frama-c-mcp-formal-verification-guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../software_engineering/Anthropic研究_AI輔助編程對初級工程師學習能力的影響.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

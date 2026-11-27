@@ -1,0 +1,529 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Zig vs Rust vs Go 深度比較 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h2 id="zig-vs-rust-vs-go-深度比較"><a class="header" href="#zig-vs-rust-vs-go-深度比較">Zig vs Rust vs Go 深度比較</a></h2>
+<p>這三個語言代表了系統程式設計的三種不同哲學：Zig 追求簡潔與控制、Rust 強調安全與正確性、Go 專注於生產力與併發。</p>
+<blockquote>
+<p>💡 本文提供配套的程式碼範例專案，涵蓋記憶體管理、併發模型、HTTP 伺服器、跨平臺編譯和錯誤處理。
+詳見: <a href="./Zig-Rust-Go-Comparison/">Zig-Rust-Go-Comparison</a></p>
+</blockquote>
+<h3 id="設計哲學與記憶體管理"><a class="header" href="#設計哲學與記憶體管理">設計哲學與記憶體管理</a></h3>
+<p><strong>Zig</strong> 採用手動記憶體管理，沒有垃圾回收也沒有執行時環境。它被視為「更好的 C」，提供顯式控制和可預測性，通過 <code>defer</code> 語句簡化資源清理。Zig 的設計強調沒有隱藏的控制流，所有記憶體操作都需要明確指定。[^1][^2][^3]</p>
+<p><strong>程式碼範例</strong>: Zig 使用 <code>GeneralPurposeAllocator</code> 和 <code>defer</code> 進行記憶體管理：</p>
+<pre><code class="language-zig">var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+defer _ = gpa.deinit();  // 自動檢測記憶體洩漏
+
+const allocator = gpa.allocator();
+const data = try allocator.alloc(u8, 10);
+defer allocator.free(data);  // defer 確保釋放
+</code></pre>
+<p>完整範例請參考: <a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/zig/main.zig">examples/01-memory-management/zig/</a></p>
+<p><strong>Rust</strong> 透過獨特的所有權系統（ownership）和借用檢查器（borrow checker）在編譯時保證記憶體安全。這套系統能防止資料競爭、緩衝區溢位和釋放後使用等錯誤，但代價是陡峭的學習曲線。許多新手開發者會經歷「與借用檢查器搏鬥」的階段。[^4][^5][^6][^7][^1]</p>
+<p><strong>程式碼範例</strong>: Rust 的所有權系統防止資料競爭：</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s1 = String::from("Hello");
+let s2 = s1;  // 所有權轉移
+// println!("{}", s1);  // ❌ 編譯錯誤：s1 已失效
+
+// 使用借用而非轉移所有權
+let s3 = String::from("World");
+let len = calculate_length(&amp;s3);  // 借用
+println!("{}", s3);  // ✓ s3 仍然有效
+<span class="boring">}</span></code></pre></pre>
+<p>完整範例請參考: <a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/rust/src/main.rs">examples/01-memory-management/rust/</a></p>
+<p><strong>Go</strong> 使用自動垃圾回收（GC），採用併發的三色標記清除演算法。Go 的 GC 持續改進，最新版本進一步提升了多核心繫統的擴展性。雖然 GC 會帶來短暫的停頓（通常小於 100 微秒），但大幅簡化了開發流程。[^8][^9][^10][^11]</p>
+<p><strong>程式碼範例</strong>: Go 的 GC 自動管理記憶體：</p>
+<pre><code class="language-go">func main() {
+    // 自動分配
+    data := make([]int, 1000)
+
+    // 無需手動釋放，GC 自動回收
+    processData(data)
+
+    // 可查看 GC 統計
+    var m runtime.MemStats
+    runtime.ReadMemStats(&amp;m)
+    fmt.Printf("GC 次數: %d\n", m.NumGC)
+}
+</code></pre>
+<p>完整範例請參考: <a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/go/main.go">examples/01-memory-management/go/</a></p>
+<h3 id="效能表現"><a class="header" href="#效能表現">效能表現</a></h3>
+<blockquote>
+<p>⚠️ <strong>注意</strong>: 效能測試結果受硬體、負載模式、實作細節影響。以下數據僅供參考。</p>
+</blockquote>
+<p>在高負載 HTTP 基準測試中，<strong>Zig 展現最佳吞吐量</strong>，達到約 118,000 請求/秒，Rust 緊隨其後為 113,000 請求/秒，Go 則約為 70,000 請求/秒。Zig 的記憶體使用也最低，閒置時不到 1 MB，而 Rust 約 25 MB。[^12][^13]</p>
+<p>在 CPU 使用效率方面，Go 從一開始就顯示較高的 CPU 使用率和延遲。當負載達到 33,000 請求/秒時，Go 的延遲顯著增加；而 Rust 和 Zig 能維持穩定到更高的負載水準。[^13][^12]</p>
+<p><strong>實作差異影響</strong>:</p>
+<ul>
+<li><strong>Zig</strong>: 手動 TCP + HTTP 協議實作，最小開銷</li>
+<li><strong>Rust</strong>: Axum 框架 + Tokio，提供豐富功能</li>
+<li><strong>Go</strong>: net/http 標準庫，易用性高</li>
+</ul>
+<p>我們的簡化 HTTP 伺服器範例可在此查看: <a href="./Zig-Rust-Go-Comparison/examples/03-http-server/">examples/03-http-server/</a></p>
+<h3 id="編譯與跨平臺支援"><a class="header" href="#編譯與跨平臺支援">編譯與跨平臺支援</a></h3>
+<p><strong>Zig</strong> 的跨平臺編譯能力極為出色。它內建支援所有主要平臺的 libc 實作，能在單一機器上為所有目標平臺建構執行檔。Zig 甚至能為 Apple Silicon 進行交叉簽名，這是目前其他 C/C++ 編譯器做不到的。[^14][^15]</p>
+<p><strong>實際範例</strong>:</p>
+<pre><code class="language-bash"># 編譯到 Linux x86_64
+zig build-exe main.zig -target x86_64-linux
+
+# 編譯到 Windows x86_64
+zig build-exe main.zig -target x86_64-windows
+
+# 編譯到 Linux ARM64
+zig build-exe main.zig -target aarch64-linux
+
+# 無需安裝額外工具鏈！
+</code></pre>
+<p><strong>Rust</strong> 的跨平臺編譯需要透過工具鏈配置，某些相依套件不支援 WebAssembly 或需要額外處理。不過 Rust 擁有強大的建構系統 Cargo，能自動處理相依性管理。[^16][^17][^18]</p>
+<pre><code class="language-bash"># 安裝目標工具鏈
+rustup target add x86_64-pc-windows-gnu
+
+# 編譯到目標平臺
+cargo build --target x86_64-pc-windows-gnu
+</code></pre>
+<p><strong>Go</strong> 的跨平臺編譯相對直觀，透過設定 <code>GOOS</code> 和 <code>GOARCH</code> 環境變數即可。使用 Zig 作為 C 編譯器可以讓 Go 的 CGO 專案輕鬆實現跨平臺編譯。[^15]</p>
+<pre><code class="language-bash"># Linux AMD64
+GOOS=linux GOARCH=amd64 go build
+
+# Windows AMD64
+GOOS=windows GOARCH=amd64 go build
+
+# macOS ARM64
+GOOS=darwin GOARCH=arm64 go build
+</code></pre>
+<p>跨平臺編譯測試腳本: <a href="./Zig-Rust-Go-Comparison/tests/test_cross_compilation.sh">tests/test_cross_compilation.sh</a></p>
+<h3 id="併發模型"><a class="header" href="#併發模型">併發模型</a></h3>
+<p><strong>Go</strong> 的併發模型最為成熟且易用。Goroutines 是輕量級執行緒（初始堆疊僅 2KB），配合 channels 提供「通過通訊來共享記憶體」的並行模式。Go 標準函式庫內建豐富的併發原語，如 <code>sync.WaitGroup</code>、<code>sync.Mutex</code> 等。常見模式包括 worker pools、fan-out/fan-in、pipelines 等。[^19][^20][^21][^22]</p>
+<p><strong>Worker Pool 範例</strong>:</p>
+<pre><code class="language-go">jobs := make(chan int, 100)
+results := make(chan int, 100)
+
+// 啟動 workers
+for w := 1; w &lt;= 3; w++ {
+    go worker(w, jobs, results)
+}
+
+// 發送 jobs
+for j := 1; j &lt;= 10; j++ {
+    jobs &lt;- j
+}
+close(jobs)
+</code></pre>
+<p>完整併發範例: <a href="./Zig-Rust-Go-Comparison/examples/02-concurrency/go/main.go">examples/02-concurrency/go/</a></p>
+<p><strong>Rust</strong> 透過 <code>async/await</code> 語法和 Tokio 執行時環境提供非同步程式設計。Tokio 提供多執行緒的工作竊取排程器，能以最小開銷處理每秒數十萬個請求。不過非同步 Rust 的學習曲線較陡，需要理解 <code>Future</code>、<code>Pin</code> 等複雜概念。[^23][^24][^25][^26]</p>
+<p><strong>Async/Await 範例</strong>:</p>
+<pre><pre class="playground"><code class="language-rust">#[tokio::main]
+async fn main() {
+    let task1 = tokio::spawn(async_work(1));
+    let task2 = tokio::spawn(async_work(2));
+
+    // 等待所有任務
+    let _ = tokio::join!(task1, task2);
+}
+
+async fn async_work(id: u32) {
+    println!("Task {} starting", id);
+    tokio::time::sleep(Duration::from_millis(100)).await;
+    println!("Task {} done", id);
+}</code></pre></pre>
+<p>完整併發範例: <a href="./Zig-Rust-Go-Comparison/examples/02-concurrency/rust/src/main.rs">examples/02-concurrency/rust/</a></p>
+<p><strong>Zig</strong> 提供基本的執行緒和同步原語，但沒有內建高階併發抽象。開發者需要手動管理執行緒同步，這給予更多控制權但也增加了複雜度。[^4]</p>
+<p><strong>Thread + Mutex 範例</strong>:</p>
+<pre><code class="language-zig">var counter: i32 = 0;
+var mutex: std.Thread.Mutex = .{};
+
+fn worker() void {
+    mutex.lock();
+    defer mutex.unlock();
+    counter += 1;
+}
+
+// 創建執行緒
+const thread = try std.Thread.spawn(.{}, worker, .{});
+thread.join();
+</code></pre>
+<p>完整併發範例: <a href="./Zig-Rust-Go-Comparison/examples/02-concurrency/zig/main.zig">examples/02-concurrency/zig/</a></p>
+<h3 id="錯誤處理機制"><a class="header" href="#錯誤處理機制">錯誤處理機制</a></h3>
+<p>三種語言採用不同的錯誤處理哲學：</p>
+<p><strong>Zig - Error Unions</strong></p>
+<p>使用 <code>error{...}!T</code> 類型明確標記可能失敗的函數：</p>
+<pre><code class="language-zig">fn divide(a: i32, b: i32) error{DivisionByZero}!i32 {
+    if (b == 0) return error.DivisionByZero;
+    return @divTrunc(a, b);
+}
+
+// 使用 try 傳播錯誤
+const result = try divide(10, 2);
+
+// 使用 catch 處理錯誤
+const result2 = divide(10, 0) catch |err| {
+    std.debug.print("Error: {any}\n", .{err});
+    return;
+};
+</code></pre>
+<p><strong>Rust - Result&lt;T, E&gt;</strong></p>
+<p>使用 <code>Result</code> enum 強制顯式錯誤處理：</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>fn divide(a: i32, b: i32) -&gt; Result&lt;i32, String&gt; {
+    if b == 0 {
+        Err("Division by zero".to_string())
+    } else {
+        Ok(a / b)
+    }
+}
+
+// 使用 ? 運算符傳播錯誤
+let result = divide(10, 2)?;
+
+// 使用 match 或 unwrap_or 處理
+let result2 = divide(10, 0).unwrap_or(0);
+<span class="boring">}</span></code></pre></pre>
+<p><strong>Go - error interface</strong></p>
+<p>使用 <code>error</code> interface 和多返回值：</p>
+<pre><code class="language-go">func divide(a, b int) (int, error) {
+    if b == 0 {
+        return 0, errors.New("division by zero")
+    }
+    return a / b, nil
+}
+
+// 顯式錯誤檢查
+result, err := divide(10, 2)
+if err != nil {
+    log.Fatal(err)
+}
+</code></pre>
+<p><strong>對比總結</strong>:</p>
+<ul>
+<li><strong>Zig</strong>: 編譯期強制處理，明確的錯誤傳播</li>
+<li><strong>Rust</strong>: 編譯期強制處理，函數式錯誤處理</li>
+<li><strong>Go</strong>: 運行時檢查，冗長但清晰</li>
+</ul>
+<p>完整錯誤處理範例: <a href="./Zig-Rust-Go-Comparison/examples/05-error-handling/">examples/05-error-handling/</a></p>
+<h3 id="生態系統與成熟度"><a class="header" href="#生態系統與成熟度">生態系統與成熟度</a></h3>
+<p><strong>Rust</strong> 擁有最成熟的生態系統。Crates.io 上有超過數萬個套件，涵蓋網路、遊戲開發、加密、Web 框架等領域。Cargo 提供完整的專案管理、測試、文件生成和發布功能。[^27][^17][^4]</p>
+<p><strong>Go</strong> 的標準函式庫極為豐富，包含 <code>net/http</code>、<code>encoding/json</code>、<code>os</code>、<code>fmt</code> 等常用套件。這使得許多專案無需外部相依就能完成。Go 社群活躍，有大量第三方套件支援。[^28][^29]</p>
+<p><strong>Zig</strong> 的生態系統較小但快速成長中。標準函式庫提供基礎功能如記憶體管理、I/O、資料結構、網路和併發原語。由於語言尚未穩定（目前版本 0.x），API 可能會有變動。[^30][^31][^32][^33][^4]</p>
+<h3 id="學習曲線與開發體驗"><a class="header" href="#學習曲線與開發體驗">學習曲線與開發體驗</a></h3>
+<p><strong>Go</strong> 的學習曲線最平緩。語法簡潔清晰，工具鏈完善（<code>go build</code>、<code>go test</code>、<code>go fmt</code> 等），適合快速開發和團隊協作。許多開發者能在短時間內達到生產力。[^34][^35][^36]</p>
+<p><strong>學習建議</strong>:</p>
+<ul>
+<li>初學者: 從 <a href="https://gobyexample.com/">Go by Example</a> 開始</li>
+<li>本專案範例: 從簡單的錯誤處理開始學習 → <a href="./Zig-Rust-Go-Comparison/examples/05-error-handling/go/main.go">examples/05-error-handling/go/</a></li>
+</ul>
+<p><strong>Zig</strong> 的語法類似 C，學習曲線適中。它的 <code>comptime</code> 特性提供強大的編譯期元程式設計能力，能在編譯時執行任意程式碼。這讓 Zig 無需引入泛型、巨集等複雜機制就能實現多型。[^37][^38][^39][^30][^4]</p>
+<p><strong>學習建議</strong>:</p>
+<ul>
+<li>有 C 背景: 可直接從記憶體管理開始 → <a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/zig/main.zig">examples/01-memory-management/zig/</a></li>
+<li>理解 <code>comptime</code> 的威力</li>
+</ul>
+<p><strong>Rust</strong> 的學習曲線最陡峭。所有權、生命週期、借用規則需要時間掌握。但經驗豐富的 Rust 開發者表示，一旦理解這些概念，與借用檢查器的「搏鬥」會大幅減少。[^5][^7][^40]</p>
+<p><strong>學習建議</strong>:</p>
+<ul>
+<li>必讀: <a href="https://doc.rust-lang.org/book/">The Rust Book</a></li>
+<li>本專案範例: 理解所有權基礎 → <a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/rust/src/main.rs">examples/01-memory-management/rust/</a></li>
+<li>進階: Result 錯誤處理 → <a href="./Zig-Rust-Go-Comparison/examples/05-error-handling/rust/src/main.rs">examples/05-error-handling/rust/</a></li>
+</ul>
+<h3 id="產業應用與薪資"><a class="header" href="#產業應用與薪資">產業應用與薪資</a></h3>
+<p>根據 2024 年 Stack Overflow 調查，<strong>Zig 開發者的平均年薪最高</strong>，達到 $103,000，但僅 0.83% 的受訪者精通 Zig。這反映了人才稀缺性和市場需求的增長。[^41][^42]</p>
+<p><strong>Rust 開發者薪資</strong>因領域差異較大，Web3 領域可達 $148,000-$225,000，一般系統程式設計約 $120,000-$160,000，英國中位數為 £105,000。Rust 在系統程式設計、區塊鏈、雲端基礎設施等領域廣泛應用。[^43][^44][^45][^1]</p>
+<p><strong>Go 開發者薪資</strong>平均約 $122,000。Go 在雲端服務、微服務架構、DevOps 工具等領域佔據主導地位。[^35][^46][^34]</p>
+<h3 id="生產環境採用"><a class="header" href="#生產環境採用">生產環境採用</a></h3>
+<p><strong>Rust</strong> 已被 Mozilla、Amazon、Microsoft、Meta 等科技巨頭廣泛採用。Rust 基金會獲得主要科技公司的支持。[^36]</p>
+<p><strong>Go</strong> 在 Google、Uber、Netflix 等公司的後端系統中扮演關鍵角色。其在雲端原生應用和容器技術（如 Docker、Kubernetes）中的地位無可替代。[^34]</p>
+<p><strong>Zig</strong> 的生產環境採用正在增長，預計未來三年將看到更廣泛的應用。有團隊在面對 Zig vs Rust 選擇時，基於學習曲線、工具鏈體驗和跨平臺需求選擇了 Zig。[^47][^48][^36]</p>
+<h3 id="適用場景建議"><a class="header" href="#適用場景建議">適用場景建議</a></h3>
+<p><strong>選擇 Zig</strong>：</p>
+<ul>
+<li>✓ 需要細粒度記憶體控制</li>
+<li>✓ 跨平臺編譯簡便性</li>
+<li>✓ 類 C 的簡潔性</li>
+<li>✓ 不需要自動記憶體安全保證</li>
+</ul>
+<p><strong>適合領域</strong>: 嵌入式系統、作業系統開發、遊戲引擎、效能關鍵系統</p>
+<p><strong>實際案例</strong>: <a href="https://bun.sh/">Bun</a> JavaScript runtime 的部分核心使用 Zig</p>
+<p>[^49][^1][^30][^34]</p>
+<hr />
+<p><strong>選擇 Rust</strong>：</p>
+<ul>
+<li>✓ 需要編譯期記憶體安全保證</li>
+<li>✓ 高效能且安全的併發</li>
+<li>✓ 成熟生態系統</li>
+<li>✓ 願意投入時間學習</li>
+</ul>
+<p><strong>適合領域</strong>: 系統程式設計、網路服務、密碼學、WebAssembly、區塊鏈</p>
+<p><strong>實際案例</strong>: Discord、Cloudflare Workers、Figma 後端</p>
+<p>[^1][^49][^35][^4]</p>
+<hr />
+<p><strong>選擇 Go</strong>：</p>
+<ul>
+<li>✓ 優先考慮開發速度</li>
+<li>✓ 團隊協作</li>
+<li>✓ 網路服務開發</li>
+<li>✓ 能接受 GC 帶來的些微效能損失</li>
+</ul>
+<p><strong>適合領域</strong>: 微服務、API、雲端基礎設施、CLI 工具、DevOps 工具</p>
+<p><strong>實際案例</strong>: Docker、Kubernetes、Terraform、Prometheus</p>
+<p>[^35][^28][^34]</p>
+<p>這三個語言各有優勢，選擇取決於專案需求、團隊技能和效能要求。對於追求極致效能和控制的專案，Zig 和 Rust 更適合；對於需要快速迭代和大規模團隊協作的網路服務，Go 是理想選擇。</p>
+<hr />
+<h2 id="附錄程式碼範例索引"><a class="header" href="#附錄程式碼範例索引">附錄：程式碼範例索引</a></h2>
+<p>本文檔提供配套的程式碼範例專案，所有範例均可編譯執行並通過測試。</p>
+<div class="table-wrapper"><table><thead><tr><th>主題</th><th>Zig</th><th>Rust</th><th>Go</th><th>測試腳本</th></tr></thead><tbody>
+<tr><td>記憶體管理</td><td><a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/zig/main.zig">zig/main.zig</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/rust/src/main.rs">rust/src/main.rs</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/01-memory-management/go/main.go">go/main.go</a></td><td><a href="./Zig-Rust-Go-Comparison/tests/test_memory_management.sh">test_memory_management.sh</a></td></tr>
+<tr><td>併發模型</td><td><a href="./Zig-Rust-Go-Comparison/examples/02-concurrency/zig/main.zig">zig/main.zig</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/02-concurrency/rust/src/main.rs">rust/src/main.rs</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/02-concurrency/go/main.go">go/main.go</a></td><td><a href="./Zig-Rust-Go-Comparison/tests/test_concurrency.sh">test_concurrency.sh</a></td></tr>
+<tr><td>HTTP 伺服器</td><td><a href="./Zig-Rust-Go-Comparison/examples/03-http-server/zig/main.zig">zig/main.zig</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/03-http-server/rust/src/main.rs">rust/src/main.rs</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/03-http-server/go/main.go">go/main.go</a></td><td><a href="./Zig-Rust-Go-Comparison/tests/test_http_server.sh">test_http_server.sh</a></td></tr>
+<tr><td>跨平臺編譯</td><td><a href="./Zig-Rust-Go-Comparison/examples/04-cross-compilation/zig/main.zig">zig/main.zig</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/04-cross-compilation/rust/src/main.rs">rust/src/main.rs</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/04-cross-compilation/go/main.go">go/main.go</a></td><td><a href="./Zig-Rust-Go-Comparison/tests/test_cross_compilation.sh">test_cross_compilation.sh</a></td></tr>
+<tr><td>錯誤處理</td><td><a href="./Zig-Rust-Go-Comparison/examples/05-error-handling/zig/main.zig">zig/main.zig</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/05-error-handling/rust/src/main.rs">rust/src/main.rs</a></td><td><a href="./Zig-Rust-Go-Comparison/examples/05-error-handling/go/main.go">go/main.go</a></td><td><a href="./Zig-Rust-Go-Comparison/tests/test_error_handling.sh">test_error_handling.sh</a></td></tr>
+</tbody></table>
+</div>
+<p><strong>執行所有測試</strong>:</p>
+<pre><code class="language-bash">cd Zig-Rust-Go-Comparison
+./tests/test_memory_management.sh
+./tests/test_concurrency.sh
+./tests/test_http_server.sh
+./tests/test_cross_compilation.sh
+./tests/test_error_handling.sh
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../zig/zig_vs_c_complete_guide.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../nodejs/nodejs.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../zig/zig_vs_c_complete_guide.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../nodejs/nodejs.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

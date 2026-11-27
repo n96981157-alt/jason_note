@@ -1,0 +1,273 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>輝哥大盤訊號與選擇權避險心法 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="輝哥大盤訊號與選擇權避險心法"><a class="header" href="#輝哥大盤訊號與選擇權避險心法">輝哥大盤訊號與選擇權避險心法</a></h1>
+<p>本文整理前操盤手輝哥對大盤訊號、選擇權避險、總經環境與 AI 長線趨勢的操作觀點。</p>
+<h2 id="一判斷大盤訊號與進出場時機"><a class="header" href="#一判斷大盤訊號與進出場時機">一、判斷大盤訊號與進出場時機</a></h2>
+<ul>
+<li><strong>「邪惡第五波」的危險警訊</strong>：當台股大盤持續上漲，但代表恐慌情緒的 VIX 指數也同步上升，通常屬於異常訊號。這代表市場出現「怕上不了車」（FOMO）的過度恐慌。若 VIX 指數先回落，代表市場可能進入類股輪動；但隨後又再度升破原先高點，大盤就可能開始下跌，此時應準備避險或降低多頭槓桿。</li>
+<li><strong>勝率極高的大量佈局時機</strong>：長線觀察下，VIX 波動率飆破 50 以上的極端恐慌並不常見。如果大盤連續兩週沒有再創新高，且回檔超過三分之一，從高點往後推算第一個月的時間點，通常會是大量佈局的好買點。這種進場方式失敗率較低，過去在 COVID-19 或貿易戰期間，曾創造約 200% 的報酬率。</li>
+</ul>
+<h2 id="二避險工具與選擇權操作策略"><a class="header" href="#二避險工具與選擇權操作策略">二、避險工具與選擇權操作策略</a></h2>
+<p>對害怕期貨追繳壓力的小資族來說，<strong>選擇權買方</strong>就像買保險，最多只損失權利金，相對友善。也可以利用 CME（芝加哥商品交易所）的微型合約，例如微型納斯達克，進行小額操作。</p>
+<p>可參考的策略如下：</p>
+<ul>
+<li><strong>疊式價差（Butterfly）</strong>：適用於「不知道會漲還是會跌」的盤整行情。透過同時建立買權與賣權的價差部位，把結算區間框定。只要價格不超出區間就能獲利，即便大漲或大跌，損失也會被嚴格鎖定。</li>
+<li><strong>配對交易（Pairs Trading）</strong>：若看好 AI 產業，但擔心大盤整體風險，可以做多納斯達克指數，同時放空 S&amp;P 500 指數。若遇到流動性下跌風險，空單可以保護多單；只要 AI 持續強勢，仍有機會拉開利潤空間。</li>
+<li><strong>Sell Put（賣出賣權）當作安慰獎</strong>：如果覺得目前指數太高不敢追，但又想在特定低點買進，例如台積電 2000 元以下，可以操作 Sell Put。若價格跌到目標價，就能成功承接股票；若沒有跌下來，也能賺取權利金。</li>
+<li><strong>Sell Call（賣出買權）活化資產</strong>：如果手中已經滿倉持股或持有公債，且預期短期內不會再出現雙位數急漲，可以透過賣出買權收取權利金，創造穩定現金流，並降低抱牢股票的心理壓力。</li>
+<li><strong>利用模擬器練習</strong>：選擇權新手可以先使用 CME 網站提供的線上免費模擬器，以虛擬資金熟悉市場波動與策略，再進入實戰。</li>
+</ul>
+<h2 id="三總經環境與-ai-長線趨勢"><a class="header" href="#三總經環境與-ai-長線趨勢">三、總經環境與 AI 長線趨勢</a></h2>
+<ul>
+<li><strong>戰事影響短暫，AI 趨勢不變</strong>：地緣政治衝突，例如美伊衝突、俄烏戰爭，通常在開打兩個月後，對股市的影響就會淡化。目前全球 AI 產業趨勢並未改變，美國科技巨頭的資本支出預估將從 7000 多億美元大幅上升至 1.1 兆美元，長線仍應抱牢持股。</li>
+<li><strong>油價決定降息機率</strong>：通膨問題依然存在，尤其「股市通膨」最嚴重。判斷聯準會是否降息的關鍵指標是原油價格：<strong>油價在 100 美元以上絕對不會降息，甚至可能升息；唯有回落至 80 美元以下，才有降息的基礎。</strong></li>
+</ul>
+<h2 id="四操盤手的四不投資心法"><a class="header" href="#四操盤手的四不投資心法">四、操盤手的「四不」投資心法</a></h2>
+<p>面對短線震盪、長線看好的行情，輝哥總結四點核心策略：</p>
+<ol>
+<li><strong>不開槓桿</strong>：在沒有絕對把握時，不使用槓桿與質押，避免大回檔時受重傷。</li>
+<li><strong>不留現金，滿倉操作</strong>：在高通膨環境下，保留現金等同於購買力貶值，因此選擇將資金滿倉投入看好的 AI 趨勢股。</li>
+<li><strong>不要預設高點</strong>：不要因為指數到了 3 萬點或 4 萬點就預設是頂部。預設高點會讓人提早下車，錯失後續翻倍的報酬率。</li>
+<li><strong>不買債券或高股息</strong>：因為短期內大幅降息的機率較低，且通膨仍高，所以現階段不買進債券與高股息相關商品。</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../strategy/短線強勢股老三哲學操作策略.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../strategy/鐘崑禎囤貨與暴利選股策略.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../strategy/短線強勢股老三哲學操作策略.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../strategy/鐘崑禎囤貨與暴利選股策略.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

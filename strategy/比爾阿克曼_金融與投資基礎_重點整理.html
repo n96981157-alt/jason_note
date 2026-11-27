@@ -1,0 +1,293 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>比爾・阿克曼：金融與投資基礎重點整理 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="比爾阿克曼金融與投資基礎重點整理"><a class="header" href="#比爾阿克曼金融與投資基礎重點整理">比爾・阿克曼：金融與投資基礎重點整理</a></h1>
+<p>來源：<code>45分鐘掌握金融與投資的最基本知識！這是我所聽過的最簡潔明瞭又透徹的講解！比爾.阿克曼 Bill.Ackman_時間軸.txt</code></p>
+<blockquote>
+<p>原始逐字稿有不少辨識錯誤，尤其是金額、股權與債權用語，以及 39～41 分鐘的重複文字。以下整理可辨識的核心觀念，不沿用不可靠的數字；內容為講者觀點摘要。</p>
+</blockquote>
+<p><strong>核心主軸：理解企業如何賺錢，以合理價格投資，避免重大損失，讓時間累積複利。</strong></p>
+<h2 id="時間軸重點"><a class="header" href="#時間軸重點">時間軸重點</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>時間</th><th>主題</th><th>重點</th></tr></thead><tbody>
+<tr><td>01:22～04:33</td><td>公司如何成立</td><td>透過檸檬水攤說明兩種資金來源：股權募資讓出部分所有權；借款保留股權，但增加還本付息的責任。</td></tr>
+<tr><td>04:41～09:03</td><td>營收、獲利與資產</td><td>賣出產品的收入，扣掉原料、人事、折舊、利息與稅，才是最終獲利。購買設備是把現金轉成其他資產，不能把所有支出都視為當期虧損。</td></tr>
+<tr><td>06:17～10:12</td><td>企業如何成長</td><td>成長可以來自提價、增加銷量、擴增據點，以及把賺到的錢再投入。要看投入多少資本才能換到多少獲利，不能只看營收變大。</td></tr>
+<tr><td>10:15～14:57</td><td>股東與債權人</td><td>債權人依約收息，清償順位通常優於股東；股東承擔剩餘風險，也享有企業成長的收益。較高風險需要較高的預期報酬作補償，但不保證實現。</td></tr>
+<tr><td>15:11～21:19</td><td>變現、上市與估值</td><td>持股有價值，不代表手上已有現金。出售股份可以變現；上市讓股份較容易交易。估值則要把企業獲利、股數及可比較公司的價格放在一起看。</td></tr>
+<tr><td>21:56～25:07</td><td>複利與重大虧損</td><td>越早開始，資金累積的時間越長。但重大損失會破壞複利效果，不能只追求最高報酬。片中報酬率是示例，並非保證。</td></tr>
+<tr><td>25:15～33:41</td><td>如何挑選企業</td><td>理解商業模式、買價合理、具持續競爭優勢、成長不需大量投入資本，並確認管理者尊重股東利益。</td></tr>
+<tr><td>33:47～34:52</td><td>投資前的準備</td><td>講者主張先處理高利率債務、保留生活預備金，再用多年不需動用的資金投資。</td></tr>
+<tr><td>34:59～36:54</td><td>投資心理</td><td>上漲時想追買、下跌時想逃跑，是容易影響判斷的情緒。應回到企業價值與買入價格，而不是讓每日行情決定行動。</td></tr>
+<tr><td>37:01～41:21</td><td>委託他人投資</td><td>共同基金能集合資金並分散投資，但仍需理解經理人的策略與可信度。這段後半辨識嚴重失真，無法可靠還原全部條件。</td></tr>
+</tbody></table>
+</div>
+<h2 id="最值得記住的-7-個關鍵觀念"><a class="header" href="#最值得記住的-7-個關鍵觀念">最值得記住的 7 個關鍵觀念</a></h2>
+<h3 id="1-買股票就是買企業的一部分"><a class="header" href="#1-買股票就是買企業的一部分">1. 買股票，就是買企業的一部分</a></h3>
+<p>先理解公司靠什麼賺錢、客戶為什麼購買，以及未來能否持續獲利。</p>
+<h3 id="2-好公司也需要合理的買價"><a class="header" href="#2-好公司也需要合理的買價">2. 好公司，也需要合理的買價</a></h3>
+<p>即使企業持續成長，買得太貴仍可能讓投資報酬不理想。</p>
+<h3 id="3-營收淨利與現金流要分開看"><a class="header" href="#3-營收淨利與現金流要分開看">3. 營收、淨利與現金流要分開看</a></h3>
+<p>生意做得大，不一定賺得多；帳面有獲利，也不代表現金可以立即拿來分配。</p>
+<h3 id="4-成長的品質取決於資本投入的效率"><a class="header" href="#4-成長的品質取決於資本投入的效率">4. 成長的品質，取決於資本投入的效率</a></h3>
+<p>同樣增加獲利，需要不斷蓋昂貴工廠的企業，與少量投入就能擴張的企業，經濟特性不同。</p>
+<h3 id="5-護城河讓獲利更有機會持續"><a class="header" href="#5-護城河讓獲利更有機會持續">5. 護城河讓獲利更有機會持續</a></h3>
+<p>品牌、顧客習慣、通路與進入障礙，可以降低競爭者搶走生意的機會。</p>
+<h3 id="6-風險要包含本金永久損失的可能"><a class="header" href="#6-風險要包含本金永久損失的可能">6. 風險要包含本金永久損失的可能</a></h3>
+<p>講者強調，除了價格波動，更要關心企業是否衰退、債務是否過重，以及買價是否過高。</p>
+<h3 id="7-時間與紀律是複利的重要條件"><a class="header" href="#7-時間與紀律是複利的重要條件">7. 時間與紀律，是複利的重要條件</a></h3>
+<p>長期持有需要企業品質支撐，也需要自己的生活資金安排，避免急需用錢時被迫出售。</p>
+<h2 id="理解一項投資的-6-個檢查問題"><a class="header" href="#理解一項投資的-6-個檢查問題">理解一項投資的 6 個檢查問題</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"/>
+它到底怎麼賺錢？</li>
+<li><input disabled="" type="checkbox"/>
+客戶為什麼選它，競爭者為什麼不容易取代它？</li>
+<li><input disabled="" type="checkbox"/>
+成長需要再投入多少錢？</li>
+<li><input disabled="" type="checkbox"/>
+債務與利息會不會造成壓力？</li>
+<li><input disabled="" type="checkbox"/>
+現在的價格，對照獲利是否合理？</li>
+<li><input disabled="" type="checkbox"/>
+如果多年不能賣出，我是否仍願意持有、也有能力持有？</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../strategy/01_交易觀念與心法大全.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../strategy/LINE群組交易方法與風險控管整理.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../strategy/01_交易觀念與心法大全.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../strategy/LINE群組交易方法與風險控管整理.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

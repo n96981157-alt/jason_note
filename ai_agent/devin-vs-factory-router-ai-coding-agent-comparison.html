@@ -1,0 +1,593 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Devin 與 Factory Router：AI 程式開發代理完整比較 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="devin-與-factory-routerai-程式開發代理完整比較"><a class="header" href="#devin-與-factory-routerai-程式開發代理完整比較">Devin 與 Factory Router：AI 程式開發代理完整比較</a></h1>
+<blockquote>
+<p>查核日期：2026-09-22（Asia/Taipei）<br />
+價格幣別：美元（USD），未含稅；網站價格與方案內容可能隨時調整。<br />
+方法：以官方定價、產品與文件頁為主。文中的效能與節省比例若無另行註明，均為廠商自行公布，並非本報告的獨立實測。</p>
+</blockquote>
+<p><img src="images/devin-vs-factory-router-01.png" alt="Devin AI 軟體工程師平台官方介紹圖" /></p>
+<blockquote>
+<p>圖片來源：<a href="https://devin.ai/">Devin 官方網站</a></p>
+</blockquote>
+<h2 id="重點摘要"><a class="header" href="#重點摘要">重點摘要</a></h2>
+<ul>
+<li><strong>想把明確工作丟出去，稍後收 PR：優先看 Devin。</strong> 它的產品心智最接近「遠端軟體工程師」：有獨立雲端工作環境、瀏覽器、IDE、Shell，可從 Slack、Teams、Linear、Jira 等入口啟動工作，適合 待辦工作、錯誤、遷移 和可驗證的中型任務。</li>
+<li><strong>想在終端／桌面工作、自由選模型並控制成本：Factory 更有吸引力。</strong> Droid 可本機或遠端執行，模型選擇廣，Factory Router 會依任務在不同模型間路由，企業版還有 BYOK、混合部署與 air-gapped 選項。</li>
+<li><strong>Router 不是另一個獨立 程式開發代理。</strong> 它是 Factory Droid 裡的自動選模功能；真正應比較的是「Devin 平台」對「Factory Droid + Router」。</li>
+<li><strong>價格沒有單一勝者。</strong> 個人入門兩者都是 US$20/月；Factory 多一個 US$100 Plus 檔，Devin 則有免費試用。團隊方案的固定結構不同，實際成本仍會被使用量、模型倍率及超額用量影響。</li>
+<li><strong>若你主要在 GitHub、預算優先，先試 GitHub Copilot。</strong> US$10/月的 Pro 已含 雲端代理、程式碼審查、CLI 與多模型選擇，導入成本通常比另建一套 代理平台低。</li>
+<li><strong>更廣的付費市場可分成四類。</strong> Cursor／Kiro 偏 IDE + agent；Jules／Devin 偏雲端非同步委派；Replit 偏「從需求到部署」的一體化 應用程式建構平台；Qodo 偏 PR審查與治理。它們不應只按月費排成一條名次。</li>
+</ul>
+<h2 id="快速結論"><a class="header" href="#快速結論">快速結論</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>使用情境</th><th>建議</th><th>原因</th></tr></thead><tbody>
+<tr><td>把 ticket／錯誤非同步交出去並收 PR</td><td><strong>Devin</strong></td><td>雲端工作空間、平行 工作階段、Slack／Teams／Jira／Linear 流程完整</td></tr>
+<tr><td>終端為主，想自行選 Claude、GPT、Gemini 或開源模型</td><td><strong>Factory</strong></td><td>模型選擇、BYOK 與本機執行較突出</td></tr>
+<tr><td>不想每次判斷該用哪個模型</td><td><strong>Factory + Router</strong></td><td>依品質、延遲與成本自動路由，並可跨 供應商容錯移轉</td></tr>
+<tr><td>高資安、地端或完全隔離環境</td><td><strong>Factory Enterprise 優先詢價</strong></td><td>官方明列 hybrid、on-prem 與 fully air-gapped；仍需實際做資安／合約驗證</td></tr>
+<tr><td>團隊已深度使用 GitHub，要求最低導入摩擦</td><td><strong>GitHub Copilot</strong></td><td>Issue、PR、Actions、程式碼審查與雲端代理原生整合</td></tr>
+<tr><td>個人偏好在本機終端與 agent 深度互動</td><td><strong>Claude Code 或 Codex</strong></td><td>直接的 CLI／本機協作體驗，少一層平台工作流</td></tr>
+<tr><td>IDE 內即時協作，同時需要 雲端/背景代理</td><td><strong>Cursor 或 Kiro</strong></td><td>編輯器、agent、CLI／web 與多模型整合較完整</td></tr>
+<tr><td>非工程師快速建立並部署完整應用</td><td><strong>Replit Agent</strong></td><td>工作空間、執行環境、資料庫、主機託管與 agent 放在同一平台</td></tr>
+<tr><td>只想強化 PR審查與治理</td><td><strong>Qodo</strong></td><td>核心是 agentic 審查，不必為完整 程式開發代理平台付費</td></tr>
+</tbody></table>
+</div>
+<h2 id="付費產品總覽"><a class="header" href="#付費產品總覽">付費產品總覽</a></h2>
+<p>以下是可直接比較的公開入場價。企業方案通常另行詢價，且「月費」不代表無限使用。</p>
+<div class="table-wrapper"><table><thead><tr><th>產品</th><th style="text-align: right">最低主要付費方案</th><th style="text-align: right">高用量／團隊公開方案</th><th>主要型態</th><th>最適合</th></tr></thead><tbody>
+<tr><td><strong>GitHub Copilot</strong></td><td style="text-align: right">Pro US$10/月</td><td style="text-align: right">Pro+ US$39；Max US$100；Business US$19/席位；Enterprise US$39/席位</td><td>IDE、CLI、GitHub 雲端代理、審查</td><td>GitHub 團隊、低導入成本</td></tr>
+<tr><td><strong>Devin</strong></td><td style="text-align: right">Pro US$20/月</td><td style="text-align: right">Max US$200；Teams US$80 最低消費</td><td>雲端自主 agent + CLI／Desktop</td><td>ticket／錯誤非同步交付 PR</td></tr>
+<tr><td><strong>Factory</strong></td><td style="text-align: right">Pro US$20/月</td><td style="text-align: right">Plus US$100；Max US$200；Teams US$60 + US$40/席位</td><td>多模型 CLI／桌面應用程式／雲端代理</td><td>自動選模、平台控制、混合部署</td></tr>
+<tr><td><strong>Claude Code</strong></td><td style="text-align: right">Claude Pro US$20/月</td><td style="text-align: right">Max US$100／US$200</td><td>終端機 agent</td><td>個人本機深度協作、偏好 Claude</td></tr>
+<tr><td><strong>OpenAI Codex</strong></td><td style="text-align: right">ChatGPT Plus 或 Business；Business US$20/席位 年繳</td><td style="text-align: right">Business Premium US$100/席位 年繳；Enterprise 詢價</td><td>CLI／IDE／雲端 task</td><td>已採用 ChatGPT／OpenAI 的團隊</td></tr>
+<tr><td><strong>Cursor</strong></td><td style="text-align: right">Pro US$20/月</td><td style="text-align: right">Pro+ US$60；Ultra US$200；Teams US$40/席位</td><td>AI 編輯器 + 雲端／背景代理</td><td>IDE 內高頻 agent 使用</td></tr>
+<tr><td><strong>Google Jules</strong></td><td style="text-align: right">Google AI Pro US$19.99/月</td><td style="text-align: right">AI Ultra US$249.99/月（美國公開價）</td><td>GitHub 雲端非同步 agent</td><td>Gmail 個人帳號、Gemini／Google 生態</td></tr>
+<tr><td><strong>Amazon Kiro</strong></td><td style="text-align: right">Pro US$20/user/月</td><td style="text-align: right">Pro+ US$40；Pro Max US$100；Power US$200</td><td>spec-driven IDE／CLI／web agent</td><td>AWS 團隊、規格導向開發</td></tr>
+<tr><td><strong>Replit Agent</strong></td><td style="text-align: right">Core US$20/月</td><td style="text-align: right">Pro US$100/月；Enterprise 詢價</td><td>雲端 應用程式建構平台 + 主機託管</td><td>快速做產品／原型並直接部署</td></tr>
+<tr><td><strong>Augment Code</strong></td><td style="text-align: right">Standard US$20/月（最多 50 個席位共用）</td><td style="text-align: right">Business US$100/月；Enterprise 詢價</td><td>上下文引擎 + 程式開發代理／CLI</td><td>多人共享、長期程式碼庫上下文</td></tr>
+<tr><td><strong>Qodo</strong></td><td style="text-align: right">Pro Team 約 US$30/月起</td><td style="text-align: right">US$0.012/點數；Enterprise 詢價</td><td>PR 審查／程式碼品質 agent</td><td>審查品質、規則與治理</td></tr>
+<tr><td><strong>Windsurf</strong></td><td style="text-align: right">不再獨立列價</td><td style="text-align: right">官方 pricing 轉到 Devin</td><td>已納入 Cognition／Devin 產品線</td><td>採購時直接比較 Devin 方案</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>注意：Google、OpenAI 等方案有地區差異；表中採官方可查得的美國 USD 公開價。Codex 個人方案的使用額度依 ChatGPT 方案而異，不等於固定 token 數。</p>
+</blockquote>
+<h2 id="devin-vs-factory-router"><a class="header" href="#devin-vs-factory-router">Devin vs. Factory Router</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>比較維度</th><th>Devin</th><th>Factory Droid + Router</th></tr></thead><tbody>
+<tr><td>核心定位</td><td>可在雲端工作空間自主寫、跑、測程式並交付 PR 的「AI 軟體工程師」</td><td>橫跨 CLI、桌面應用程式、web、SDK、本機與雲端的程式開發代理平台；Router 負責自動選模</td></tr>
+<tr><td>個人起價</td><td>Free；Pro <strong>US$20/月</strong>；Max <strong>US$200/月</strong></td><td>Pro <strong>US$20/月</strong>；Plus <strong>US$100/月</strong>；Max <strong>US$200/月</strong></td></tr>
+<tr><td>小團隊</td><td>Teams <strong>US$80/月最低消費</strong>；full 席位 US$40/月，flex 席位 免費但完全吃共享 隨用隨付 點數；上限 200 人</td><td>Teams <strong>US$60/月 + US$40/席位</strong>；最多 10 席，每席含 Pro 速率限制</td></tr>
+<tr><td>企業方案</td><td>詢價；以 ACU 合約計費，可設定組織與個人限制</td><td>Business／Enterprise 詢價；客製 共享用量、治理、部署及支援條款</td></tr>
+<tr><td>用量機制</td><td>方案 配額 + 預付 隨用隨付 點數；企業以 ACU 計量</td><td>個人方案採 rolling 速率限制；模型有不同 Factory Standard Credits 倍率；企業採合約式 共享用量</td></tr>
+<tr><td>執行環境</td><td>主要是 Devin 管理的工作空間；含 Shell、IDE、Browser；也有 CLI 與 self-hosted Outposts</td><td>Droid CLI 本機執行，也有 桌面應用程式、SDK、雲端/背景代理、Droid Computers 及 BYOM</td></tr>
+<tr><td>模型策略</td><td>使用者重點是把工作交給 Devin；公開定價頁不以跨供應商模型目錄作為主賣點</td><td>可手選多家 frontier／open-weight 模型、BYOK，或交給 Router 自動選模</td></tr>
+<tr><td>自動路由</td><td>未見與 Factory Router 對等、公開說明的跨供應商自動選模產品</td><td>Router 依任務在品質、延遲、成本間選擇，也提供 供應商容錯移轉</td></tr>
+<tr><td>非同步／平行</td><td>適合 fire-and-forget；官方用量文件表示沒有 concurrent 工作階段 limits</td><td>支援 本機／雲端背景代理；遠端 delegations 與 persistent Droid Computers，但部分組織級 delegations 仍為 Private Preview</td></tr>
+<tr><td>SCM</td><td>GitHub、GitLab、Bitbucket；Enterprise 支援 Azure DevOps 與 self-hosted SCM</td><td>GitHub／GitLab；企業支援 self-managed SCM，CLI 可直接在現有 儲存庫 工作</td></tr>
+<tr><td>工作入口</td><td>Web、CLI、Slack、Microsoft Teams、Linear、Jira、PagerDuty、API、MCP</td><td>CLI、桌面應用程式、web、SDK、Slack、Linear、Jira、CI、自訂 connectors／MCP</td></tr>
+<tr><td>安全治理</td><td>SOC 2 Type II、傳輸與靜態加密；Enterprise 有 SSO、SCIM、RBAC、IP lists、CMK、security profiles</td><td>本機檔案操作、approval／allowlist／denylist、sandbox、Droid Shield；Business/Enterprise 有 SSO、SCIM、ZDR、audit log、model/network policy</td></tr>
+<tr><td>高隔離部署</td><td>Enterprise Outposts／self-hosted workers；具體條款需詢價</td><td>官方明列 雲端、hybrid、on-prem、fully air-gapped 與 customer-managed model gateways</td></tr>
+<tr><td>最大優勢</td><td>清楚的遠端委派心智、成熟的 ticket/chat → 工作階段 → PR 工作流</td><td>模型中立、成本路由、本機控制與企業部署彈性</td></tr>
+<tr><td>主要風險</td><td>配額／點數 並非固定任務數；結果仍需程式碼審查；付費方案預設資料使用需主動 opt out</td><td>rolling 速率限制 與模型倍率使可用量不易直接換算成任務數；Router 數據為廠商自評，且官方頁面數字不一致</td></tr>
+</tbody></table>
+</div>
+<h2 id="定價細節"><a class="header" href="#定價細節">定價細節</a></h2>
+<h3 id="devin"><a class="header" href="#devin">Devin</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>方案</th><th style="text-align: right">公開價格</th><th>重點</th></tr></thead><tbody>
+<tr><td>Free</td><td style="text-align: right">US$0</td><td>有限 Devin 用量，含 Devin Review、DeepWiki</td></tr>
+<tr><td>Pro</td><td style="text-align: right">US$20/月</td><td>單人；每日 + 每週 配額；超量可用 隨用隨付 點數；含 Slack、Linear、MCP</td></tr>
+<tr><td>Max</td><td style="text-align: right">US$200/月</td><td>單人；較大 每週 配額、無 每日 cap</td></tr>
+<tr><td>Teams</td><td style="text-align: right">US$80/月最低消費</td><td>最多 200 人；full 席位 US$40/月、flex 席位 免費；共享 隨用隨付 點數</td></tr>
+<tr><td>Enterprise</td><td style="text-align: right">詢價</td><td>依訂單約定 ACU 單價與用量；企業治理與部署能力</td></tr>
+</tbody></table>
+</div>
+<p>Teams 的 US$80 是<strong>最低消費</strong>，不是「US$80 再加所有 席位」：</p>
+<ul>
+<li>0 個 full 席位：US$80 轉為共享 隨用隨付 點數。</li>
+<li>1 個 full 席位：US$40 席位 + US$40 點數 = US$80。</li>
+<li>2 個 full 席位：US$80，不另送 點數。</li>
+<li>3 個以上 full 席位：每席 US$40；flex 席位 本身免費，但所有使用都扣共享 點數。</li>
+</ul>
+<p>Devin 沒把 配額 公開換算成固定「任務數」。實際消耗取決於動作數與複雜度、上下文、VM 時間及網路；等待使用者、測試執行、設定／複製 通常不計用量。Windows 工作階段 官方估計比等量 Linux 工作階段 多約 9% 用量。</p>
+<p>來源：<a href="https://devin.ai/pricing">Devin 定價</a>、<a href="https://docs.devin.ai/admin/billing/self-serve">Self-serve plans</a>、<a href="https://docs.devin.ai/admin/billing/usage">Usage 計量方式</a></p>
+<h3 id="factory"><a class="header" href="#factory">Factory</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>方案</th><th style="text-align: right">公開價格</th><th>重點</th></tr></thead><tbody>
+<tr><td>Pro</td><td style="text-align: right">US$20/月</td><td>個人；桌面應用程式／CLI／SDK、本機與雲端背景代理</td></tr>
+<tr><td>Plus</td><td style="text-align: right">US$100/月</td><td>約 Pro 的 5 倍使用量；含 Factory-managed Droid Computers</td></tr>
+<tr><td>Max</td><td style="text-align: right">US$200/月</td><td>約 Pro 的 10 倍使用量；新功能 early access</td></tr>
+<tr><td>Teams</td><td style="text-align: right">US$60/月 + US$40/席位</td><td>最多 10 席；每席有 Pro 速率限制；集中帳單；每月共享 10 小時 Droid Computers</td></tr>
+<tr><td>Business</td><td style="text-align: right">詢價</td><td>最多 150 席、自訂用量、SSO／SCIM、ZDR、audit log、基本 admin controls</td></tr>
+<tr><td>Enterprise</td><td style="text-align: right">詢價</td><td>無限席、專屬運算資源、完整治理、on-prem、data residency、SLA</td></tr>
+</tbody></table>
+</div>
+<p>Factory 個人方案以 rolling 速率限制 表示用量，公開定價頁沒有承諾固定 token 或任務數。模型另有不同倍率，例如官方模型目錄中的低成本模型可能低於 1×，高階模型可能數倍；因此「同一方案能做多少工作」高度依賴選模與任務內容。</p>
+<p>Factory Router 頁面沒有列出獨立月費，可視為 Droid 的模型選擇器 選項；用量仍依平台的 點數／limits 計算。不要把「Router 節省比例」誤解為帳單必然打折。</p>
+<p>來源：<a href="https://factory.com/pricing">Factory 定價</a>、<a href="https://docs.factory.ai/pricing/organizations">Organization plans</a>、<a href="https://docs.factory.ai/models">Available models 與倍率</a></p>
+<h2 id="factory-router-到底做什麼"><a class="header" href="#factory-router-到底做什麼">Factory Router 到底做什麼？</a></h2>
+<p><img src="images/devin-vs-factory-router-02.png" alt="Factory Router 自動模型路由官方介紹圖" /></p>
+<blockquote>
+<p>圖片來源：<a href="https://factory.com/product/router">Factory Router 官方產品頁</a></p>
+</blockquote>
+<p>Router 會針對 Droid 工作，在不同模型與供應商之間做 工作階段-level／request-level 選擇：例行步驟走較快、較便宜的模型，需要深度推理時升級，供應商服務降級或限流時可切換路徑。使用者在 Factory App 或 Droid CLI 選一次 Router（部分介面稱 Auto Model）即可。</p>
+<p>官方數字目前有明顯版本差異：</p>
+<ul>
+<li><a href="https://factory.com/product/router">Router 產品頁</a>寫「整體節省 52%」、「中位 工作階段 節省 73.5%」，基準是同工作量按 Opus 價格計算。</li>
+<li><a href="https://docs.factory.ai/model-independence/factory-router">Router 文件頁</a>寫「整體節省 43%」、「中位 工作階段 節省 81%」，並聲稱在自家評測維持 frontier-level performance。</li>
+</ul>
+<p>合理解讀是資料期間或基準已變動，但頁面沒有提供足夠資訊重建完整實驗。這些數字適合當作「Router 可能降低高階模型濫用」的方向性證據，不適合直接拿來做採購 ROI。</p>
+<h2 id="功能與工作方式"><a class="header" href="#功能與工作方式">功能與工作方式</a></h2>
+<h3 id="devin-的工作方式"><a class="header" href="#devin-的工作方式">Devin 的工作方式</a></h3>
+<p>Devin 比較像把任務交給一位遠端工程師。每個 工作階段 具備終端機、IDE 和瀏覽器，可自行讀碼、查文件、修改、執行測試，再建立 PR；人可以觀看過程、補充訊息或直接接管 IDE。官方建議的強項包括：</p>
+<ul>
+<li>多項 待辦工作／ticket 平行處理。</li>
+<li>錯誤重現與修正、單元測試、文件維護。</li>
+<li>遷移、重構、框架 upgrade。</li>
+<li>從 Slack／Teams 討論或 Jira／Linear ticket 直接啟動工作。</li>
+<li>API 與 automation 建立程式化工作流。</li>
+</ul>
+<p>限制是任務仍需可描述、可驗證。Devin 官方自己也提醒可能 hallucinate、引入錯誤或不安全程式碼，應保留 branch protection、CI 與人工審查。</p>
+<p>來源：<a href="https://docs.devin.ai/get-started/devin-intro">Introducing Devin</a>、<a href="https://docs.devin.ai/integrations/overview">Integrations overview</a>、<a href="https://docs.devin.ai/admin/security">Security at Cognition</a></p>
+<h3 id="factory-的工作方式"><a class="header" href="#factory-的工作方式">Factory 的工作方式</a></h3>
+<p>Factory 的核心是 Droid harness。它更偏向「工程師控制的多模型 代理執行環境」：</p>
+<ul>
+<li>可在開發者自己的 電腦／CI 直接讀寫檔案，儲存庫 不必先整包上傳建立靜態索引。</li>
+<li>可使用 Factory 原生模型目錄、Router，或自帶模型金鑰與 端點。</li>
+<li>有 CLI、桌面應用程式、SDK、雲端背景代理、persistent Droid Computers 與 BYOM。</li>
+<li>可透過 Slack、Linear、Jira 遠端委派，但完整 organization remote delegations 目前仍標示 Private Preview。</li>
+<li>Business／Enterprise 可限制模型、autonomy、MCP、network、commands、retention 與 telemetry。</li>
+</ul>
+<p>Factory 的強項是控制面與部署彈性；代價是選項與計費維度較多，團隊需要自己制定模型、權限、sandbox、審查與預算政策。</p>
+<p>來源：<a href="https://factory.com/">Factory 平台</a>、<a href="https://docs.factory.ai/model-independence/factory-router">Factory Router 文件</a>、<a href="https://docs.factory.ai/remote-delegations/">Remote delegations</a>、<a href="https://docs.factory.ai/enterprise/security">Factory Security</a></p>
+<h2 id="安全與資料處理"><a class="header" href="#安全與資料處理">安全與資料處理</a></h2>
+<h3 id="devin-1"><a class="header" href="#devin-1">Devin</a></h3>
+<ul>
+<li>官方表示資料傳輸與靜態資料均加密，並取得 SOC 2 Type II。</li>
+<li>GitHub 可限制 Devin 能存取的儲存庫；Slack 只處理被標記及該 工作階段 thread 提供的資訊。</li>
+<li><strong>重要：官方文件表示預設可能使用資料改善／訓練服務。付費方案可在 Data Controls opt out；opt out 後同時對模型供應商 啟用 Zero Data Retention。</strong> Teams 只有管理員可切換。</li>
+<li>Enterprise 未經客戶事先書面同意不會用客戶資料訓練，並提供 SSO、SCIM、RBAC、IP restrictions、customer-managed 金鑰 等能力。</li>
+</ul>
+<p>來源：<a href="https://docs.devin.ai/admin/security">Security at Cognition</a>、<a href="https://docs.devin.ai/enterprise/security-access/security/enterprise-security">Enterprise security</a></p>
+<h3 id="factory-1"><a class="header" href="#factory-1">Factory</a></h3>
+<ul>
+<li>Droid 預設在執行所在機器讀寫檔案，代理迴圈與 file operations 留在當地；被選取的提示詞／上下文仍會送往設定的模型端點。</li>
+<li>支援 command approvals、allow／deny／block lists、sandbox、Droid Shield secret scanning、network restrictions。</li>
+<li>Business 明列 ZDR、audit logs、SAML／SCIM；Enterprise 增加 專屬運算資源、data residency、on-prem 與完整 controls。</li>
+<li>高安全部署可讓 LLM gateway、telemetry、code 和 執行環境 都留在客戶網路；fully air-gapped 模式聲稱沒有 Factory 雲端執行環境依賴。</li>
+<li>最終資料保護仍取決於選用的模型供應商、gateway、BYOK 合約與 部署模式，不能只看 Factory 本身。</li>
+</ul>
+<p>來源：<a href="https://docs.factory.ai/enterprise/privacy-and-data-flows">Data Flows &amp; Privacy</a>、<a href="https://docs.factory.ai/enterprise/security">Factory Security</a>、<a href="https://trust.factory.ai/">Factory Trust Center</a></p>
+<h2 id="優缺點整理"><a class="header" href="#優缺點整理">優缺點整理</a></h2>
+<h3 id="devin-2"><a class="header" href="#devin-2">Devin</a></h3>
+<p>優點：</p>
+<ul>
+<li>委派心智單純，從需求到 PR 的流程清楚。</li>
+<li>chat、ticket、SCM、API 整合面廣。</li>
+<li>flex 席位 對偶爾使用的跨職能成員有利。</li>
+<li>工作階段 可平行，適合批次清理待辦工作。</li>
+</ul>
+<p>缺點／注意事項：</p>
+<ul>
+<li>配額／點數 無法直接換算固定任務數，成本預估要靠實際 試行。</li>
+<li>更像受管理的 代理平台，模型層控制不如 Factory 鮮明。</li>
+<li>自動完成不等於可直接 merge；官方也要求審查與 branch protection。</li>
+<li>付費帳號若在意訓練用途，應主動確認 Data Controls／合約設定。</li>
+</ul>
+<h3 id="factory-droid--router"><a class="header" href="#factory-droid--router">Factory Droid + Router</a></h3>
+<p>優點：</p>
+<ul>
+<li>跨 Anthropic、OpenAI、Google、xAI 和 open-weight 模型，選擇面廣。</li>
+<li>Router 可降低「所有工作都用最貴模型」的浪費，並增加 供應商容錯移轉。</li>
+<li>本機執行、BYOK、custom gateway、hybrid／air-gapped 對平台與資安團隊有吸引力。</li>
+<li>US$100 Plus 填補 US$20 到 US$200 的個人用量落差。</li>
+</ul>
+<p>缺點／注意事項：</p>
+<ul>
+<li>Router 成本／效能數字來自 Factory 自家評測，且兩個官方頁面的最新數字不一致。</li>
+<li>多模型倍率、滾動式限制、雲端運算資源使帳單模型較難一眼看懂。</li>
+<li>完整 Slack／Linear／Jira 組織委派仍有 Private Preview 範圍限制。</li>
+<li>彈性越高，團隊越需要自己維護模型、權限與資料邊界政策。</li>
+</ul>
+<h2 id="其他可能更好的選擇"><a class="header" href="#其他可能更好的選擇">其他可能更好的選擇</a></h2>
+<h3 id="1-github-copilotgithub-團隊與預算敏感者"><a class="header" href="#1-github-copilotgithub-團隊與預算敏感者">1. GitHub Copilot：GitHub 團隊與預算敏感者</a></h3>
+<p>公開個人價為 Free、Pro <strong>US$10/月</strong>、Pro+ <strong>US$39/月</strong>、Max <strong>US$100/月</strong>；Business 為 <strong>US$19/席位/月</strong>，Enterprise 為 <strong>US$39/席位/月</strong>。付費個人 Pro 已含 雲端代理、程式碼審查、CLI、代理模式、model selection 與 MCP；非同步 代理任務 會同時消耗 AI Credits 與 GitHub Actions minutes。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>所有 issue、PR、審查與 CI 都在 GitHub。</li>
+<li>想先用最低月費導入 agent，不需要獨立的 企業代理平台。</li>
+<li>希望在同一個 GitHub 介面選 Copilot、Claude Code、Codex 或 custom agent。</li>
+</ul>
+<p>較不適合：需要完整 air-gapped 部署、跨 SCM、或希望 代理平台本身管理大量外部工作流。</p>
+<p>來源：<a href="https://github.com/features/copilot/plans">GitHub Copilot plans</a>、<a href="https://docs.github.com/en/copilot/get-started/plans">GitHub Docs：plans</a>、<a href="https://github.com/features/copilot/agents">Agents on GitHub</a></p>
+<h3 id="2-claude-code個人終端深度協作"><a class="header" href="#2-claude-code個人終端深度協作">2. Claude Code：個人終端深度協作</a></h3>
+<p>Claude Pro 為 <strong>US$20/月</strong>，Max 為 **US$100/月（5×）**或 <strong>US$200/月（20×）</strong>；Pro／Max 可直接使用 Claude Code。使用上限與 Claude app 共用，也可以切到 Anthropic API 按 token 計費。企業也能透過 Bedrock／Vertex AI 等既有雲端基礎設施部署。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>偏好在 終端機 中即時規劃、修改、執行與 審查。</li>
+<li>主要是單一工程師與 agent 協作，而非大量 ticket 非同步派工。</li>
+<li>同時需要一般 Claude 工作與 程式開發代理，希望共用訂閱。</li>
+</ul>
+<p>較不適合：想要 Devin 式完整的雲端 待辦工作 operation，或 Factory 式跨多家模型自動路由。</p>
+<p>來源：<a href="https://www.anthropic.com/pricing">Anthropic pricing</a>、<a href="https://support.anthropic.com/en/articles/11145838-using-claude-code-with-your-max-plan">Claude Code with Pro or Max</a>、<a href="https://docs.anthropic.com/en/docs/claude-code/getting-started">Claude Code 設定</a></p>
+<h3 id="3-openai-codex已使用-chatgptopenai-的團隊"><a class="header" href="#3-openai-codex已使用-chatgptopenai-的團隊">3. OpenAI Codex：已使用 ChatGPT／OpenAI 的團隊</a></h3>
+<p>Codex 是 OpenAI 的程式開發代理，可在本機工具與雲端環境執行工作。ChatGPT Business 的 Standard 席位為 <strong>US$20/席位/月（年繳）或 US$25 月繳</strong>，Premium 席位為 <strong>US$100/席位/月（年繳）或 US$125 月繳</strong>，含 ChatGPT 與 Codex；Business 至少 2 人。Enterprise 詢價。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>團隊本來就要購買 ChatGPT Business，Codex 成為同一帳單與治理下的附加價值。</li>
+<li>想把本機 coding、雲端 task 與 ChatGPT 工作流放在同一供應商。</li>
+<li>重視 OpenAI 模型與 Codex 生態，而不需要 Factory 的跨供應商 router。</li>
+</ul>
+<p>較不適合：要多模型／BYOK 中立性，或只想買 程式開發代理 而不需要整套 ChatGPT Business。OpenAI 曾推出 Business 的 Codex-only PAYG 席位，但官方更新指出 2026-06-24 起不再提供給新的 Business 席位，採購時不要沿用舊文章的方案印象。</p>
+<p>來源：<a href="https://openai.com/business/pricing/">OpenAI Business pricing</a>、<a href="https://openai.com/index/codex-flexible-pricing-for-teams/">Codex team pricing announcement 與更新</a>、<a href="https://developers.openai.com/codex/">Codex 文件</a></p>
+<h3 id="4-cursorai-編輯器與雲端代理的完整組合"><a class="header" href="#4-cursorai-編輯器與雲端代理的完整組合">4. Cursor：AI 編輯器與雲端代理的完整組合</a></h3>
+<p>Cursor 的個人方案為 Pro <strong>US$20/月</strong>、Pro+ <strong>US$60/月</strong>、Ultra <strong>US$200/月</strong>；Teams Standard 為 <strong>US$40/user/月</strong>，Teams Premium 為 <strong>US$120/user/月</strong>，Enterprise 詢價。個人方案含 Tab completion、Agent、Bugbot 與 Background Agents；Pro／Pro+／Ultra 分別保證 US$20／US$70／US$400 的 API 代理用量，再加官方可能提供的 bonus usage。超量可按成本購買。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>工程師大部分時間都在 editor，希望 autocomplete、chat、agent、PR審查與 background task 無縫切換。</li>
+<li>想自由使用 Claude、OpenAI、Gemini 等模型，但不需要 Factory 的完整部署控制面。</li>
+<li>需要比 US$20 更多、又不到 US$200 的中間方案；Pro+ 正好填補這一段。</li>
+</ul>
+<p>注意事項：Background Agents 依所選模型的 API 價計費，官方也表示 VM運算資源未來可能收費。Cursor Router／Auto 的命名與計費曾調整，採購時應以 儀表板 當期顯示為準。</p>
+<p>來源：<a href="https://cursor.com/pricing">Cursor pricing</a>、<a href="https://docs.cursor.com/account/pricing">Cursor pricing docs</a>、<a href="https://prod.cursor.com/help/account-and-billing/pricing">Cursor plans FAQ</a></p>
+<h3 id="5-google-julesgithub-非同步代理綁-google-ai-訂閱"><a class="header" href="#5-google-julesgithub-非同步代理綁-google-ai-訂閱">5. Google Jules：GitHub 非同步代理，綁 Google AI 訂閱</a></h3>
+<p>Jules 在獨立 VM 複製 GitHub 儲存庫、安裝 dependencies、修改與測試，適合把任務送出後回來 審查。付費使用綁定 Google AI plans：</p>
+<ul>
+<li>Google AI Pro：美國公開價 <strong>US$19.99/月</strong>；Jules 每滾動 24 小時 100 tasks、最多 15 concurrent tasks。</li>
+<li>Google AI Ultra：美國公開價 <strong>US$249.99/月</strong>；300 每日 tasks、60 concurrent tasks。</li>
+</ul>
+<p>可能更好的情況：</p>
+<ul>
+<li>想要類似 Devin 的雲端非同步模式，但已經訂閱 Gemini／Google AI。</li>
+<li>只用 GitHub，且重視「每天任務數、平行數」這種較容易理解的公開限制。</li>
+<li>同一訂閱還會使用 Gemini、AI Studio、Notebook、儲存空間等 Google 服務。</li>
+</ul>
+<p>主要限制是目前付費 Jules 方案只提供給個人 Gmail 帳號，企業／Workspace 的正式升級路徑仍在發展；因此它目前不是 Devin／Factory Enterprise 的直接替代品。</p>
+<p>來源：<a href="https://jules.google/docs/usage-limits">Jules limits and plans</a>、<a href="https://jules.google/docs/faq/">Jules FAQ</a>、<a href="https://one.google.com/about/plans">Google AI plans</a>、<a href="https://blog.google/products-and-platforms/products/google-one/google-ai-ultra/">Google AI Ultra announcement</a></p>
+<h3 id="6-amazon-kiro規格導向與-aws-企業整合"><a class="header" href="#6-amazon-kiro規格導向與-aws-企業整合">6. Amazon Kiro：規格導向與 AWS 企業整合</a></h3>
+<p>Kiro 的公開價與 點數 很直觀：</p>
+<div class="table-wrapper"><table><thead><tr><th>方案</th><th style="text-align: right">月費</th><th style="text-align: right">每月 點數</th></tr></thead><tbody>
+<tr><td>Pro</td><td style="text-align: right">US$20/user</td><td style="text-align: right">1,000</td></tr>
+<tr><td>Pro+</td><td style="text-align: right">US$40/user</td><td style="text-align: right">2,000</td></tr>
+<tr><td>Pro Max</td><td style="text-align: right">US$100/user</td><td style="text-align: right">5,000</td></tr>
+<tr><td>Power</td><td style="text-align: right">US$200/user</td><td style="text-align: right">10,000</td></tr>
+</tbody></table>
+</div>
+<p>額外點數為 <strong>US$0.04/點數</strong>。簡單提示詞可能小於 1 點數，複雜 spec task 可能大於 1；不同模型也有倍率。Kiro 可用於 IDE、CLI、web、Kiro Crew、ACP-compatible IDE 與 CI/CD automation，並提供 Auto 或手選 Claude、GPT 和 open-weight models。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>團隊偏好先產生 requirements／design／tasks，再依 spec 實作，而非直接 vibe coding。</li>
+<li>已在 AWS 採購與治理，希望用 IAM Identity Center、集中帳務與 AWS 企業控制。</li>
+<li>想要清楚的四階付費級距與可控 超額用量。</li>
+</ul>
+<p>注意：未用完的方案 點數 每月歸零；add-on 點數 可保留但購買後 12 個月到期。GovCloud 價格官方表示約高 20%。</p>
+<p>來源：<a href="https://kiro.dev/pricing/">Kiro pricing</a>、<a href="https://kiro.dev/docs/enterprise/billing/">Kiro enterprise billing</a></p>
+<h3 id="7-replit-agent從提示詞到部署的一體化平台"><a class="header" href="#7-replit-agent從提示詞到部署的一體化平台">7. Replit Agent：從提示詞到部署的一體化平台</a></h3>
+<p>Replit Core 為 <strong>US$20/月</strong>（年繳折算 US$18/月），含 US$20 的高階模型用量；Pro 為 <strong>US$100/月</strong>（年繳折算 US$90/月），含 US$100 用量、10 個 parallel agents、最多 15 collaborators 與 premium support。Agent 採 effort-based pricing，複雜工作比簡單修改昂貴。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>使用者不想自行準備本機環境、雲端、資料庫 與 deployment。</li>
+<li>目標是快速建立 web app、internal tool、prototype 或小型 SaaS，而非只修改既有大型 儲存庫。</li>
+<li>產品、設計或非專職工程師也要共同建立與預覽應用。</li>
+</ul>
+<p>較不適合：大型既有 monorepo、嚴格企業 SDLC，或需要在自己的 workstation／VPC 內完成全部 代理迴圈。Replit 的價值包含 主機託管與 工作空間，不能只拿 代理點數 與純 coding tool 橫比。</p>
+<p>來源：<a href="https://replit.com/pricing">Replit pricing</a>、<a href="https://replit.com/blog/pro-plan">Replit Pro announcement</a>、<a href="https://replit.com/blog/effort-based-pricing">Effort-based pricing</a></p>
+<h3 id="8-augment-code低固定入場費多人共享上下文代理"><a class="header" href="#8-augment-code低固定入場費多人共享上下文代理">8. Augment Code：低固定入場費、多人共享上下文代理</a></h3>
+<p>Augment 目前 Standard 是 <strong>US$20/月固定價</strong>，Business 是 <strong>US$100/月固定價</strong>，兩者都可含最多 50 席位，並分別提供 US$20／US$100 的每月共享 usage。用量涵蓋 LLM、Context Engine 與 運算資源；LLM 按 供應商 公開 API 價再加 40% 服務費，超額可 top up。Enterprise 為客製價與用量。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>有許多偶爾使用者，不想每人都買 US$20–40 席位。</li>
+<li>大型程式碼庫需要 persistent context engine、CLI、MCP 與並行工作階段。</li>
+<li>希望付費方案明確承諾不使用客戶資料訓練。</li>
+</ul>
+<p>注意：US$20／US$100 比較像「平台最低消費 + 等額 usage」，不是 50 名重度使用者的無限方案；超額後仍按使用量支付。是否划算取決於實際 LLM、上下文與運算資源消耗。</p>
+<p>來源：<a href="https://www.augmentcode.com/pricing">Augment Code pricing</a>、<a href="https://www.augmentcode.com/security">Augment security</a></p>
+<h3 id="9-qodo專注程式碼審查不是-devin-類全能代理"><a class="header" href="#9-qodo專注程式碼審查不是-devin-類全能代理">9. Qodo：專注程式碼審查，不是 Devin 類全能代理</a></h3>
+<p>Qodo Pro Team 支援最多 30 人，點數 為 <strong>US$0.012/點數</strong>；最低顯示的 2,500-點數 pack 約 <strong>US$30/月</strong>，官方估計約 18 次 審查。5,000 點數 約 36 次、20,000 點數 約 144 次 審查；實際消耗依 PR 大小和複雜度而定。Enterprise 增加 SSO／SAML、audit logs、BYOK、single-tenant、on-prem／air-gapped 與治理分析。</p>
+<p>可能更好的情況：</p>
+<ul>
+<li>真正瓶頸是 PR 審查，而不是寫 code 或清理待辦工作。</li>
+<li>想跨 GitHub、GitLab、Bitbucket、Azure DevOps 統一審查規則。</li>
+<li>需要 程式碼品質 governance、analytics 與嚴格資料保留政策。</li>
+</ul>
+<p>Qodo 不應被當作 Devin／Factory 的一對一替代品；更合理的方式是拿它和 Cursor Bugbot、GitHub Copilot程式碼審查、Devin Review 比較。</p>
+<p>來源：<a href="https://www.qodo.ai/pricing/">Qodo pricing</a>、<a href="https://www.qodo.ai/">Qodo product overview</a></p>
+<h3 id="10-windsurf不再作為獨立付費候選"><a class="header" href="#10-windsurf不再作為獨立付費候選">10. Windsurf：不再作為獨立付費候選</a></h3>
+<p>截至查核日，<a href="https://windsurf.com/pricing">Windsurf pricing</a> 已直接轉址至 Devin pricing，頁尾也顯示 Cognition。實務採購應把 Windsurf／Devin Desktop 視為 Devin 產品線的一部分，避免在比較表重複計成另一家獨立方案。</p>
+<h2 id="最終建議"><a class="header" href="#最終建議">最終建議</a></h2>
+<p>如果沒有更具體限制，我會這樣選：</p>
+<ol>
+<li><strong>個人先省錢試用：GitHub Copilot Pro（US$10）</strong>。已有 GitHub 工作流程 時，最低摩擦、功能覆蓋廣。</li>
+<li><strong>個人以 IDE 為中心：Cursor Pro／Pro+ 或 Kiro Pro／Pro+。</strong> Cursor 偏順暢 editor 體驗；Kiro 偏 spec-driven 工作流程 與較透明的 點數 級距。</li>
+<li><strong>個人需要強力終端 agent：Factory Pro／Plus 或 Claude Code。</strong> 想跨模型與自動路由選 Factory；明確偏好 Claude 則選 Claude Code。</li>
+<li><strong>小團隊要真正非同步清理待辦工作：先試行 Devin Teams。</strong> 用 10–20 個真實 ticket 記錄成功率、人工修正時間與 點數，再決定是否擴大；純 GitHub 個人也可把 Jules 納入試行。</li>
+<li><strong>快速從零建立並上線產品：Replit Agent。</strong> 它的主機託管／資料庫／collaboration 是價值的一部分，與純 coding assistant 的採購目的不同。</li>
+<li><strong>多人偶爾使用：評估 Augment Standard／Business。</strong> 固定價可容納最多 50 席位，但必須估算 pooled usage 與 40% LLM 服務費。</li>
+<li><strong>只缺 PR 品質閘門：Qodo。</strong> 不必為全能 程式開發代理平台付費；同步比較 GitHub Copilot 審查、Cursor Bugbot 與 Devin Review。</li>
+<li><strong>平台團隊要控模型成本與供應商：試行 Factory Router。</strong> 一定要用自己的 任務組合 對照「固定模型」與 Router，不能直接套用官方 43%／52%。</li>
+<li><strong>高度監管或地端：優先對 Factory Enterprise 與 Qodo Enterprise 做 technical validation，同時向 Devin 詢問 Outposts。</strong> 比較項目應落到資料流圖、model 供應商 合約、ZDR、日誌、金鑰、egress、更新方式及 incident response，而非只比 SOC 2 標章。</li>
+</ol>
+<h2 id="建議的實際評選方式"><a class="header" href="#建議的實際評選方式">建議的實際評選方式</a></h2>
+<p>兩週 試行 比看宣傳頁更可靠。挑同一批 20 個任務，至少包含 錯誤、test、重構、文件、跨檔功能與失敗 CI，記錄：</p>
+<ul>
+<li>完全成功、需小修、需重做的比例。</li>
+<li>從指派到可審查 PR 的時間。</li>
+<li>人工提示、接管與修正時間。</li>
+<li>每個成功任務的實際成本，而不是每月牌價。</li>
+<li>CI 通過率、審查發現的缺陷／資安問題。</li>
+<li>權限設定、秘密管理與 audit 是否符合團隊政策。</li>
+</ul>
+<p>這樣才能回答哪個「對你的 儲存庫 更好」。公開價格只能回答入場費，無法回答每個可合併 PR 的真實成本。</p>
+<h2 id="資訊缺口與注意事項"><a class="header" href="#資訊缺口與注意事項">資訊缺口與注意事項</a></h2>
+<ul>
+<li>Devin 未公開把 Pro／Max 配額 換算為固定 ACU、token 或任務數；Factory 也未在公開定價頁承諾固定 token 數。</li>
+<li>不同 agent 面對 儲存庫 規模、測試速度、需求品質與工具權限，成本差異可能很大，牌價不能直接橫向除算。</li>
+<li>Factory Router 的兩個官方頁面存在 52% 與 43% 的節省數字差異，且皆非第三方 基準測試。</li>
+<li>Windsurf 已轉址到 Devin pricing，因此本報告不把它重複計為獨立商業方案。</li>
+<li>Google Jules 付費方案目前以個人 Google Account 為主，不宜直接視為企業採購選項。</li>
+<li>Cursor、Kiro、Replit、Augment、Qodo 都有 usage／點數／運算資源變動成本；最低月費不等於可無限使用。</li>
+<li>本報告沒有付費帳號實測，因此不對實際程式品質、成功率或速度作無根據排名。</li>
+<li>Enterprise 的真正價格、SLA、資料保留、賠償與部署邊界需以正式 order form、DPA 和資安審查 為準。</li>
+</ul>
+<h2 id="主要來源"><a class="header" href="#主要來源">主要來源</a></h2>
+<ol>
+<li><a href="https://devin.ai/pricing">Devin Pricing</a> — 官方公開價格。</li>
+<li><a href="https://docs.devin.ai/admin/billing/self-serve">Devin Self-serve plans</a> — 席位、最低消費、配額 與 點數。</li>
+<li><a href="https://docs.devin.ai/admin/billing/usage">Devin Usage</a> — 計量、idle 與 工作階段 行為。</li>
+<li><a href="https://docs.devin.ai/integrations/overview">Devin Integrations</a> — SCM、chat、project management、API、MCP。</li>
+<li><a href="https://docs.devin.ai/admin/security">Security at Cognition</a> — 安全、資料訓練與 opt-out 說明。</li>
+<li><a href="https://factory.com/pricing">Factory Pricing</a> — 官方公開價格及方案功能。</li>
+<li><a href="https://factory.com/product/router">Factory Router product page</a> — Router 定位與產品頁統計。</li>
+<li><a href="https://docs.factory.ai/model-independence/factory-router">Factory Router docs</a> — 路由、可靠性、治理與文件頁統計。</li>
+<li><a href="https://docs.factory.ai/models">Factory Available Models</a> — 模型目錄與倍率。</li>
+<li><a href="https://docs.factory.ai/pricing/organizations">Factory Organization Plans</a> — Teams、Business、Enterprise 差異。</li>
+<li><a href="https://docs.factory.ai/enterprise/privacy-and-data-flows">Factory Data Flows &amp; Privacy</a> — 本機、混合與 air-gapped 資料流。</li>
+<li><a href="https://github.com/features/copilot/plans">GitHub Copilot Plans</a> — Copilot 價格與 agent 功能。</li>
+<li><a href="https://www.anthropic.com/pricing">Anthropic Pricing</a> — Claude／Claude Code 方案。</li>
+<li><a href="https://openai.com/business/pricing/">OpenAI Business Pricing</a> — ChatGPT Business／Codex 席位。</li>
+<li><a href="https://cursor.com/pricing">Cursor Pricing</a> — Cursor 個人與團隊方案。</li>
+<li><a href="https://jules.google/docs/usage-limits">Jules Limits and Plans</a> — Jules 每日／concurrent task limits。</li>
+<li><a href="https://kiro.dev/pricing/">Kiro Pricing</a> — Kiro 方案、點數、超額用量 與模型。</li>
+<li><a href="https://replit.com/pricing">Replit Pricing</a> — Core、Pro 與 Enterprise。</li>
+<li><a href="https://www.augmentcode.com/pricing">Augment Code Pricing</a> — 固定月費、共享用量 與 席位。</li>
+<li><a href="https://www.qodo.ai/pricing/">Qodo Pricing</a> —審查點數 與企業部署。</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../ai_agent/2026年代理式開發最佳做法.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../ai_agent/ai-terminology-glossary.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../ai_agent/2026年代理式開發最佳做法.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../ai_agent/ai-terminology-glossary.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

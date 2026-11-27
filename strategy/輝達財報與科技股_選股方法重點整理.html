@@ -1,0 +1,355 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="rust sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>輝達財報與科技股：選股方法重點整理 - Jason&#x27;s Notes</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "rust";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Jason&#x27;s Notes</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/n96981157-alt/jason_note" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="輝達財報與科技股選股方法重點整理"><a class="header" href="#輝達財報與科技股選股方法重點整理">輝達財報與科技股：選股方法重點整理</a></h1>
+<p>來源：〈【警告】輝達超預期股價卻跌，市場發出的警告你看懂了嗎？會怎樣影響台積電和其他科技股？〉時間軸文字稿。</p>
+<blockquote>
+<p>本文整理原文的分析方法，未查證其中的人事異動、財報數字、擔保金額及新聞敘述，不將這些內容視為已確認事實。以下不是個股買賣建議。</p>
+</blockquote>
+<h2 id="1-核心觀念看成長能否持續以及成長的代價"><a class="header" href="#1-核心觀念看成長能否持續以及成長的代價">1. 核心觀念：看成長能否持續，以及成長的代價</a></h2>
+<p><strong>選股不能只看營收或 EPS 成長，還要一起看產品競爭力、客戶付款能力、現金回收、潛在責任與估值。</strong></p>
+<p>公司業績好，不代表股票一定上漲；產品賣得好，也不代表客戶能長期負擔採購。</p>
+<h2 id="2-由外而內分析週期--行業--公司"><a class="header" href="#2-由外而內分析週期--行業--公司">2. 由外而內分析：週期 → 行業 → 公司</a></h2>
+<p>時間：<code>16:34–16:54</code></p>
+<p>原文提到「選股五部曲」，但本段僅明確展開以下三個面向，沒有提供完整五步內容。</p>
+<div class="table-wrapper"><table><thead><tr><th>面向</th><th>核心問題</th><th>觀察重點</th></tr></thead><tbody>
+<tr><td>看週期</td><td>客戶能否取得資金？</td><td>融資是否順利、借款成本、銀行放款意願、擴建是否延後</td></tr>
+<tr><td>看行業</td><td>使用算力的人能否賺到錢？</td><td>算力租金能否支應電費、利息及後續設備投入</td></tr>
+<tr><td>看公司</td><td>成長是否有品質？</td><td>產品力、訂單延續性、收款天數、現金流及擔保承諾</td></tr>
+</tbody></table>
+</div>
+<p><strong>重點：終端客戶的生意能否成立，會影響整條供應鏈的需求。</strong></p>
+<h2 id="3-公司分析的三個環節產品--訂單--收款"><a class="header" href="#3-公司分析的三個環節產品--訂單--收款">3. 公司分析的三個環節：產品 → 訂單 → 收款</a></h2>
+<p>時間：<code>05:54–06:35</code>、<code>13:18–14:07</code></p>
+<div class="table-wrapper"><table><thead><tr><th>環節</th><th>要問的問題</th><th>原文強調的判斷方向</th></tr></thead><tbody>
+<tr><td>產品</td><td>新產品能否準時推出？客戶為何選它？</td><td>技術、工程團隊、軟體生態及轉換成本是否仍有競爭力</td></tr>
+<tr><td>訂單</td><td>客戶願不願意、也有沒有能力繼續買？</td><td>需求能否轉成實際採購，是否仰賴持續融資</td></tr>
+<tr><td>收款</td><td>貨交出去後，錢能否按時收回？</td><td>營收成長是否伴隨現金回流，付款期限是否持續拉長</td></tr>
+</tbody></table>
+</div>
+<p>這三個環節必須一起看。只看到產品熱門，仍不足以判定成長可以長期維持。</p>
+<h2 id="4-看營收品質客戶的錢從哪裡來"><a class="header" href="#4-看營收品質客戶的錢從哪裡來">4. 看營收品質：客戶的錢從哪裡來？</a></h2>
+<p>時間：<code>06:41–11:26</code></p>
+<p>原文提醒，要辨認客戶採購資金的來源：</p>
+<ul>
+<li><strong>自身營運所得</strong>：客戶靠經營取得現金，再投入設備。</li>
+<li><strong>外部融資</strong>：客戶借錢採購，需求延續性會受到融資條件影響。</li>
+<li><strong>供應商支持</strong>：供應商透過投資、採購承諾或擔保協助客戶取得資金，再由客戶向供應商買貨。</li>
+</ul>
+<p>第三種安排需要追問：如果客戶未能賺錢，供應商是否必須繼續投入資金或履行承諾，才能維持訂單？</p>
+<h3 id="財報追蹤重點"><a class="header" href="#財報追蹤重點">財報追蹤重點</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>項目</th><th>觀察方式</th><th>需要進一步釐清的訊號</th></tr></thead><tbody>
+<tr><td>收款天數</td><td>觀察連續數季變化及管理層解釋</td><td>營收快速增加，收款卻持續變慢</td></tr>
+<tr><td>營運現金流</td><td>與營收、獲利趨勢交叉比較</td><td>帳面成長未伴隨相應現金回流</td></tr>
+<tr><td>客戶融資</td><td>追蹤資金到位與擴建進度</td><td>借款成本升高、融資受阻、工程延後</td></tr>
+<tr><td>採購承諾與擔保</td><td>閱讀生效條件、期限及最大曝險</td><td>成長愈快，需要承擔的支持責任也愈大</td></tr>
+</tbody></table>
+</div>
+<p><strong>單季收款天數增加，不能直接判定客戶無力付款。</strong> 要看是否持續惡化，以及出貨節奏、付款條件能否解釋變化。</p>
+<p>整理時須保留的區別：採購承諾、信用擔保、已發生債務與實際損失不是同一概念。原文直接相加的金額，不宜直接當成已發生負債或必然損失；仍須核對原始合約與財報揭露。</p>
+<h2 id="5-看管理層用後續成果驗證不押注個人光環"><a class="header" href="#5-看管理層用後續成果驗證不押注個人光環">5. 看管理層：用後續成果驗證，不押注個人光環</a></h2>
+<p>時間：<code>02:48–04:45</code>、<code>04:47–06:26</code>、<code>12:54–13:48</code></p>
+<ul>
+<li>先分清楚財報涵蓋的期間，避免把前任任內的成果直接歸功於接任者。</li>
+<li>記下管理層對未來營收、產品及市場的承諾，後續逐季比對實績。</li>
+<li>人事異動後，檢查產品、團隊、客戶關係與軟體生態是否受損。</li>
+<li>不把「創辦人一定回歸」等未確認情節放進估值前提。</li>
+<li>若公司減少高風險支持後，仍能維持訂單與收款，可能代表成長品質改善。</li>
+</ul>
+<p>原文提供三個可套用到其他公司的問題（<code>16:54–17:24</code>）：</p>
+<ol>
+<li>客戶當初為什麼買這家公司的產品？</li>
+<li>關鍵人物離開後，客戶會不會跟著流失？</li>
+<li>如果客戶付不出錢，公司最後需要承擔多少責任？</li>
+</ol>
+<h2 id="6-看估值獲利增加仍可能抵不過本益比下降"><a class="header" href="#6-看估值獲利增加仍可能抵不過本益比下降">6. 看估值：獲利增加，仍可能抵不過本益比下降</a></h2>
+<p>時間：<code>14:09–15:16</code></p>
+<p>原文使用的簡化關係：</p>
+<p><strong>股價 = 每股盈餘（EPS）× 本益比（P/E）</strong></p>
+<p>以下是原文的假設示例，不是實際股價預測：</p>
+<div class="table-wrapper"><table><thead><tr><th>情境</th><th style="text-align: right">EPS</th><th style="text-align: right">本益比</th><th style="text-align: right">推算股價</th></tr></thead><tbody>
+<tr><td>原先</td><td style="text-align: right">10</td><td style="text-align: right">40 倍</td><td style="text-align: right">400</td></tr>
+<tr><td>獲利成長、估值倍數下降</td><td style="text-align: right">12</td><td style="text-align: right">20 倍</td><td style="text-align: right">240</td></tr>
+</tbody></table>
+</div>
+<p>EPS 成長 20%，股價仍可能下跌 40%。因此，選股除了判斷公司能賺多少，也要評估目前價格隱含的成長與信心是否過高。</p>
+<p>原文將財報後下跌解讀為風險重估；這屬於作者的解釋，不能單憑「業績超預期、股價下跌」就確認唯一原因。</p>
+<h2 id="7-台積電與其他科技股沿供應鏈追蹤實際需求"><a class="header" href="#7-台積電與其他科技股沿供應鏈追蹤實際需求">7. 台積電與其他科技股：沿供應鏈追蹤實際需求</a></h2>
+<p>時間：<code>16:05–16:32</code></p>
+<p>原文提出的傳導路徑：</p>
+<p><strong>算力客戶融資 → 資料中心擴建 → 晶片採購 → 晶圓代工投片 → 台灣供應鏈訂單</strong></p>
+<ul>
+<li>客戶融資受阻，可能先延後擴建，再延後設備與晶片訂單。</li>
+<li>對台積電及相關供應商，應追蹤實際投片與訂單變化。</li>
+<li>股價可能先反映市場預期；實際訂單及財報影響可能較晚出現。</li>
+</ul>
+<p>這是一條觀察路徑，不代表每家公司都會受到相同幅度、相同時間的影響。</p>
+<h2 id="8-每季可重複使用的選股檢查表"><a class="header" href="#8-每季可重複使用的選股檢查表">8. 每季可重複使用的選股檢查表</a></h2>
+<p>以下依原文重點整理，並非原文另有提供的完整評分模型。</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+客戶為何購買？產品護城河是否仍在？</li>
+<li><input disabled="" type="checkbox"/>
+新產品是否依計畫推出？</li>
+<li><input disabled="" type="checkbox"/>
+客戶能靠自身業務賺錢，還是依賴不斷融資？</li>
+<li><input disabled="" type="checkbox"/>
+客戶融資與擴建是否按計畫進行？</li>
+<li><input disabled="" type="checkbox"/>
+訂單能否在減少供應商支持後持續？</li>
+<li><input disabled="" type="checkbox"/>
+收款天數是否持續拉長？原因是否合理？</li>
+<li><input disabled="" type="checkbox"/>
+營收與獲利成長，是否伴隨現金回流？</li>
+<li><input disabled="" type="checkbox"/>
+採購承諾與擔保的條件、期限及曝險是否清楚？</li>
+<li><input disabled="" type="checkbox"/>
+管理層先前的承諾，是否有後續實績支持？</li>
+<li><input disabled="" type="checkbox"/>
+如果本益比下降，獲利成長是否足以抵銷估值壓力？</li>
+<li><input disabled="" type="checkbox"/>
+對供應鏈的看法，是否已有實際訂單證據支持？</li>
+<li><input disabled="" type="checkbox"/>
+投資判斷是否依賴尚未確認的新聞或人物回歸劇本？</li>
+</ul>
+<p>原文沒有提供明確的買入價格、財務篩選門檻、停損條件或部位配置，因此這份整理適合作為研究清單，尚不是可直接執行的交易策略。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../strategy/財報亮眼股價卻下跌_估值與市場預期.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../strategy/02_台灣大師心法_phcebus菲式思考.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../strategy/財報亮眼股價卻下跌_估值與市場預期.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../strategy/02_台灣大師心法_phcebus菲式思考.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace.js"></script>
+        <script src="../mode-rust.js"></script>
+        <script src="../editor.js"></script>
+        <script src="../theme-dawn.js"></script>
+        <script src="../theme-tomorrow_night.js"></script>
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
