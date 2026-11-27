@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qlib 工作流七步驟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', 'Noto Sans TC', system-ui, sans-serif;
+      background: #f5f5f5; color: #2d3142;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: #4f5d75; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif TC', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #2d3142; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Steps · Qlib 工作流</p>
+    <h1>Qlib 工作流七步驟</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qlib-workflow-title qlib-workflow-desc">
+        <title id="qlib-workflow-title">Qlib 工作流七步驟</title>
+        <desc id="qlib-workflow-desc">Qlib 依序把資料、因子 Handler、Dataset 切分、模型訓練、選股策略、回測、實驗紀錄串成一條流水線，模型訓練是核心步驟。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6580"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <g aria-hidden="true">
+          <rect x="80" y="132" width="160" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="s1" data-index="1"/>
+          <rect x="240" y="132" width="160" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="s2" data-index="2"/>
+          <rect x="400" y="132" width="160" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="s3" data-index="3"/>
+          <rect x="560" y="132" width="160" height="48" fill="rgba(191,69,32,0.08)" data-role="rail" data-step="s4" data-index="4" data-focal="true"/>
+          <line x1="560" y1="132.5" x2="720" y2="132.5" stroke="#bf4520" stroke-width="1"/>
+          <line x1="560" y1="179.5" x2="720" y2="179.5" stroke="#bf4520" stroke-width="1"/>
+          <rect x="720" y="132" width="160" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="s5" data-index="5"/>
+          <rect x="880" y="132" width="160" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="s6" data-index="6"/>
+          <rect x="1040" y="132" width="160" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="s7" data-index="7"/>
+        </g>
+        <text x="160" y="56" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em" data-role="number" data-step="s1">01</text>
+        <line x1="160" y1="76" x2="160" y2="112" stroke="#bfc0c0" stroke-width="1"/>
+        <circle cx="160" cy="156" r="36" fill="#f5f5f5"/>
+        <circle cx="160" cy="156" r="36" fill="#f5f5f5" stroke="#2d3142" stroke-width="1" data-role="medallion" data-step="s1"/>
+        <g aria-hidden="true" transform="translate(148,144)" color="#2d3142"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" /> <path d="M4 6v6a8 3 0 0 0 16 0v-6" /> <path d="M4 12v6a8 3 0 0 0 16 0v-6" /></svg></g>
+        <text x="160" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">資料 Data</text>
+        <text x="160" y="280" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">二進位行情資料</text>
+        <text x="160" y="300" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">D.features 讀取</text>
+        <text x="320" y="56" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em" data-role="number" data-step="s2">02</text>
+        <line x1="320" y1="76" x2="320" y2="112" stroke="#bfc0c0" stroke-width="1"/>
+        <circle cx="320" cy="156" r="36" fill="#f5f5f5"/>
+        <circle cx="320" cy="156" r="36" fill="#f5f5f5" stroke="#2d3142" stroke-width="1" data-role="medallion" data-step="s2"/>
+        <g aria-hidden="true" transform="translate(308,144)" color="#2d3142"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M15 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M7 8l0 8" /> <path d="M7 8a4 4 0 0 0 4 4h4" /></svg></g>
+        <text x="320" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">因子 Handler</text>
+        <text x="320" y="280" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Alpha158 內建</text>
+        <text x="320" y="300" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">158 個因子</text>
+        <text x="480" y="56" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em" data-role="number" data-step="s3">03</text>
+        <line x1="480" y1="76" x2="480" y2="112" stroke="#bfc0c0" stroke-width="1"/>
+        <circle cx="480" cy="156" r="36" fill="#f5f5f5"/>
+        <circle cx="480" cy="156" r="36" fill="#f5f5f5" stroke="#2d3142" stroke-width="1" data-role="medallion" data-step="s3"/>
+        <g aria-hidden="true" transform="translate(468,144)" color="#2d3142"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 0 0 2 -2v-14a2 2 0 0 0 -2 -2h-6.172a2 2 0 0 0 -1.414 .586l-3.828 3.828a2 2 0 0 0 -.586 1.414v10.172a2 2 0 0 0 2 2" /> <path d="M13 6v2" /> <path d="M16 6v2" /> <path d="M10 7v1" /></svg></g>
+        <text x="480" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">切分 Dataset</text>
+        <text x="480" y="280" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">依時間切三段</text>
+        <text x="480" y="300" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">train·valid·test</text>
+        <text x="640" y="56" fill="#bf4520" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em" data-role="number" data-step="s4">04</text>
+        <line x1="640" y1="76" x2="640" y2="112" stroke="#bf4520" stroke-width="1"/>
+        <circle cx="640" cy="156" r="36" fill="#f5f5f5"/>
+        <circle cx="640" cy="156" r="36" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1" data-role="medallion" data-step="s4" data-focal="true"/>
+        <g aria-hidden="true" transform="translate(628,144)" color="#bf4520"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4" /> <path d="M12 2v2" /> <path d="M9 12v9" /> <path d="M15 12v9" /> <path d="M5 16l4 -2" /> <path d="M15 14l4 2" /> <path d="M9 18h6" /> <path d="M10 8v.01" /> <path d="M14 8v.01" /></svg></g>
+        <text x="640" y="252" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">模型 Model</text>
+        <text x="640" y="280" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">LGBModel 訓練</text>
+        <text x="640" y="300" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">預測隔日報酬</text>
+        <text x="800" y="56" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em" data-role="number" data-step="s5">05</text>
+        <line x1="800" y1="76" x2="800" y2="112" stroke="#bfc0c0" stroke-width="1"/>
+        <circle cx="800" cy="156" r="36" fill="#f5f5f5"/>
+        <circle cx="800" cy="156" r="36" fill="#f5f5f5" stroke="#2d3142" stroke-width="1" data-role="medallion" data-step="s5"/>
+        <g aria-hidden="true" transform="translate(788,144)" color="#2d3142"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M21 21l-6 -6" /></svg></g>
+        <text x="800" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">策略 Strategy</text>
+        <text x="800" y="280" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">TopkDropout</text>
+        <text x="800" y="300" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">選前 K 檔輪動</text>
+        <text x="960" y="56" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em" data-role="number" data-step="s6">06</text>
+        <line x1="960" y1="76" x2="960" y2="112" stroke="#bfc0c0" stroke-width="1"/>
+        <circle cx="960" cy="156" r="36" fill="#f5f5f5"/>
+        <circle cx="960" cy="156" r="36" fill="#f5f5f5" stroke="#2d3142" stroke-width="1" data-role="medallion" data-step="s6"/>
+        <g aria-hidden="true" transform="translate(948,144)" color="#2d3142"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l16 0" /> <path d="M4 15l4 -6l4 2l4 -5l4 4" /></svg></g>
+        <text x="960" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">回測 Backtest</text>
+        <text x="960" y="280" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">手續費、漲跌停</text>
+        <text x="960" y="300" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">模擬成交</text>
+        <text x="1120" y="56" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em" data-role="number" data-step="s7">07</text>
+        <line x1="1120" y1="76" x2="1120" y2="112" stroke="#bfc0c0" stroke-width="1"/>
+        <circle cx="1120" cy="156" r="36" fill="#f5f5f5"/>
+        <circle cx="1120" cy="156" r="36" fill="#f5f5f5" stroke="#2d3142" stroke-width="1" data-role="medallion" data-step="s7"/>
+        <g aria-hidden="true" transform="translate(1108,144)" color="#2d3142"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" /></svg></g>
+        <text x="1120" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">紀錄 Recorder</text>
+        <text x="1120" y="280" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">MLflow 存結果</text>
+        <text x="1120" y="300" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">IC、報酬、MDD</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
