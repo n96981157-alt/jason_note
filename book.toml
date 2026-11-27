@@ -12,7 +12,7 @@ create-missing = false
 theme = "theme"
 default-theme = "rust"
 no-section-label = true
-git-repository-url = "https://github.com/shihyu/jason_note"
+git-repository-url = "https://github.com/n96981157-alt/jason_note"
 additional-js = ["mermaid.min.js", "mermaid-init.js"]
 
 [output.html.search]
